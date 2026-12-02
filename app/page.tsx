@@ -61,7 +61,7 @@ export default function Home() {
   return <main className="site">
     <header className="header">
       <a className="brand" href="#"><span className="brand-mark">w.</span><span>wayfare</span></a>
-      <nav className="nav"><a href="#search">Discover</a><a href="#services">Travel services</a><a href="#destinations">Inspiration</a><a href="#about">About</a></nav>
+      <nav className="nav"><a href="#search">Discover</a><a href="#services">Travel services</a><a href="/partners">Our partners</a><a href="#destinations">Inspiration</a></nav>
       <div className="head-right"><button className="currency">EGP⌄</button><a className="my-trips" href="#results">My shortlist <span>↗</span></a><button className="mobile-menu" aria-label="Menu">☰</button></div>
     </header>
 
@@ -72,7 +72,7 @@ export default function Home() {
         <h1>The world is wide.<br/><i>Your options should be too.</i></h1>
         <p className="hero-lede">Compare travel providers side by side. Find the right price, the right details, and the right way to go.</p>
         <div className="search-shell" id="search">
-          <div className="tabs">{sections.map(s=><button key={s.id} className={section===s.id?"tab selected":"tab"} onClick={()=>{setSection(s.id);setSubmitted(false);}}><span>{s.icon}</span>{s.title}</button>)}</div>
+          <div className="tabs">{sections.map(s=><button key={s.id} className={section===s.id?"tab selected":"tab"} onClick={()=>{setSection(s.id);setSubmitted(false);}}><span className="tab-icon" aria-hidden="true">{({hotels:"🏨",flights:"✈️",cars:"🚘",activities:"🎟️",transfers:"🚐",esim:"📶",storage:"🧳",insurance:"🛡️"} as Record<string,string>)[s.id]}</span>{s.title}</button>)}</div>
           <form onSubmit={search}>
             <div className="fields">
               <label className="field field-destination"><small>{section==="flights"?"FROM / TO":"WHERE TO?"}</small><span className="field-value"><b>⌖</b><input required value={destination} onChange={e=>setDestination(e.target.value)} placeholder={section==="flights"?"Departure city or airport":"City, region or property"}/></span></label>
@@ -94,7 +94,7 @@ export default function Home() {
     {adPreview&&<section className="ad-wrap"><div className="ad-label">ADVERTISEMENT · SAMPLE CREATIVE</div><div className="ad-banner"><img src={adSlots[0].image} alt="Coastal travel destination"/><div><small>WAYFARE PARTNER SPOTLIGHT</small><h2>{adSlots[0].title}</h2><p>{adSlots[0].copy}</p></div><span className="ad-cta">Explore campaign ↗</span></div><div className="ad-admin"><span>Preview mode: sample ad placement</span><button onClick={()=>setAdPreview(false)}>Hide sample ads</button></div></section>}
 
     <section className="services" id="services"><div className="section-top"><div><span className="eyebrow-dark">ONE TRAVEL DESK</span><h2>Everything for the<br/><i>journey ahead.</i></h2></div><p>Start with the part of your trip you are planning. We’ll show you the travel providers available in that category, with more live comparisons added as integrations go online.</p></div>
-      <div className="service-grid">{sections.map((s,i)=><button className={section===s.id?"service-card chosen":"service-card"} key={s.id} onClick={()=>{setSection(s.id);setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}}><span className="service-number">0{i+1}</span><b>{s.icon}</b><strong>{s.title}</strong><small>{s.note}</small><span className="service-arrow">↗</span></button>)}</div>
+      <div className="service-grid">{sections.map((s,i)=><button className={section===s.id?"service-card chosen":"service-card"} key={s.id} onClick={()=>{setSection(s.id);setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}}><span className="service-number">0{i+1}</span><b className="service-icon">{({hotels:"🏨",flights:"✈️",cars:"🚘",activities:"🎟️",transfers:"🚐",esim:"📶",storage:"🧳",insurance:"🛡️"} as Record<string,string>)[s.id]}</b><strong>{s.title}</strong><small>{s.note}</small><span className="service-arrow">↗</span></button>)}</div>
     </section>
 
     <section className="destination-section" id="destinations"><div className="section-top"><div><span className="eyebrow-dark">A LITTLE INSPIRATION</span><h2>Somewhere worth<br/><i>going.</i></h2></div><p>Explore a few ideas, then search providers for the pieces that make your trip yours.</p></div><div className="destination-grid">{destinations.map(d=><article className="destination-card" key={d.name}><img src={d.image} alt={d.place}/><div><small>TRAVEL INSPIRATION</small><h3>{d.name}</h3><p>{d.place}</p><button onClick={()=>{setDestination(d.place);setSection("hotels");document.getElementById("search")?.scrollIntoView({behavior:"smooth"});}}>Explore destination ↗</button></div></article>)}</div></section>
@@ -106,6 +106,6 @@ export default function Home() {
     </section>
 
     <section className="editorial" id="about"><div><span className="eyebrow-dark">THE WAYFARE DIFFERENCE</span><h2>More than a list<br/>of links.</h2></div><div className="editorial-copy"><p>Our goal is to make travel choices easier to understand: compare the total cost, the important conditions, and the provider behind each offer. We’ll rank by the traveller’s priorities—not by commission.</p><div className="editorial-points"><span>01 / Price transparency</span><span>02 / Useful filters</span><span>03 / Clear partner disclosure</span></div></div></section>
-    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">w.</span><span>wayfare</span></a><span>Travel further. Choose better.</span><small>© 2026 Wayfare · Affiliate disclosure · Privacy · Terms</small></footer>
+    <footer className="footer"><div className="footer-brand"><a className="brand" href="#"><span className="brand-mark">w.</span><span>wayfare</span></a><span>Travel further. Choose better.</span></div><div className="footer-links"><a href="/partners">Our travel partners</a><a href="#services">Explore services</a><a href="#about">About Wayfare</a></div><small>© 2026 Wayfare · Affiliate disclosure · Privacy · Terms</small></footer>
   </main>;
 }
