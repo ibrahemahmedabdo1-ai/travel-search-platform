@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { getProviderStatuses } from "@/lib/providers/status";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +75,7 @@ export async function POST(request: NextRequest) {
       offers,
       source: "verified_offer_cache",
       liveProviderSearch: false,
+      providers: getProviderStatuses().filter((provider) => category === "stays" ? provider.id === "hotelbeds" || provider.id === "nuitee" : provider.id === "travelpayouts"),
       message: offers.length
         ? "Showing verified offers currently available in the Wayfare cache."
         : "No verified offers are available yet for this search. Provider API/feed connections are required; no sample prices are shown.",
@@ -109,7 +111,7 @@ export async function GET(request: NextRequest) {
       order by price asc nulls last, fetched_at desc
       limit 100
     `;
-    return NextResponse.json({ search: session, offers, source: "verified_offer_cache", liveProviderSearch: false });
+    return NextResponse.json({ search: session, offers, source: "verified_offer_cache", liveProviderSearch: false, providers: getProviderStatuses().filter((provider) => session.category === "stays" ? provider.id === "hotelbeds" || provider.id === "nuitee" : provider.id === "travelpayouts") });
   } catch (error) {
     console.error("Wayfare search retrieval failed", error);
     return NextResponse.json({ error: "Search results are temporarily unavailable" }, { status: 503 });
