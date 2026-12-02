@@ -41,3 +41,22 @@ Do not commit credentials or paste them into source code. Hotelbeds evaluation c
 - Travelpayouts: sign in at https://app.travelpayouts.com/ → Profile → API token. Copy the existing token; do not click Update token unless you intend to invalidate the old token used by other integrations.
 - Hotelbeds: register at https://developer.hotelbeds.com/register/, then retrieve the Hotel API key and secret from the dashboard. Evaluation requests use https://api.test.hotelbeds.com.
 - Nuitée Connect: create an account at https://connect.nuitee.com/, then open Developer tools → API Keys and copy the sandbox key. A production key requires account/payment setup.
+
+
+## Travelpayouts integrations added
+
+- `POST /api/travelpayouts/links` — server-side partner-link creation through the official Travelpayouts Links API. The destination URL is restricted to the selected partner's approved domain, and the API token never reaches the browser.
+- `POST /api/travelpayouts/flights` — Aviasales GraphQL Flight Data API for cached one-way price insights by IATA origin, destination and month. Responses are explicitly labelled cached; this is not live inventory.
+- `GET /api/integrations` and `/integrations` — safe readiness dashboard for Travelpayouts, transfer and hotel APIs, plus optional partner feeds. It never displays secret values.
+
+### Additional environment variables
+
+See `.env.example`. Add real credentials in Vercel Project Settings → Environment Variables, then redeploy:
+
+- `TRAVELPAYOUTS_API_TOKEN` — Profile → API token. This powers the partner-link and Aviasales cached-data endpoints, provided the relevant brand/project access is active.
+- `TRAVELPAYOUTS_TRS_ID` and `TRAVELPAYOUTS_MARKER` — defaults are the existing Wayfare Travelpayouts project and marker; override only if the account project changes.
+- `INTUI_API_TOKEN` — only after intui.travel supplies the API credential for the connected partner program.
+- `TIQETS_FEED_URL`, `VIATOR_FEED_URL`, `AIRALO_FEED_URL`, `OMIO_DATA_URL`, `WEGOTRIP_API_TOKEN` — optional feed/API locations or credentials, only when actually supplied by each program.
+- Hotelbeds and Nuitée variables remain independent supplier credentials and are not included in Travelpayouts.
+
+The Aviasales GraphQL Data API is based on cached search insights. Real-time Aviasales Flight Search API requires separate approval and is not represented as connected by this implementation. Hotel search remains unavailable until a hotel supplier API is approved, configured and tested.
