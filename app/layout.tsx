@@ -13,12 +13,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script
           id="travelpayouts-drive"
-          nowprocket=""
-          data-noptimize="1"
-          data-cfasync="false"
-          data-wpfc-render="false"
-          seraph-accel-crit="1"
-          data-no-defer="1"
           data-cmp-ab="2"
           dangerouslySetInnerHTML={{
             __html: `(function () {
