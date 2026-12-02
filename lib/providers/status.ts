@@ -19,6 +19,14 @@ const definitions: ProviderDefinition[] = [
     mode: "affiliate_api",
   },
   {
+    id: "intui",
+    name: "intui.travel",
+    category: ["transfers"],
+    requiredEnv: ["INTUI_API_TOKEN"],
+    setupUrl: "https://app.travelpayouts.com/",
+    mode: "live_api",
+  },
+  {
     id: "hotelbeds",
     name: "Hotelbeds",
     category: ["stays"],
