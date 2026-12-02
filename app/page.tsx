@@ -4,121 +4,108 @@ import { useMemo, useState } from "react";
 import { affiliatePartners, type TravelCategory } from "@/lib/affiliate-partners";
 
 type Section = "hotels" | "flights" | "cars" | "activities" | "transfers" | "esim" | "storage" | "insurance" | "all";
-const sections: { id: Section; title: string; icon: string }[] = [
-  { id: "hotels", title: "Hotels", icon: "▤" }, { id: "flights", title: "Flights", icon: "✈" },
-  { id: "cars", title: "Car rental", icon: "⌑" }, { id: "activities", title: "Things to do", icon: "✧" },
-  { id: "transfers", title: "Transfers", icon: "↗" }, { id: "esim", title: "eSIM", icon: "▥" },
-  { id: "storage", title: "Luggage", icon: "▣" }, { id: "insurance", title: "Travel extras", icon: "＋" },
+const sections: { id: Section; title: string; icon: string; note: string }[] = [
+  { id: "hotels", title: "Stays", icon: "⌂", note: "Hotels, resorts & unique stays" },
+  { id: "flights", title: "Flights", icon: "✈", note: "Airlines & flight providers" },
+  { id: "cars", title: "Cars", icon: "▰", note: "Car and bike rental" },
+  { id: "activities", title: "Things to do", icon: "✧", note: "Tickets, tours & attractions" },
+  { id: "transfers", title: "Transfers", icon: "⇄", note: "Airport and city transfers" },
+  { id: "esim", title: "eSIM", icon: "▥", note: "Mobile data around the world" },
+  { id: "storage", title: "Luggage", icon: "▣", note: "Luggage storage" },
+  { id: "insurance", title: "Travel extras", icon: "＋", note: "Travel protection & claims" },
 ];
 const categoryMap: Record<Exclude<Section, "hotels" | "all">, TravelCategory[]> = {
   flights: ["flights"], cars: ["cars", "bikes"], activities: ["activities", "tours"],
   transfers: ["transfers"], esim: ["esim"], storage: ["storage"], insurance: ["insurance"],
 };
+const logoDomains: Record<string, string> = {
+  Aviasales:"aviasales.com",Klook:"klook.com",Tiqets:"tiqets.com",KKday:"kkday.com",WeGoTrip:"wegotrip.com",
+  "Go City":"gocity.com","Welcome Pickups":"welcomepickups.com",GetTransfer:"gettransfer.com",Kiwitaxi:"kiwitaxi.com",
+  "intui.travel":"intui.travel",Localrent:"localrent.com",GetRentacar:"getrentacar.com",EconomyBookings:"economybookings.com",
+  QEEQ:"qeeq.com","Auto Europe":"autoeurope.com",BikesBooking:"bikesbooking.com",Yesim:"yesim.tech",GigSky:"gigsky.com",
+  Airalo:"airalo.com",Drimsim:"drimsim.com",Saily:"saily.com","Radical Storage":"radicalstorage.com",Compensair:"compensair.com",
+};
+const destinations = [
+  {name:"The Italian escape",place:"Amalfi Coast, Italy",image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=85"},
+  {name:"City break, reimagined",place:"Lisbon, Portugal",image:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=900&q=85"},
+  {name:"A little farther away",place:"Bali, Indonesia",image:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=85"},
+];
+const adSlots = [
+  {id:"home-leaderboard",label:"Homepage feature",size:"970 × 90",title:"Your next great trip starts here",copy:"A premium promotional space for an approved travel partner.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&q=80"},
+  {id:"results-inline",label:"Search results promotion",size:"728 × 100",title:"Make more of every stop",copy:"A clearly marked sponsored placement between organic results.",image:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=80"},
+];
 
 export default function Home() {
-  const [section, setSection] = useState<Section>("hotels");
-  const [destination, setDestination] = useState("");
-  const [departure, setDeparture] = useState("");
-  const [returnDate, setReturnDate] = useState("");
-  const [travellers, setTravellers] = useState("2");
-  const [rooms, setRooms] = useState("1");
-  const [submitted, setSubmitted] = useState(false);
-  const [sort, setSort] = useState("recommended");
-  const [mobileFilters, setMobileFilters] = useState(false);
-  const [preferences, setPreferences] = useState<string[]>([]);
-  const [maxBudget, setMaxBudget] = useState("");
+  const [section,setSection]=useState<Section>("hotels");
+  const [destination,setDestination]=useState("");
+  const [departure,setDeparture]=useState("");
+  const [returnDate,setReturnDate]=useState("");
+  const [travellers,setTravellers]=useState("2");
+  const [rooms,setRooms]=useState("1");
+  const [submitted,setSubmitted]=useState(false);
+  const [sort,setSort]=useState("recommended");
+  const [preferences,setPreferences]=useState<string[]>([]);
+  const [maxBudget,setMaxBudget]=useState("");
+  const [adPreview,setAdPreview]=useState(true);
+  const active=sections.find(x=>x.id===section);
+  const partners=useMemo(()=>{
+    if(section==="all") return affiliatePartners;
+    if(section==="hotels") return [];
+    const categories=categoryMap[section];
+    return affiliatePartners.filter(p=>p.category.some(c=>categories.includes(c)));
+  },[section]);
+  const toggle=(v:string)=>setPreferences(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);
+  const search=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setSubmitted(true);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});};
+  const showPartners=()=>{setSection("all");setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});};
 
-  const activeSection = sections.find((item) => item.id === section);
-  const partners = useMemo(() => {
-    if (section === "all") return affiliatePartners;
-    if (section === "hotels") return [];
-    const categories = categoryMap[section];
-    return affiliatePartners.filter((partner) => partner.category.some((category) => categories.includes(category)));
-  }, [section]);
+  return <main className="site">
+    <header className="header">
+      <a className="brand" href="#"><span className="brand-mark">w.</span><span>wayfare</span></a>
+      <nav className="nav"><a href="#search">Discover</a><a href="#services">Travel services</a><a href="#destinations">Inspiration</a><a href="#about">About</a></nav>
+      <div className="head-right"><button className="currency">EGP⌄</button><a className="my-trips" href="#results">My shortlist <span>↗</span></a><button className="mobile-menu" aria-label="Menu">☰</button></div>
+    </header>
 
-  const togglePreference = (value: string) => setPreferences((current) => current.includes(value) ? current.filter((item) => item !== value) : [...current, value]);
-  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitted(true);
-    document.getElementById("partner-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  return (
-    <main className="site">
-      <header className="header">
-        <a className="wordmark" href="#" aria-label="Wayfare home"><span className="wordmark-symbol">W</span><span>wayfare<span className="wordmark-period">.</span></span></a>
-        <nav className="main-nav"><a href="#search">Explore</a><a href="#partner-results">Travel partners</a><a href="#how-it-works">How it works</a></nav>
-        <div className="header-actions"><span className="currency">USD <span>⌄</span></span><button className="account-button" type="button">My trips <span>↗</span></button><button className="menu-button" type="button" aria-label="Open menu">☰</button></div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-inner">
-          <div className="eyebrow"><span className="eyebrow-line" /> A BETTER WAY TO GET THERE</div>
-          <h1>Travel well.<br /><em>Choose wisely.</em></h1>
-          <p className="hero-copy">Compare the options. Find what fits. Your next trip starts with a clearer view of the possibilities.</p>
-          <div className="search-panel" id="search">
-            <div className="service-tabs" role="tablist" aria-label="Travel service">
-              {sections.map((item) => <button type="button" role="tab" aria-selected={section === item.id} className={section === item.id ? "service-tab active" : "service-tab"} key={item.id} onClick={() => { setSection(item.id); setSubmitted(false); }}><span className="tab-icon">{item.icon}</span>{item.title}</button>)}
+    <section className="hero">
+      <div className="hero-photo"/>
+      <div className="hero-content">
+        <div className="kicker"><span/> INDEPENDENT TRAVEL COMPARISON</div>
+        <h1>The world is wide.<br/><i>Your options should be too.</i></h1>
+        <p className="hero-lede">Compare travel providers side by side. Find the right price, the right details, and the right way to go.</p>
+        <div className="search-shell" id="search">
+          <div className="tabs">{sections.map(s=><button key={s.id} className={section===s.id?"tab selected":"tab"} onClick={()=>{setSection(s.id);setSubmitted(false);}}><span>{s.icon}</span>{s.title}</button>)}</div>
+          <form onSubmit={search}>
+            <div className="fields">
+              <label className="field field-destination"><small>{section==="flights"?"FROM / TO":"WHERE TO?"}</small><span className="field-value"><b>⌖</b><input required value={destination} onChange={e=>setDestination(e.target.value)} placeholder={section==="flights"?"Departure city or airport":"City, region or property"}/></span></label>
+              <label className="field"><small>{section==="flights"?"DEPARTURE":"CHECK IN"}</small><input type="date" value={departure} onChange={e=>setDeparture(e.target.value)}/></label>
+              <label className="field"><small>{section==="flights"?"RETURN":"CHECK OUT"}</small><input type="date" value={returnDate} onChange={e=>setReturnDate(e.target.value)}/></label>
+              <label className="field field-guests"><small>TRAVELLERS / ROOMS</small><span className="field-value"><select value={travellers} onChange={e=>setTravellers(e.target.value)}>{[1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} guests</option>)}</select><select value={rooms} onChange={e=>setRooms(e.target.value)}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} rooms</option>)}</select></span></label>
+              <button className="search-button">Explore options <span>→</span></button>
             </div>
-            <form onSubmit={submitSearch}>
-              <div className="search-fields">
-                <label className="search-field destination-field"><span className="field-label">{section === "flights" ? "FROM / TO" : section === "esim" ? "COUNTRY OR REGION" : "DESTINATION"}</span><span className="field-input"><span className="field-symbol">⌖</span><input value={destination} onChange={(event) => setDestination(event.target.value)} placeholder={section === "flights" ? "City or airport" : "Where are you going?"} required /></span></label>
-                <label className="search-field"><span className="field-label">{section === "flights" ? "DEPARTURE" : section === "esim" ? "TRAVEL DATE" : "CHECK IN"}</span><input type="date" value={departure} onChange={(event) => setDeparture(event.target.value)} /></label>
-                <label className="search-field"><span className="field-label">{section === "flights" ? "RETURN" : "CHECK OUT"}</span><input type="date" value={returnDate} onChange={(event) => setReturnDate(event.target.value)} /></label>
-                <label className="search-field compact-field"><span className="field-label">{section === "hotels" ? "GUESTS / ROOMS" : "TRAVELLERS"}</span><span className="field-input"><select value={travellers} onChange={(event) => setTravellers(event.target.value)}>{[1,2,3,4,5,6,7,8,9].map((value) => <option key={value} value={value}>{value} {value === 1 ? "person" : "people"}</option>)}</select><span className="field-separator">·</span><select value={rooms} onChange={(event) => setRooms(event.target.value)}><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option></select></span></label>
-                <button className="search-submit" type="submit">Search options <span>↗</span></button>
-              </div>
-              <div className="search-footer"><span><i /> Search across our travel partner network</span><span>Compare first. Book with the provider.</span></div>
-            </form>
-          </div>
-          <div className="hero-proof"><span>Independent comparison</span><span>Multiple travel partners</span><span>Direct provider booking</span></div>
+            <div className="search-caption"><span>✓ No booking fees from Wayfare</span><span>Compare first. Book securely with the provider.</span></div>
+          </form>
         </div>
-        <div className="hero-index">01 <span>/</span> FIND YOUR WAY</div>
-      </section>
+        <div className="trust-line"><span>Curated travel partners</span><span>Transparent choices</span><span>Provider-direct booking</span></div>
+      </div>
+      <div className="hero-stamp">GO FURTHER <b>✳</b> SPEND WISER</div>
+    </section>
 
-      <section className="intro-strip">
-        <div><span className="section-label">THE WAYFARE APPROACH</span><h2>One place to explore.<br /><em>More ways to choose.</em></h2></div>
-        <p>Different providers, different strengths. We organise the options by the journey you are planning, so you can see where to look and make the choice that works for you.</p>
-      </section>
+    <section className="partner-ribbon"><span>YOUR TRIP, MORE POSSIBILITIES</span><div>{["Aviasales","Klook","Yesim","Airalo","Tiqets","QEEQ"].map(n=><span key={n} className="ribbon-logo"><img src={"https://www.google.com/s2/favicons?domain="+logoDomains[n]+"&sz=64"} alt=""/>{n}</span>)}</div></section>
 
-      <section className="results-area" id="partner-results">
-        <div className="results-heading"><div><span className="section-label">{submitted ? "YOUR SEARCH" : "OUR PARTNER NETWORK"}</span><h2>{submitted ? "Explore " + (activeSection?.title.toLowerCase() ?? "travel") + " options" : "Start with what you need"}</h2><p>{submitted ? "Partner options for " + destination + (departure ? " · " + departure : "") + (returnDate ? " – " + returnDate : "") + "." : "Choose a travel service to see the providers available through Wayfare."}</p></div><button className="filter-toggle" type="button" onClick={() => setMobileFilters(!mobileFilters)}>Refine preferences <span>☷</span></button></div>
-        <div className="results-layout">
-          <aside className={mobileFilters ? "filter-panel filter-open" : "filter-panel"}>
-            <div className="filter-title-row"><strong>Refine your search</strong><button type="button" onClick={() => { setPreferences([]); setMaxBudget(""); }}>Reset</button></div>
-            <div className="filter-group"><span className="filter-heading">YOUR PRIORITIES</span>
-              {["Lowest total price","Free cancellation","Breakfast included","Flexible dates","Highly rated","Pay later"].map((item) => <label className="filter-check" key={item}><input type="checkbox" checked={preferences.includes(item)} onChange={() => togglePreference(item)} /><span className="custom-check" />{item}</label>)}
-            </div>
-            <div className="filter-group"><span className="filter-heading">MAXIMUM BUDGET</span><label className="budget-input"><span>$</span><input type="number" min="0" placeholder="No limit" value={maxBudget} onChange={(event) => setMaxBudget(event.target.value)} /></label><span className="filter-hint">Set a target budget in your selected currency.</span></div>
-            <div className="filter-group"><span className="filter-heading">SORT PROVIDERS</span><select className="sort-select" value={sort} onChange={(event) => setSort(event.target.value)}><option value="recommended">Recommended</option><option value="name">Provider name</option><option value="mobile">App availability</option></select></div>
-            <p className="filter-disclaimer">Preferences help organise your search. Live offer filtering requires each provider’s search integration.</p>
-          </aside>
-          <div className="provider-content">
-            {section === "hotels" ? <div className="empty-state"><div className="empty-icon">⌂</div><span className="section-label">HOTEL PARTNERS NEEDED</span><h3>We’re preparing the stay search.</h3><p>Your current Travelpayouts list does not include a dedicated hotel booking partner. We’ll add hotel comparison when a hotel programme and its approved search feed or API are connected.</p><button type="button" onClick={() => { setSection("flights"); setSubmitted(false); }}>Explore available travel partners <span>→</span></button></div> :
-            partners.length === 0 ? <div className="empty-state"><h3>No partner is connected to this category yet.</h3></div> :
-            <>
-              <div className="provider-toolbar"><span><strong>{partners.length}</strong> partner destinations <small>· Affiliate links ready where supplied</small></span><span className="live-indicator"><i /> PARTNER DIRECTORY</span></div>
-              <div className="provider-grid">
-                {[...partners].sort((a,b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "mobile" ? a.mobile.localeCompare(b.mobile) : 0).map((partner) => {
-                  const available = Boolean(partner.affiliateUrl || partner.shortUrl);
-                  return <article className="provider-card" key={partner.name}>
-                    <div className="provider-card-top"><div className="provider-monogram">{partner.name.replace(/[^A-Za-z]/g, "").slice(0,2).toUpperCase()}</div><span className="provider-type">{partner.mobile === "web-and-app" ? "WEB + APP" : "WEB"}</span></div>
-                    <h3>{partner.name}</h3><div className="provider-meta"><span>Reward rate</span><strong>{partner.reward}</strong></div>
-                    <div className="provider-meta"><span>Mobile tracking</span><strong>{partner.mobile === "web-and-app" ? "Web & app" : "Web only"}</strong></div>
-                    {available ? <a className="provider-link" href={partner.affiliateUrl || partner.shortUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Explore with {partner.name} <span>↗</span></a> : <button className="provider-link disabled" type="button" disabled>Affiliate link not supplied</button>}
-                  </article>;
-                })}
-              </div>
-              <div className="affiliate-note"><span>ⓘ</span><p>These are partner entry points, not live price quotations. Your supplied links track referrals; real-time cross-provider prices, availability and comparable totals will appear after each provider’s approved API, feed or search widget is integrated. No sample prices are shown as real offers.</p></div>
-            </>}
-          </div>
-        </div>
-      </section>
+    {adPreview&&<section className="ad-wrap"><div className="ad-label">ADVERTISEMENT · SAMPLE CREATIVE</div><div className="ad-banner"><img src={adSlots[0].image} alt="Coastal travel destination"/><div><small>WAYFARE PARTNER SPOTLIGHT</small><h2>{adSlots[0].title}</h2><p>{adSlots[0].copy}</p></div><span className="ad-cta">Explore campaign ↗</span></div><div className="ad-admin"><span>Preview mode: sample ad placement</span><button onClick={()=>setAdPreview(false)}>Hide sample ads</button></div></section>}
 
-      <section className="how-section" id="how-it-works"><div><span className="section-label">A CLEARER WAY TO TRAVEL</span><h2>Compare the details.<br /><em>Choose with confidence.</em></h2></div><div className="how-steps"><article><span>01</span><h3>Tell us what you need</h3><p>Choose a service, destination and dates. Add the details that matter to your trip.</p></article><article><span>02</span><h3>Explore trusted providers</h3><p>Wayfare brings partner options together and will compare live offers as approved search integrations become available.</p></article><article><span>03</span><h3>Book directly</h3><p>Choose the provider and complete your booking on its own secure website or app.</p></article></div></section>
+    <section className="services" id="services"><div className="section-top"><div><span className="eyebrow-dark">ONE TRAVEL DESK</span><h2>Everything for the<br/><i>journey ahead.</i></h2></div><p>Start with the part of your trip you are planning. We’ll show you the travel providers available in that category, with more live comparisons added as integrations go online.</p></div>
+      <div className="service-grid">{sections.map((s,i)=><button className={section===s.id?"service-card chosen":"service-card"} key={s.id} onClick={()=>{setSection(s.id);setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}}><span className="service-number">0{i+1}</span><b>{s.icon}</b><strong>{s.title}</strong><small>{s.note}</small><span className="service-arrow">↗</span></button>)}</div>
+    </section>
 
-      <footer className="footer"><a className="wordmark" href="#"><span className="wordmark-symbol">W</span><span>wayfare<span className="wordmark-period">.</span></span></a><span>Make the journey yours.</span><small>© 2026 Wayfare · Travel comparison</small></footer>
-    </main>
-  );
+    <section className="destination-section" id="destinations"><div className="section-top"><div><span className="eyebrow-dark">A LITTLE INSPIRATION</span><h2>Somewhere worth<br/><i>going.</i></h2></div><p>Explore a few ideas, then search providers for the pieces that make your trip yours.</p></div><div className="destination-grid">{destinations.map(d=><article className="destination-card" key={d.name}><img src={d.image} alt={d.place}/><div><small>TRAVEL INSPIRATION</small><h3>{d.name}</h3><p>{d.place}</p><button onClick={()=>{setDestination(d.place);setSection("hotels");document.getElementById("search")?.scrollIntoView({behavior:"smooth"});}}>Explore destination ↗</button></div></article>)}</div></section>
+
+    <section className="results" id="results"><div className="section-top results-top"><div><span className="eyebrow-dark">{submitted?"YOUR SEARCH":"PARTNER DIRECTORY"}</span><h2>{submitted?"Explore your options":section==="all"?"Our travel partners":(active?.title??"Travel")+" providers"}</h2><p>{submitted?"Your search: "+destination+(departure?" · "+departure:"")+(returnDate?" – "+returnDate:""):"Choose a provider and continue to its official booking experience."}</p></div><button className="all-partners" onClick={showPartners}>View all partners ↗</button></div>
+      <div className="result-layout"><aside className="filters"><div className="filter-heading"><b>Fine-tune your choice</b><button onClick={()=>{setPreferences([]);setMaxBudget("");}}>Reset</button></div><small>WHAT MATTERS MOST</small>{["Lowest price","Free cancellation","Flexible booking","Top rated","Breakfast included","Pay later"].map(v=><label key={v}><input type="checkbox" checked={preferences.includes(v)} onChange={()=>toggle(v)}/><span/>{v}</label>)}<small>MAXIMUM BUDGET</small><input className="budget" type="number" placeholder="No limit" value={maxBudget} onChange={e=>setMaxBudget(e.target.value)}/><small>ORDER PROVIDERS</small><select className="order" value={sort} onChange={e=>setSort(e.target.value)}><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="mobile">Mobile availability</option></select><p>Filters are preference controls. Live offer-level filtering activates when approved provider search feeds are connected.</p></aside>
+        <div className="provider-results">{section==="hotels"?<div className="integration-state"><span>⌂</span><small>HOTEL SEARCH INTEGRATION</small><h3>Hotel comparison is the next major connection.</h3><p>We are not showing invented hotel listings or prices. The hotel provider programme and live search feed/API must be connected before Wayfare can compare the same property across booking sites.</p><button onClick={()=>setSection("flights")}>Browse connected categories ↗</button></div>:<><div className="provider-count"><b>{partners.length} providers</b><span>Affiliate destinations · Not live quotes</span></div><div className="provider-list">{[...partners].sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="mobile"?a.mobile.localeCompare(b.mobile):0).map(p=><article className="provider-row" key={p.name}><div className="provider-identity"><div className="provider-logo"><img src={"https://www.google.com/s2/favicons?domain="+(logoDomains[p.name]??"travelpayouts.com")+"&sz=128"} alt={p.name+" logo"} onError={e=>{e.currentTarget.style.display="none";}}/><span>{p.name.slice(0,1)}</span></div><div><h3>{p.name}</h3><small>{p.category.join(" · ")}</small></div></div><div className="provider-facts"><small>PARTNER REWARD</small><b>{p.reward}</b></div><div className="provider-facts"><small>TRACKING</small><b>{p.mobile==="web-and-app"?"Web + app":"Web"}</b></div>{p.shortUrl?<a className="provider-visit" href={p.shortUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Visit partner <span>↗</span></a>:<span className="pending-link">Link pending</span>}</article>)}</div>{adPreview&&<div className="inline-ad"><span>ADVERTISEMENT · SAMPLE</span><div><b>{adSlots[1].title}</b><small>{adSlots[1].copy}</small></div><img src={adSlots[1].image} alt="Beach travel"/></div>}<p className="disclosure">Wayfare may earn a commission when you book through a partner link. This does not guarantee the lowest price. Partner reward percentages are affiliate commission terms, not customer discounts or price comparisons.</p></>}</div>
+      </div>
+    </section>
+
+    <section className="editorial" id="about"><div><span className="eyebrow-dark">THE WAYFARE DIFFERENCE</span><h2>More than a list<br/>of links.</h2></div><div className="editorial-copy"><p>Our goal is to make travel choices easier to understand: compare the total cost, the important conditions, and the provider behind each offer. We’ll rank by the traveller’s priorities—not by commission.</p><div className="editorial-points"><span>01 / Price transparency</span><span>02 / Useful filters</span><span>03 / Clear partner disclosure</span></div></div></section>
+    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">w.</span><span>wayfare</span></a><span>Travel further. Choose better.</span><small>© 2026 Wayfare · Affiliate disclosure · Privacy · Terms</small></footer>
+  </main>;
 }
