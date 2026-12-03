@@ -3,6 +3,7 @@ package com.lomatravel.app.ui.screens
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -64,6 +65,7 @@ fun SplashScreen(vm: MainViewModel, onDone: (onboardingDone: Boolean) -> Unit) {
 
 private data class Page(val title: Int, val body: Int, val icon: ImageVector, val c1: Long, val c2: Long)
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingScreen(onFinish: () -> Unit) {
     val pages = remember {
