@@ -164,3 +164,6 @@ body{background:#fff;color:var(--loma-ink);font-family:'Plus Jakarta Sans','Cair
  .footer-column a{font-size:11px}
  .footer-bottom{padding:16px 6%;font-size:9px;flex-direction:column;gap:7px}
 }
+
+.footer-note{font-size:11px;line-height:1.9;color:#aeb9c9;margin:0;max-width:260px}
+@media(max-width:760px){.footer-note{font-size:10px}}
