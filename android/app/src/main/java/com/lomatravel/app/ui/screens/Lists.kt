@@ -62,6 +62,7 @@ fun FavoritesScreen(vm: MainViewModel, onDestination: (String) -> Unit, onPartne
     val favs by vm.favorites.collectAsStateWithLifecycle()
     val partnersState = vm.partners
     val context = LocalContext.current
+    val context = LocalContext.current
     LomaScaffold(stringResource(R.string.fav_title)) { padding ->
         if (favs.isEmpty()) {
             Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
