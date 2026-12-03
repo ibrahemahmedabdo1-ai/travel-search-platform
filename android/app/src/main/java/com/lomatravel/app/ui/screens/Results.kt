@@ -169,7 +169,7 @@ fun PartnerResultCard(p: Partner, fav: Boolean, onDetails: () -> Unit, onFav: ()
                 Monogram(p.name)
                 Column(Modifier.weight(1f)) {
                     Text(p.name, style = MaterialTheme.typography.titleMedium)
-                    val cats = p.categories.joinToString(" \u00B7 ") { stringResource(apiCategoryLabel(it)) }
+                    val cats = p.categories.joinToString(" \u00B7 ") { context.getString(apiCategoryLabel(it)) }
                     Text(cats, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 FavoriteButton(fav, onFav)
