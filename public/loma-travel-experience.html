@@ -104,19 +104,19 @@
 
             <!-- Center Category Navigation Pills -->
             <nav id="navCenterLinks" class="hidden lg:flex items-center gap-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1">
-                <button onclick="switchSearchMode('stays')" id="nav-stays" class="nav-pill px-4 py-1.5 rounded-full bg-white text-midnight text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                <a href="/stays" id="nav-stays" class="nav-pill px-4 py-1.5 rounded-full bg-white text-midnight text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
                     <i data-lucide="building-2" class="w-3.5 h-3.5 text-sapphire"></i>
                     <span data-i18n="navStays">الإقامات والفنادق</span>
                 </button>
-                <button onclick="switchSearchMode('flights')" id="nav-flights" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                <a href="/flights" id="nav-flights" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                     <i data-lucide="plane" class="w-3.5 h-3.5"></i>
                     <span data-i18n="navFlights">رحلات الطيران</span>
                 </button>
-                <button onclick="switchSearchMode('bundles')" id="nav-bundles" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                <a href="/packages" id="nav-bundles" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
                     <span data-i18n="navBundles">طيران + فندق</span>
-                </button>
-                <a href="#trendingSection" class="px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5">
+                </a>
+                <a href="/destinations" class="px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5">
                     <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
                     <span data-i18n="navVip">وجهات النخبة</span>
                 </a>
