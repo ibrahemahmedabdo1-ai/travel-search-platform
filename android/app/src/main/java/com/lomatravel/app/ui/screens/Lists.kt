@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lomatravel.app.R
@@ -60,6 +61,7 @@ private fun TripRow(t: TripEntity, onOpen: () -> Unit, onDelete: () -> Unit) {
 fun FavoritesScreen(vm: MainViewModel, onDestination: (String) -> Unit, onPartner: (String) -> Unit) {
     val favs by vm.favorites.collectAsStateWithLifecycle()
     val partnersState = vm.partners
+    val context = LocalContext.current
     LomaScaffold(stringResource(R.string.fav_title)) { padding ->
         if (favs.isEmpty()) {
             Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
