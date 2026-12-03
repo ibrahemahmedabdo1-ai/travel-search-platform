@@ -3,116 +3,115 @@
 import { useMemo, useState } from "react";
 import { affiliatePartners, type TravelCategory } from "@/lib/affiliate-partners";
 
+type Mode = "stays" | "flights" | "bundles";
 type Section = "hotels" | "flights" | "cars" | "activities" | "transfers" | "esim" | "storage" | "insurance" | "all";
 type FlightOffer = { departureAt: string | null; price: number; tripDuration: number | null; bookingUrl: string };
-const sections: { id: Section; title: string; icon: string; note: string }[] = [
-  { id: "hotels", title: "Stays", icon: "⌂", note: "Hotels, resorts & unique stays" },
-  { id: "flights", title: "Flights", icon: "✈", note: "Airlines & flight providers" },
-  { id: "cars", title: "Cars", icon: "▰", note: "Car and bike rental" },
-  { id: "activities", title: "Things to do", icon: "✧", note: "Tickets, tours & attractions" },
-  { id: "transfers", title: "Transfers", icon: "⇄", note: "Airport and city transfers" },
-  { id: "esim", title: "eSIM", icon: "▥", note: "Mobile data around the world" },
-  { id: "storage", title: "Luggage", icon: "▣", note: "Luggage storage" },
-  { id: "insurance", title: "Travel extras", icon: "＋", note: "Travel protection & claims" },
+const services: {id:Exclude<Section,"all">;en:string;ar:string;icon:string;note:string}[] = [
+  {id:"hotels",en:"Hotels & resorts",ar:"الفنادق والمنتجعات",icon:"🏨",note:"Hotels, resorts & unique stays"},
+  {id:"flights",en:"Flights",ar:"رحلات الطيران",icon:"✈️",note:"Airlines and flight providers"},
+  {id:"cars",en:"Car rentals",ar:"تأجير السيارات",icon:"🚘",note:"Cars, bikes and road trips"},
+  {id:"activities",en:"Tours & activities",ar:"الجولات والأنشطة",icon:"🎟️",note:"Tickets, tours and attractions"},
+  {id:"transfers",en:"Airport transfers",ar:"التوصيلات",icon:"🚐",note:"Airport and city transfers"},
+  {id:"esim",en:"eSIM & connectivity",ar:"شرائح eSIM",icon:"📶",note:"Mobile data around the world"},
+  {id:"storage",en:"Luggage storage",ar:"تخزين الأمتعة",icon:"🧳",note:"Explore hands-free"},
+  {id:"insurance",en:"Travel protection",ar:"حماية السفر",icon:"🛡️",note:"Insurance and flight support"},
 ];
-const categoryMap: Record<Exclude<Section, "hotels" | "all">, TravelCategory[]> = {
-  flights: ["flights"], cars: ["cars", "bikes"], activities: ["activities", "tours"],
-  transfers: ["transfers"], esim: ["esim"], storage: ["storage"], insurance: ["insurance"],
+const categoryMap: Record<Exclude<Section,"hotels"|"all">,TravelCategory[]> = {
+  flights:["flights"],cars:["cars","bikes"],activities:["activities","tours"],transfers:["transfers"],esim:["esim"],storage:["storage"],insurance:["insurance"],
 };
-const logoDomains: Record<string, string> = {
-  Aviasales:"aviasales.com",Klook:"klook.com",Tiqets:"tiqets.com",KKday:"kkday.com",WeGoTrip:"wegotrip.com",
-  "Go City":"gocity.com","Welcome Pickups":"welcomepickups.com",GetTransfer:"gettransfer.com",Kiwitaxi:"kiwitaxi.com",
-  "intui.travel":"intui.travel",Localrent:"localrent.com",GetRentacar:"getrentacar.com",EconomyBookings:"economybookings.com",
-  QEEQ:"qeeq.com","Auto Europe":"autoeurope.com",BikesBooking:"bikesbooking.com",Yesim:"yesim.tech",GigSky:"gigsky.com",
-  Airalo:"airalo.com",Drimsim:"drimsim.com",Saily:"saily.com","Radical Storage":"radicalstorage.com",Compensair:"compensair.com",
-};
-const destinations = [
-  {name:"The Italian escape",place:"Amalfi Coast, Italy",image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=85"},
-  {name:"City break, reimagined",place:"Lisbon, Portugal",image:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=900&q=85"},
-  {name:"A little farther away",place:"Bali, Indonesia",image:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=85"},
+const domains:Record<string,string>={Aviasales:"aviasales.com",Klook:"klook.com",Tiqets:"tiqets.com",KKday:"kkday.com",WeGoTrip:"wegotrip.com","Go City":"gocity.com","Welcome Pickups":"welcomepickups.com",GetTransfer:"gettransfer.com",Kiwitaxi:"kiwitaxi.com","intui.travel":"intui.travel",Localrent:"localrent.com",GetRentacar:"getrentacar.com",EconomyBookings:"economybookings.com",QEEQ:"qeeq.com","Auto Europe":"autoeurope.com",BikesBooking:"bikesbooking.com",Yesim:"yesim.tech",GigSky:"gigsky.com",Airalo:"airalo.com",Drimsim:"drimsim.com",Saily:"saily.com","Radical Storage":"radicalstorage.com",Compensair:"compensair.com"};
+const destinations=[
+ {name:"Dubai · UAE",ar:"دبي · الإمارات",place:"Dubai, UAE",image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&q=85"},
+ {name:"Santorini · Greece",ar:"سانتوريني · اليونان",place:"Santorini, Greece",image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1000&q=85"},
+ {name:"Kyoto · Japan",ar:"كيوتو · اليابان",place:"Kyoto, Japan",image:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000&q=85"},
 ];
-const adSlots = [
-  {id:"home-leaderboard",label:"Homepage feature",size:"970 × 90",title:"Your next great trip starts here",copy:"A premium promotional space for an approved travel partner.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&q=80"},
-  {id:"results-inline",label:"Search results promotion",size:"728 × 100",title:"Make more of every stop",copy:"A clearly marked sponsored placement between organic results.",image:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=80"},
+const ads=[
+ {title:"Your next great trip starts here",copy:"A premium promotional space for an approved travel partner.",image:"https://images.unsplash.com/photo-1500530850850-6b7a5c6c5f6d?w=1200&q=80"},
+ {title:"Make more of every stop",copy:"Discover experiences that make every journey memorable.",image:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=80"},
 ];
-
-export default function Home() {
-  const [section,setSection]=useState<Section>("hotels");
-  const [destination,setDestination]=useState("");
-  const [origin,setOrigin]=useState("");
-  const [flightOffers,setFlightOffers]=useState<FlightOffer[]>([]);
-  const [flightDataStatus,setFlightDataStatus]=useState("");
-  const [departure,setDeparture]=useState("");
-  const [returnDate,setReturnDate]=useState("");
-  const [travellers,setTravellers]=useState("2");
-  const [rooms,setRooms]=useState("1");
-  const [submitted,setSubmitted]=useState(false);
-  const [searchStatus,setSearchStatus]=useState("");
-  const [searchSessionId,setSearchSessionId]=useState("");
-  const [sort,setSort]=useState("recommended");
-  const [preferences,setPreferences]=useState<string[]>([]);
-  const [maxBudget,setMaxBudget]=useState("");
-  const [adPreview,setAdPreview]=useState(true);
-  const active=sections.find(x=>x.id===section);
-  const partners=useMemo(()=>{
-    if(section==="all") return affiliatePartners;
-    if(section==="hotels") return [];
-    const categories=categoryMap[section];
-    return affiliatePartners.filter(p=>p.category.some(c=>categories.includes(c)));
-  },[section]);
-  const toggle=(v:string)=>setPreferences(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);
-  const search=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setSubmitted(true);setSearchStatus("Saving your search and checking verified offers…");setSearchSessionId("");setFlightOffers([]);setFlightDataStatus("");document.getElementById("results")?.scrollIntoView({behavior:"smooth"});const categoryMap:Record<string,string>={hotels:"stays",flights:"flights",cars:"cars",activities:"activities",transfers:"transfers",esim:"esim",storage:"storage",insurance:"insurance"};try{const response=await fetch("/api/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:categoryMap[section]??"stays",origin:section==="flights"?origin:undefined,destination,departureDate:departure||undefined,returnDate:returnDate||undefined,travellers:Number(travellers),filters:{preferences,maxBudget:maxBudget||null,rooms:Number(rooms)}})});const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Search failed");setSearchSessionId(payload.search.id);setSearchStatus(payload.message);if(section==="flights"){const month=departure?departure.slice(0,7):new Date().toISOString().slice(0,7);const flightResponse=await fetch("/api/travelpayouts/flights",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({origin,destination,month,limit:8})});const flightPayload=await flightResponse.json();if(flightResponse.ok){setFlightOffers(flightPayload.offers||[]);setFlightDataStatus(flightPayload.note||"Cached Aviasales flight insights.");}else{setFlightDataStatus(flightPayload.error||"Aviasales cached flight data is not connected yet.");}}}catch(error){setSearchStatus(error instanceof Error?error.message:"Search service is temporarily unavailable.");}};
-  const showPartners=()=>{setSection("all");setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});};
-
-  return <main className="site">
-    <header className="header">
-      <a className="brand" href="/" aria-label="Loma Travel home"><img className="brand-logo" src="/loma-travel-logo.svg" alt="Loma Travel" /></a>
-      <nav className="nav"><a href="#search">Discover</a><a href="#services">Travel services</a><a href="/partners">Our partners</a><a href="/integrations">Integrations</a><a href="#destinations">Inspiration</a></nav>
-      <div className="head-right"><button className="currency">EGP⌄</button><a className="my-trips" href="#results">My shortlist <span>↗</span></a><button className="mobile-menu" aria-label="Menu">☰</button></div>
-    </header>
-
-    <section className="hero">
-      <div className="hero-photo"/>
-      <div className="hero-content">
-        <div className="kicker"><span/> INDEPENDENT TRAVEL COMPARISON</div>
-        <h1>The world is wide.<br/><i>Your options should be too.</i></h1>
-        <p className="hero-lede">Compare travel providers side by side. Find the right price, the right details, and the right way to go.</p>
-        <div className="search-shell" id="search">
-          <div className="tabs">{sections.map(s=><button key={s.id} className={section===s.id?"tab selected":"tab"} onClick={()=>{setSection(s.id);setSubmitted(false);}}><span className="tab-icon" aria-hidden="true">{({hotels:"🏨",flights:"✈️",cars:"🚘",activities:"🎟️",transfers:"🚐",esim:"📶",storage:"🧳",insurance:"🛡️"} as Record<string,string>)[s.id]}</span>{s.title}</button>)}</div>
-          <form onSubmit={search}>
-            <div className="fields">
-              <label className="field field-destination"><small>{section==="flights"?"FLIGHT ROUTE (IATA CODES)":"WHERE TO?"}</small>{section==="flights"?<span className="field-value flight-route-inputs"><input required aria-label="Origin IATA code" maxLength={3} value={origin} onChange={e=>setOrigin(e.target.value.toUpperCase())} placeholder="From · CAI"/><b>→</b><input required aria-label="Destination IATA code" maxLength={3} value={destination} onChange={e=>setDestination(e.target.value.toUpperCase())} placeholder="To · DXB"/></span>:<span className="field-value"><b>⌖</b><input required value={destination} onChange={e=>setDestination(e.target.value)} placeholder="City, region or property"/></span>}</label>
-              <label className="field"><small>{section==="flights"?"DEPARTURE":"CHECK IN"}</small><input type="date" value={departure} onChange={e=>setDeparture(e.target.value)}/></label>
-              <label className="field"><small>{section==="flights"?"RETURN":"CHECK OUT"}</small><input type="date" value={returnDate} onChange={e=>setReturnDate(e.target.value)}/></label>
-              <label className="field field-guests"><small>TRAVELLERS / ROOMS</small><span className="field-value"><select value={travellers} onChange={e=>setTravellers(e.target.value)}>{[1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} guests</option>)}</select><select value={rooms} onChange={e=>setRooms(e.target.value)}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} rooms</option>)}</select></span></label>
-              <button className="search-button">Explore options <span>→</span></button>
-            </div>
-            <div className="search-caption"><span>✓ No booking fees from Loma Travel</span><span>Compare first. Book securely with the provider.</span></div>
-          </form>
-        </div>
-        <div className="trust-line"><span>Curated travel partners</span><span>Transparent choices</span><span>Provider-direct booking</span></div>
+export default function Home(){
+ const [mode,setMode]=useState<Mode>("stays"),[section,setSection]=useState<Section>("hotels");
+ const [destination,setDestination]=useState(""),[origin,setOrigin]=useState("CAI");
+ const [departure,setDeparture]=useState(""),[returnDate,setReturnDate]=useState("");
+ const [travellers,setTravellers]=useState("2"),[rooms,setRooms]=useState("1");
+ const [currency,setCurrency]=useState("USD"),[language,setLanguage]=useState<"en"|"ar">("en");
+ const [submitted,setSubmitted]=useState(false),[status,setStatus]=useState(""),[sessionId,setSessionId]=useState("");
+ const [offers,setOffers]=useState<FlightOffer[]>([]),[flightNote,setFlightNote]=useState("");
+ const [preferences,setPreferences]=useState<string[]>([]),[budget,setBudget]=useState(""),[sort,setSort]=useState("recommended");
+ const [adVisible,setAdVisible]=useState(true),[scene,setScene]=useState(0),[wishlist,setWishlist]=useState<string[]>([]);
+ const ar=language==="ar";
+ const partners=useMemo(()=>section==="all"?affiliatePartners:section==="hotels"?[]:affiliatePartners.filter(p=>p.category.some(c=>categoryMap[section].includes(c))),[section]);
+ const toggle=(v:string)=>setPreferences(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);
+ const chooseMode=(next:Mode)=>{setMode(next);setSection(next==="flights"?"flights":"hotels");setSubmitted(false);};
+ const search=async(e:React.FormEvent<HTMLFormElement>)=>{
+  e.preventDefault();setSubmitted(true);setStatus(ar?"جارٍ حفظ البحث والتحقق من العروض المتاحة...":"Saving your search and checking available partner data...");setSessionId("");setOffers([]);setFlightNote("");
+  document.getElementById("results")?.scrollIntoView({behavior:"smooth"});
+  try{
+   const category=mode==="flights"?"flights":"stays";
+   const response=await fetch("/api/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,origin:mode!=="stays"?origin:undefined,destination,departureDate:departure||undefined,returnDate:returnDate||undefined,travellers:Number(travellers),filters:{preferences,maxBudget:budget||null,rooms:Number(rooms),mode}})});
+   const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Search failed");
+   setSessionId(payload.search.id);setStatus(payload.message);
+   if(mode==="flights"||mode==="bundles"){
+    const month=departure?departure.slice(0,7):new Date().toISOString().slice(0,7);
+    const r=await fetch("/api/travelpayouts/flights",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({origin,destination,month,limit:8})});
+    const data=await r.json();if(r.ok){setOffers(data.offers||[]);setFlightNote(data.note||"Cached Aviasales flight insights.");}else setFlightNote(data.error||"Cached flight data is not available.");
+   }
+  }catch(err){setStatus(err instanceof Error?err.message:"Search service is temporarily unavailable.");}
+ };
+ const resetFilters=()=>{setPreferences([]);setBudget("");setSort("recommended");};
+ const showAll=()=>{setSection("all");setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});};
+ const heroImage=["https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2200&q=90","https://images.unsplash.com/photo-1533105079780-92b9be482077?w=2200&q=90","https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=2200&q=90"][scene];
+ return <main className={ar?"site is-rtl":"site"} dir={ar?"rtl":"ltr"}>
+  <header className="voy-header">
+   <a className="loma-brand" href="/" aria-label="Loma Travel"><img src="/loma-travel-logo.svg" alt="Loma Travel"/><span>LOMA <b>TRAVEL</b></span></a>
+   <nav className="voy-nav"><a href="#search">{ar?"اكتشف":"Discover"}</a><a href="#services">{ar?"خدمات السفر":"Travel services"}</a><a href="/partners">{ar?"شركاؤنا":"Our partners"}</a><a href="#destinations">{ar?"الوجهات":"Destinations"}</a></nav>
+   <div className="voy-actions">
+    <label className="currency-control"><span>◎</span><select value={currency} onChange={e=>setCurrency(e.target.value)} aria-label="Currency"><option>USD</option><option>EGP</option><option>SAR</option><option>AED</option><option>EUR</option></select></label>
+    <button className="language-control" onClick={()=>setLanguage(ar?"en":"ar")}>◎ <span>{ar?"English":"العربية"}</span></button>
+    <button className="wishlist-control" onClick={()=>document.getElementById("destinations")?.scrollIntoView({behavior:"smooth"})} aria-label="Saved destinations">♡<i>{wishlist.length}</i></button>
+    <a className="trips-control" href="#results">▣ <span>{ar?"رحلاتي":"My trips"}</span></a>
+   </div>
+  </header>
+  <section className="voy-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(5,13,29,.83),rgba(5,13,29,.38)),linear-gradient(0deg,rgba(5,13,29,.72),transparent 60%),url("${heroImage}")`}}>
+   <div className="voy-hero-inner">
+    <div className="hero-topline"><span className="live-dot"/>{ar?"اكتشف العالم — قارن خيارات السفر في مكان واحد":"THE WORLD, OPENED UP · YOUR JOURNEY STARTS HERE"}</div>
+    <div className="hero-heading-row"><div><h1>{ar?<>اكتشف العالم،<em> وسافر بأذكى اختيار.</em></>:<>The world is yours.<em> Make every journey count.</em></>}</h1><p>{ar?"قارن الإقامات والرحلات وتجارب السفر من شركاء عالميين، واختر الأنسب لرحلتك.":"Compare stays, flights and experiences from travel partners around the world. Find the option that fits your journey."}</p></div>
+     <div className="scene-switcher">{destinations.map((d,i)=><button key={d.name} onClick={()=>setScene(i)} className={scene===i?"active":""}>{ar?d.ar:d.name}</button>)}</div>
+    </div>
+    <div className="voy-search-card" id="search">
+     <div className="search-tabs">
+      <button className={mode==="stays"?"active":""} onClick={()=>chooseMode("stays")}>▣ <span>{ar?"الفنادق والإقامات":"Stays & hotels"}</span></button>
+      <button className={mode==="flights"?"active":""} onClick={()=>chooseMode("flights")}>✈ <span>{ar?"رحلات الطيران":"Flights"}</span></button>
+      <button className={mode==="bundles"?"active":""} onClick={()=>chooseMode("bundles")}>✧ <span>{ar?"طيران + فندق":"Flight + hotel"}</span><b>-25%</b></button>
+      <span className="search-assurance">♧ {ar?"خيارات واضحة وحجز لدى مزود الخدمة":"Clear choices · Book with the provider"}</span>
+     </div>
+     <form onSubmit={search}>
+      <div className="voy-fields">
+       {mode!=="stays"&&<label className="voy-field"><small>{ar?"من مطار":"FROM AIRPORT"}</small><span>✈ <input required maxLength={3} value={origin} onChange={e=>setOrigin(e.target.value.toUpperCase())} placeholder="CAI"/></span></label>}
+       <label className="voy-field destination-field"><small>{mode==="flights"?(ar?"إلى مطار (رمز IATA)":"TO AIRPORT · IATA"):(ar?"الوجهة أو المدينة أو الفندق":"DESTINATION, CITY OR HOTEL")}</small><span>⌖ <input required value={destination} onChange={e=>setDestination(mode==="flights"?e.target.value.toUpperCase():e.target.value)} placeholder={mode==="flights"?"DXB · LHR · JED":(ar?"إلى أين تريد الذهاب؟":"Where would you like to go?")}/></span></label>
+       <label className="voy-field"><small>{mode==="flights"?(ar?"المغادرة":"DEPARTURE"):(ar?"تاريخ الوصول":"CHECK-IN")}</small><input required type="date" value={departure} onChange={e=>setDeparture(e.target.value)}/></label>
+       <label className="voy-field"><small>{mode==="flights"?(ar?"العودة":"RETURN"):(ar?"تاريخ المغادرة":"CHECK-OUT")}</small><input type="date" value={returnDate} onChange={e=>setReturnDate(e.target.value)}/></label>
+       <label className="voy-field guest-field"><small>{ar?"المسافرون / الغرف":"GUESTS / ROOMS"}</small><span><select value={travellers} onChange={e=>setTravellers(e.target.value)}>{[1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} {ar?"مسافر":"guests"}</option>)}</select><select value={rooms} onChange={e=>setRooms(e.target.value)}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} {ar?"غرفة":"rooms"}</option>)}</select></span></label>
+       <button className="voy-submit">{ar?"ابحث الآن":"Search"} <b>↗</b></button>
       </div>
-      <div className="hero-stamp">GO FURTHER <b>✳</b> SPEND WISER</div>
-    </section>
-
-    <section className="partner-ribbon"><span>YOUR TRIP, MORE POSSIBILITIES</span><div>{["Aviasales","Klook","Yesim","Airalo","Tiqets","QEEQ"].map(n=><span key={n} className="ribbon-logo"><img src={"https://www.google.com/s2/favicons?domain="+logoDomains[n]+"&sz=64"} alt=""/>{n}</span>)}</div></section>
-
-    {adPreview&&<section className="ad-wrap"><div className="ad-label">ADVERTISEMENT · SAMPLE CREATIVE</div><div className="ad-banner"><img src={adSlots[0].image} alt="Coastal travel destination"/><div><small>LOMA TRAVEL PARTNER SPOTLIGHT</small><h2>{adSlots[0].title}</h2><p>{adSlots[0].copy}</p></div><span className="ad-cta">Explore campaign ↗</span></div><div className="ad-admin"><span>Preview mode: sample ad placement</span><button onClick={()=>setAdPreview(false)}>Hide sample ads</button></div></section>}
-
-    <section className="services" id="services"><div className="section-top"><div><span className="eyebrow-dark">ONE TRAVEL DESK</span><h2>Everything for the<br/><i>journey ahead.</i></h2></div><p>Start with the part of your trip you are planning. We’ll show you the travel providers available in that category, with more live comparisons added as integrations go online.</p></div>
-      <div className="service-grid">{sections.map((s,i)=><button className={section===s.id?"service-card chosen":"service-card"} key={s.id} onClick={()=>{setSection(s.id);setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}}><span className="service-number">0{i+1}</span><b className="service-icon">{({hotels:"🏨",flights:"✈️",cars:"🚘",activities:"🎟️",transfers:"🚐",esim:"📶",storage:"🧳",insurance:"🛡️"} as Record<string,string>)[s.id]}</b><strong>{s.title}</strong><small>{s.note}</small><span className="service-arrow">↗</span></button>)}</div>
-    </section>
-
-    <section className="destination-section" id="destinations"><div className="section-top"><div><span className="eyebrow-dark">A LITTLE INSPIRATION</span><h2>Somewhere worth<br/><i>going.</i></h2></div><p>Explore a few ideas, then search providers for the pieces that make your trip yours.</p></div><div className="destination-grid">{destinations.map(d=><article className="destination-card" key={d.name}><img src={d.image} alt={d.place}/><div><small>TRAVEL INSPIRATION</small><h3>{d.name}</h3><p>{d.place}</p><button onClick={()=>{setDestination(d.place);setSection("hotels");document.getElementById("search")?.scrollIntoView({behavior:"smooth"});}}>Explore destination ↗</button></div></article>)}</div></section>
-
-    <section className="results" id="results"><div className="section-top results-top"><div><span className="eyebrow-dark">{submitted?"YOUR SEARCH":"PARTNER DIRECTORY"}</span><h2>{submitted?"Explore your options":section==="all"?"Our travel partners":(active?.title??"Travel")+" providers"}</h2><p>{submitted?"Your search: "+(section==="flights"?origin+" → ":"")+destination+(departure?" · "+departure:"")+(returnDate?" – "+returnDate:""):"Choose a provider and continue to its official booking experience."}</p></div><button className="all-partners" onClick={showPartners}>View all partners ↗</button></div>
-      {submitted&&<p className="search-api-status" role="status">{searchStatus}{searchSessionId?` · Search ref ${searchSessionId.slice(0,8)}`:""}</p>}
-      <div className="result-layout"><aside className="filters"><div className="filter-heading"><b>Fine-tune your choice</b><button onClick={()=>{setPreferences([]);setMaxBudget("");}}>Reset</button></div><small>WHAT MATTERS MOST</small>{["Lowest price","Free cancellation","Flexible booking","Top rated","Breakfast included","Pay later"].map(v=><label key={v}><input type="checkbox" checked={preferences.includes(v)} onChange={()=>toggle(v)}/><span/>{v}</label>)}<small>MAXIMUM BUDGET</small><input className="budget" type="number" placeholder="No limit" value={maxBudget} onChange={e=>setMaxBudget(e.target.value)}/><small>ORDER PROVIDERS</small><select className="order" value={sort} onChange={e=>setSort(e.target.value)}><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="mobile">Mobile availability</option></select><p>Filters are preference controls. Live offer-level filtering activates when approved provider search feeds are connected.</p></aside>
-        <div className="provider-results">{section==="hotels"?<div className="integration-state"><span>⌂</span><small>HOTEL SEARCH INTEGRATION</small><h3>Hotel comparison is the next major connection.</h3><p>We are not showing invented hotel listings or prices. The hotel provider programme and live search feed/API must be connected before Loma Travel can compare the same property across booking sites.</p><button onClick={()=>setSection("flights")}>Browse connected categories ↗</button></div>:<><div className="provider-count"><b>{partners.length} providers</b><span>Affiliate destinations · Not live quotes</span></div>{section==="flights"&&submitted&&<div className="flight-data-panel"><div><small>AVIASALES · CACHED FLIGHT DATA</small><h3>Flight price insights</h3><p>{flightDataStatus||"Searching cached flight data…"}</p></div>{flightOffers.length?flightOffers.map((offer,index)=><article className="flight-offer" key={offer.bookingUrl+index}><div><b>{offer.price.toLocaleString()}</b><small>Provider-returned price indicator · verify final currency and fare</small></div><div><b>{offer.departureAt?new Date(offer.departureAt).toLocaleDateString():"Date not supplied"}</b><small>{offer.tripDuration===null?"Duration unavailable":offer.tripDuration+" min (provider data)"}</small></div><a href={offer.bookingUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Check with Aviasales ↗</a></article>):<p className="flight-empty">No cached flight insights were returned. You can still continue to the Aviasales partner search below.</p>}</div>}<div className="provider-list">{[...partners].sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="mobile"?a.mobile.localeCompare(b.mobile):0).map(p=><article className="provider-row" key={p.name}><div className="provider-identity"><div className="provider-logo"><img src={"https://www.google.com/s2/favicons?domain="+(logoDomains[p.name]??"travelpayouts.com")+"&sz=128"} alt={p.name+" logo"} onError={e=>{e.currentTarget.style.display="none";}}/><span>{p.name.slice(0,1)}</span></div><div><h3>{p.name}</h3><small>{p.category.join(" · ")}</small></div></div><div className="provider-facts"><small>PARTNER REWARD</small><b>{p.reward}</b></div><div className="provider-facts"><small>TRACKING</small><b>{p.mobile==="web-and-app"?"Web + app":"Web"}</b></div>{p.shortUrl?<a className="provider-visit" href={`/api/partners/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}/go${searchSessionId?`?sessionId=${encodeURIComponent(searchSessionId)}&destination=${encodeURIComponent(destination)}`:""}`} target="_blank" rel="sponsored nofollow noopener noreferrer">Visit partner <span>↗</span></a>:<span className="pending-link">Link pending</span>}</article>)}</div>{adPreview&&<div className="inline-ad"><span>ADVERTISEMENT · SAMPLE</span><div><b>{adSlots[1].title}</b><small>{adSlots[1].copy}</small></div><img src={adSlots[1].image} alt="Beach travel"/></div>}<p className="disclosure">Loma Travel may earn a commission when you book through a partner link. This does not guarantee the lowest price. Partner reward percentages are affiliate commission terms, not customer discounts or price comparisons.</p></>}</div>
-      </div>
-    </section>
-
-    <section className="editorial" id="about"><div><span className="eyebrow-dark">THE LOMA TRAVEL DIFFERENCE</span><h2>More than a list<br/>of links.</h2></div><div className="editorial-copy"><p>Our goal is to make travel choices easier to understand: compare the total cost, the important conditions, and the provider behind each offer. We’ll rank by the traveller’s priorities—not by commission.</p><div className="editorial-points"><span>01 / Price transparency</span><span>02 / Useful filters</span><span>03 / Clear partner disclosure</span></div></div></section>
-    <footer className="footer"><div className="footer-brand"><a className="brand" href="#"><span className="brand-mark">w.</span><span>Loma Travel</span></a><span>Travel further. Choose better.</span></div><div className="footer-links"><a href="/partners">Our travel partners</a><a href="/integrations">Integrations</a><a href="#services">Explore services</a><a href="#about">About Loma Travel</a></div><small>© 2026 Loma Travel · Affiliate disclosure · Privacy · Terms</small></footer>
-  </main>;
+      <div className="search-foot"><span>✓ {ar?"بدون رسوم حجز من Loma Travel":"No booking fees charged by Loma Travel"}</span><span>{ar?"قد تختلف الأسعار النهائية لدى مزود الحجز":"Final prices and availability are confirmed by each provider"}</span></div>
+     </form>
+    </div>
+    <div className="hero-proof"><span>✦ {ar?"شركاء سفر عالميون":"Global travel partners"}</span><span>✦ {ar?"شفافية في الاختيارات":"Transparent choices"}</span><span>✦ {ar?"الحجز لدى المزود":"Provider-direct booking"}</span></div>
+   </div>
+   <div className="hero-orbit">LOMA <b>✳</b> GO FURTHER</div>
+  </section>
+  <section className="brand-strip"><span>{ar?"شركاؤنا حول العالم":"TRAVEL PARTNERS AROUND THE WORLD"}</span>{["Aviasales","Klook","Tiqets","KKday","Yesim","Airalo","QEEQ"].map(n=><div key={n}><img src={`https://www.google.com/s2/favicons?domain=${domains[n]}&sz=64`} alt=""/><b>{n}</b></div>)}</section>
+  {adVisible&&<section className="sample-ad"><div className="ad-eyebrow">ADVERTISEMENT · SAMPLE PLACEMENT</div><div className="sample-ad-card"><img src={ads[0].image} alt="Travel landscape"/><div><small>LOMA TRAVEL PARTNER SPOTLIGHT</small><h2>{ads[0].title}</h2><p>{ads[0].copy}</p></div><span>Explore ↗</span></div><button className="hide-ad" onClick={()=>setAdVisible(false)}>Hide sample placements</button></section>}
+  <section className="voy-section services-section" id="services"><div className="voy-section-head"><div><small>{ar?"كل ما تحتاجه للرحلة":"ONE PLACE FOR THE JOURNEY"}</small><h2>{ar?"كل تفاصيل رحلتك،<em> في مكان واحد.</em>":<>Everything you need.<em> All in one journey.</em></>}</h2></div><p>{ar?"من الإقامة إلى التنقل والأنشطة، اكتشف خدمات السفر المتاحة عبر شركائنا.":"From where you stay to how you get around, explore travel services from our partner network."}</p></div><div className="voy-service-grid">{services.map((s,i)=><button key={s.id} className={section===s.id?"voy-service active": "voy-service"} onClick={()=>{setSection(s.id);setMode(s.id==="flights"?"flights":"stays");setSubmitted(false);document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}}><small>0{i+1}</small><b>{s.icon}</b><strong>{ar?s.ar:s.en}</strong><span>{s.note}</span><i>↗</i></button>)}</div></section>
+  <section className="voy-section destination-section" id="destinations"><div className="voy-section-head"><div><small>{ar?"إلهام لرحلتك القادمة":"FIND YOUR NEXT SOMEWHERE"}</small><h2>{ar?"وجهات تستحق<em> أن تعيشها.</em>":<>Places worth<em> the journey.</em></>}</h2></div><p>{ar?"اختر وجهة لتبدأ استكشاف خيارات السفر المتاحة.":"A little inspiration for your next escape. Choose a destination to start exploring."}</p></div><div className="voy-destination-grid">{destinations.map((d,i)=><article key={d.name} className="voy-destination"><img src={d.image} alt={d.name}/><button className="save-destination" onClick={()=>setWishlist(old=>old.includes(d.name)?old.filter(x=>x!==d.name):[...old,d.name])}>{wishlist.includes(d.name)?"♥":"♡"}</button><div><small>0{i+1} · {ar?"وجهة مختارة":"CURATED DESTINATION"}</small><h3>{ar?d.ar:d.name}</h3><button onClick={()=>{setDestination(d.place);setMode("stays");setSection("hotels");document.getElementById("search")?.scrollIntoView({behavior:"smooth"});}}>{ar?"استكشف الوجهة":"Explore destination"} ↗</button></div></article>)}</div></section>
+  <section className="voy-section results-section" id="results"><div className="voy-section-head"><div><small>{submitted?(ar?"نتائج بحثك":"YOUR SEARCH"):(ar?"شبكة شركائنا":"OUR PARTNER NETWORK")}</small><h2>{submitted?(ar?"استكشف خياراتك":"Explore your options"):(section==="all"?(ar?"جميع الشركاء":"All travel partners"):(services.find(s=>s.id===section)?.[ar?"ar":"en"]||"Travel")+" · "+(ar?"الشركاء":"Partners"))}</h2><p>{submitted?(destination+(departure?" · "+departure:"")+(returnDate?" – "+returnDate:"")):(ar?"اختر مزود الخدمة وانتقل إلى موقعه لإتمام الحجز.":"Choose a provider and continue to its booking experience.")}</p></div><button className="all-partners" onClick={showAll}>{ar?"عرض كل الشركاء":"View all partners"} ↗</button></div>
+   {submitted&&<div className="search-status" role="status">{status}{sessionId?" · Ref "+sessionId.slice(0,8):""}</div>}
+   <div className="voy-results-layout"><aside className="voy-filters"><div><b>{ar?"خصص النتائج":"Fine-tune your choice"}</b><button onClick={resetFilters}>{ar?"إعادة ضبط":"Reset"}</button></div><small>{ar?"ما يهمك":"WHAT MATTERS MOST"}</small>{["Lowest price","Free cancellation","Flexible booking","Top rated","Breakfast included","Pay later"].map(v=><label key={v}><input type="checkbox" checked={preferences.includes(v)} onChange={()=>toggle(v)}/>{v}</label>)}<small>{ar?"الحد الأقصى للميزانية":"MAXIMUM BUDGET"}</small><input className="budget-input" type="number" min="0" placeholder={ar?"بدون حد":"No limit"} value={budget} onChange={e=>setBudget(e.target.value)}/><small>{ar?"ترتيب الشركاء":"ORDER PARTNERS"}</small><select className="sort-input" value={sort} onChange={e=>setSort(e.target.value)}><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="mobile">Mobile availability</option></select><p>Filters are preference controls. Live offer-level filtering requires approved provider feeds.</p></aside>
+    <div className="voy-provider-results">{section==="hotels"?<div className="hotel-coming"><b>⌂</b><small>HOTEL SEARCH INTEGRATION</small><h3>{ar?"مقارنة الفنادق المباشرة قيد التجهيز":"Hotel comparison is being connected."}</h3><p>{ar?"لن نعرض أسعارًا أو توافرًا غير مؤكد. ستظهر المقارنة المباشرة عند تفعيل مصادر الفنادق المعتمدة.":"We do not invent hotel prices or availability. Live property comparisons will appear when verified hotel search feeds are connected."}</p><a href="/integrations">View integration status ↗</a></div>:<><div className="provider-count"><b>{partners.length} {ar?"شريك":"providers"}</b><span>Affiliate partners · Not live quotes</span></div>{(mode==="flights"||mode==="bundles")&&submitted&&<div className="flight-insights"><small>AVIASALES · CACHED FLIGHT INSIGHTS</small><h3>Flight price insights</h3><p>{flightNote||"Checking cached data…"}</p>{offers.length?offers.map((o,i)=><article key={o.bookingUrl+i}><b>{o.price.toLocaleString()} <small>provider price indicator</small></b><span>{o.departureAt?new Date(o.departureAt).toLocaleDateString():"Date unavailable"} · {o.tripDuration===null?"Duration unavailable":o.tripDuration+" min"}</span><a href={o.bookingUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">Check fare ↗</a></article>):<p>No cached insights returned. Continue to the partner search below.</p>}</div>}<div className="voy-provider-list">{[...partners].sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="mobile"?a.mobile.localeCompare(b.mobile):0).map(p=><article key={p.name}><div className="provider-brand"><span><img src={`https://www.google.com/s2/favicons?domain=${domains[p.name]||"travelpayouts.com"}&sz=128`} alt="" onError={e=>{e.currentTarget.style.display="none"}}/>{p.name.slice(0,1)}</span><div><b>{p.name}</b><small>{p.category.join(" · ")}</small></div></div><div className="provider-reward"><small>PARTNER REWARD</small><b>{p.reward}</b></div><div className="provider-reward"><small>PLATFORM</small><b>{p.mobile==="web-and-app"?"Web + app":"Web"}</b></div>{p.shortUrl?<a href={`/api/partners/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}/go${sessionId?"?sessionId="+encodeURIComponent(sessionId)+"&destination="+encodeURIComponent(destination):""}`} target="_blank" rel="sponsored nofollow noopener noreferrer">Visit partner ↗</a>:<span className="pending-provider">Link pending</span>}</article>)}</div>{adVisible&&<div className="inline-sample-ad"><img src={ads[1].image} alt="Travel experience"/><div><small>ADVERTISEMENT · SAMPLE</small><b>{ads[1].title}</b><span>{ads[1].copy}</span></div></div>}<p className="affiliate-disclosure">Loma Travel may earn a commission when you book through a partner link. Partner reward rates are affiliate terms, not customer discounts. Prices and availability are confirmed by the booking provider.</p></>}</div>
+   </div>
+  </section>
+  <section className="voy-editorial"><div><small>THE LOMA TRAVEL PROMISE</small><h2>{ar?"سافر أبعد،<em> واختر بذكاء.</em>":<>Travel further.<em> Choose better.</em></>}</h2></div><p>{ar?"نساعدك على اكتشاف خيارات السفر ومقارنة مزودي الخدمة بوضوح. نركز على تجربة المسافر وشفافية الشروط، لا على العمولة.":"We make travel choices easier to understand. Explore providers, compare the details that matter, and book directly with the provider. Our goal is to put the traveller first."}</p></section>
+  <footer className="voy-footer"><div className="footer-brand"><img src="/loma-travel-logo.svg" alt="Loma Travel"/><span>Travel further. Choose better.</span></div><nav><a href="/partners">Our partners</a><a href="/integrations">Integrations</a><a href="#services">Travel services</a><a href="#about">About Loma Travel</a></nav><small>© 2026 Loma Travel · Affiliate disclosure · Privacy · Terms</small></footer>
+ </main>;
 }
