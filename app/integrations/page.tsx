@@ -20,12 +20,12 @@ export default async function IntegrationsPage() {
   const total = data.integrations.length + data.partnerFeeds.length;
   return <main className="integration-page">
     <header className="header">
-      <Link className="brand" href="/"><span className="brand-mark">w.</span><span>wayfare</span></Link>
+      <Link className="brand" href="/" aria-label="Loma Travel home"><img className="brand-logo" src="/loma-travel-logo.svg" alt="Loma Travel" /></Link>
       <nav className="nav"><Link href="/">Discover</Link><Link href="/partners">Our partners</Link><Link href="/integrations">Integrations</Link></nav>
-      <Link className="my-trips" href="/">Back to Wayfare ↗</Link>
+      <Link className="my-trips" href="/">Back to Loma Travel ↗</Link>
     </header>
     <section className="integration-hero">
-      <span>WAYFARE OPERATIONS</span>
+      <span>LOMA TRAVEL OPERATIONS</span>
       <h1>Integration<br/><i>control center.</i></h1>
       <p>One place to review which partner APIs and data feeds are configured. Credentials remain on the server and are never displayed here.</p>
       <div className="integration-summary"><b>{ready} / {total}</b><span>integrations configured</span></div>
@@ -44,6 +44,6 @@ export default async function IntegrationsPage() {
       <div className="integration-notice"><b>Important</b><p>{data.note} Cached flight data is labelled as cached insight, not live inventory. Hotel live search stays disabled until an approved hotel supplier is connected and verified.</p></div>
       <div className="integration-actions"><Link href="/partners">Review affiliate partners ↗</Link><Link href="/">Open travel search ↗</Link></div>
     </section>
-    <footer className="footer"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-mark">w.</span><span>wayfare</span></Link><span>Travel further. Choose better.</span></div><small>© 2026 Wayfare · Integration readiness</small></footer>
+    <footer className="footer"><div className="footer-brand"><Link className="brand" href="/" aria-label="Loma Travel home"><img className="brand-logo" src="/loma-travel-logo.svg" alt="Loma Travel" /></Link><span>Travel further. Choose better.</span></div><small>© 2026 Loma Travel · Integration readiness</small></footer>
   </main>;
 }
