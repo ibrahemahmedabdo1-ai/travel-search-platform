@@ -16,7 +16,7 @@ const pages: Record<string, PageData> = {
   flights: { eyebrow:"FLIGHT DISCOVERY", title:"اعثر على رحلتك،", accent:"وقارن بذكاء.", intro:"استكشف خيارات الطيران ومؤشرات الأسعار المتاحة عبر شركائنا. الأسعار والتوافر النهائيان لدى مزود الحجز.", cta:"ابحث عن رحلات", cards:[
     {title:"رحلات دولية",subtitle:"قارن مسارات السفر بين المدن",image:image("photo-1436491865332-7a61a109cc05"),tag:"طيران"},
     {title:"وجهات بلا توقف",subtitle:"اكتشف خيارات الرحلات المباشرة",image:image("photo-1474302770737-173ee21bab63"),tag:"مسارات"},
-    {title:"سفر بمرونة",subtitle:"خيارات متعددة لمواعيد رحلتك",image:image("photo- plane"),tag:"مرونة"}
+    {title:"سفر بمرونة",subtitle:"خيارات متعددة لمواعيد رحلتك",image:image("photo-1436491865332-7a61a109cc05"),tag:"مرونة"}
   ]},
   packages: { eyebrow:"FLIGHT + STAY", title:"رحلتك كاملة،", accent:"في تجربة واحدة.", intro:"خطط لإقامة ورحلة متناسقتين، واستكشف خيارات السفر من مكان واحد.", cta:"اكتشف الباقات", cards:[
     {title:"عطلات المدينة",subtitle:"رحلة قصيرة بإقامة في قلب المدينة",image:image("photo-1519501025264-65ba15a82390"),tag:"مدينة"},
@@ -26,7 +26,7 @@ const pages: Record<string, PageData> = {
   destinations: { eyebrow:"THE WORLD, WELL CHOSEN", title:"وجهات تلهمك،", accent:"في كل موسم.", intro:"من المدن النابضة إلى الشواطئ الهادئة، ابدأ رحلتك باكتشاف المكان المناسب لك.", cta:"اكتشف الوجهات", cards:[
     {title:"دبي، الإمارات",subtitle:"مدينة تجمع التصميم والتجارب",image:image("photo-1512453979798-5ea266f8880c"),tag:"الشرق الأوسط"},
     {title:"سانتوريني، اليونان",subtitle:"قرى بيضاء وإطلالات بحرية",image:image("photo-1533105079780-92b9be482077"),tag:"أوروبا"},
-    {title:"كيوتو، اليابان",subtitle:"ثقافة عريقة وحدائق هادئة",image:image("photo-149397್ರ?"),tag:"آسيا"}
+    {title:"كيوتو، اليابان",subtitle:"ثقافة عريقة وحدائق هادئة",image:image("photo-1493976040374-85c8e12f0c0e"),tag:"آسيا"}
   ]},
   experiences: { eyebrow:"THINGS TO DO", title:"عِش المكان،", accent:"ولا تكتفِ بزيارته.", intro:"جولات وأنشطة وتجارب محلية تساعدك على اكتشاف كل وجهة بطريقتك.", cta:"استكشف التجارب", cards:[
     {title:"جولات المدينة",subtitle:"اكتشف القصص والأماكن المحلية",image:image("photo-1519501025264-65ba15a82390"),tag:"جولات"},
@@ -45,12 +45,12 @@ const pages: Record<string, PageData> = {
   ]},
   esim: { eyebrow:"STAY CONNECTED", title:"ابقَ متصلاً،", accent:"أينما وصلت.", intro:"تعرّف على خيارات شرائح eSIM للسفر، وتحقق من التغطية والباقات لدى الشريك قبل الشراء.", cta:"قارن شرائح السفر", cards:[
     {title:"eSIM للشرق الأوسط",subtitle:"خيارات اتصال لوجهات المنطقة",image:image("photo-1516321318423-f06f85e504b3"),tag:"منطقة"},
-    {title:"eSIM لأوروبا",subtitle:"اتصال أثناء التنقل بين الدول",image:image("photo-149 европ?"),tag:"أوروبا"},
+    {title:"eSIM لأوروبا",subtitle:"اتصال أثناء التنقل بين الدول",image:image("photo-1519608487953-e999c86e7455"),tag:"أوروبا"},
     {title:"باقات عالمية",subtitle:"خيارات لرحلات متعددة الوجهات",image:image("photo-1526778548025-fa2f459cd5c1"),tag:"عالمي"}
   ]},
   insurance: { eyebrow:"TRAVEL WITH CONFIDENCE", title:"سافر مطمئناً،", accent:"واستعد لما هو غير متوقع.", intro:"استكشف خيارات تأمين السفر لدى مزودين متخصصين، واقرأ التغطيات والاستثناءات قبل الاختيار.", cta:"استكشف التأمين", cards:[
     {title:"تأمين الرحلات",subtitle:"تعرف على خيارات التغطية",image:image("photo-1488646953014-85cb44e25828"),tag:"رحلات"},
-    {title:"تأمين العائلة",subtitle:"خيارات تناسب السفر الجماعي",image:image("photo- family"),tag:"عائلة"},
+    {title:"تأمين العائلة",subtitle:"خيارات تناسب السفر الجماعي",image:image("photo-1511895426328-dc8714191300"),tag:"عائلة"},
     {title:"مساعدة أثناء السفر",subtitle:"راجع خدمات الدعم المتاحة",image:image("photo-1516321318423-f06f85e504b3"),tag:"دعم"}
   ]},
   storage: { eyebrow:"TRAVEL LIGHT", title:"اترك حقائبك،", accent:"واستمتع بالمدينة.", intro:"ابحث عن خدمات تخزين الأمتعة في وجهتك من خلال شركاء متخصصين، مع مراجعة المواقع وساعات العمل.", cta:"ابحث عن تخزين", cards:[
