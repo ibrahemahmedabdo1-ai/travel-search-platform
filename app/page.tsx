@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { affiliatePartners, type TravelCategory } from "@/lib/affiliate-partners";
 
 type Section = "hotels" | "flights" | "cars" | "activities" | "transfers" | "esim" | "storage" | "insurance" | "all";
@@ -35,6 +35,47 @@ const adSlots = [
   {id:"home-leaderboard",label:"Homepage feature",size:"970 × 90",title:"Your next great trip starts here",copy:"A premium promotional space for an approved travel partner.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&q=80"},
   {id:"results-inline",label:"Search results promotion",size:"728 × 100",title:"Make more of every stop",copy:"A clearly marked sponsored placement between organic results.",image:"https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=800&q=80"},
 ];
+
+
+type AirportPlace = { type: string; code: string; name: string; country_name?: string; city_name?: string; country_code?: string };
+function AirportPicker({ label, value, onSelect, placeholder }: { label: string; value: string; onSelect: (code: string) => void; placeholder: string }) {
+  const [query, setQuery] = useState(value);
+  const [places, setPlaces] = useState<AirportPlace[]>([]);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => { setQuery(value); }, [value]);
+  useEffect(() => {
+    if (query.trim().length < 2 || (query.trim().toUpperCase() === value && /^[A-Z]{3}$/.test(value))) { setPlaces([]); return; }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(`/api/airports?term=${encodeURIComponent(query.trim())}&locale=en`, { signal: controller.signal });
+        const data = await response.json();
+        setPlaces(Array.isArray(data.places) ? data.places : []);
+        setOpen(true);
+      } catch { if (!controller.signal.aborted) setPlaces([]); }
+      finally { if (!controller.signal.aborted) setLoading(false); }
+    }, 250);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [query, value]);
+  return <div className="airport-picker">
+    <label className="airport-label">{label}</label>
+    <input aria-label={label} autoComplete="off" value={query} placeholder={placeholder}
+      onFocus={() => { if (places.length) setOpen(true); }}
+      onChange={e => { setQuery(e.target.value); onSelect(e.target.value.toUpperCase()); setOpen(true); }} />
+    {loading && <span className="airport-hint">Finding airports…</span>}
+    {open && places.length > 0 && <div className="airport-suggestions" role="listbox">
+      {places.map((place, index) => <button type="button" role="option" key={place.code + place.type + index}
+        onMouseDown={e => e.preventDefault()}
+        onClick={() => { onSelect(place.code); setQuery(`${place.name} (${place.code})`); setOpen(false); }}>
+        <span className="airport-suggestion-icon">{place.type === "airport" ? "✈" : "⌖"}</span>
+        <span><b>{place.name}</b><small>{place.type === "airport" ? "Airport" : "City"} · {place.city_name && place.city_name !== place.name ? place.city_name + " · " : ""}{place.country_name || ""}</small></span>
+        <strong>{place.code}</strong>
+      </button>)}
+    </div>}
+  </div>;
+}
 
 export default function Home() {
   const [section,setSection]=useState<Section>("hotels");
@@ -81,7 +122,7 @@ export default function Home() {
           <div className="tabs">{sections.map(s=><button key={s.id} className={section===s.id?"tab selected":"tab"} onClick={()=>{setSection(s.id);setSubmitted(false);}}><span className="tab-icon" aria-hidden="true">{({hotels:"🏨",flights:"✈️",cars:"🚘",activities:"🎟️",transfers:"🚐",esim:"📶",storage:"🧳",insurance:"🛡️"} as Record<string,string>)[s.id]}</span>{s.title}</button>)}</div>
           <form onSubmit={search}>
             <div className="fields">
-              <label className="field field-destination"><small>{section==="flights"?"FLIGHT ROUTE (IATA CODES)":"WHERE TO?"}</small>{section==="flights"?<span className="field-value flight-route-inputs"><input required aria-label="Origin IATA code" maxLength={3} value={origin} onChange={e=>setOrigin(e.target.value.toUpperCase())} placeholder="From · CAI"/><b>→</b><input required aria-label="Destination IATA code" maxLength={3} value={destination} onChange={e=>setDestination(e.target.value.toUpperCase())} placeholder="To · DXB"/></span>:<span className="field-value"><b>⌖</b><input required value={destination} onChange={e=>setDestination(e.target.value)} placeholder="City, region or property"/></span>}</label>
+              <div className="field field-destination"><small>{section==="flights"?"FLIGHT ROUTE":"WHERE TO?"}</small>{section==="flights"?<div className="flight-route-inputs"><AirportPicker label="From" value={origin} onSelect={setOrigin} placeholder="City or airport"/><b className="route-arrow">→</b><AirportPicker label="To" value={destination} onSelect={setDestination} placeholder="City or airport"/></div>:<span className="field-value"><b>⌖</b><input required value={destination} onChange={e=>setDestination(e.target.value)} placeholder="City, region or property"/></span>}</div>
               <label className="field"><small>{section==="flights"?"DEPARTURE":"CHECK IN"}</small><input type="date" value={departure} onChange={e=>setDeparture(e.target.value)}/></label>
               <label className="field"><small>{section==="flights"?"RETURN":"CHECK OUT"}</small><input type="date" value={returnDate} onChange={e=>setReturnDate(e.target.value)}/></label>
               <label className="field field-guests"><small>TRAVELLERS / ROOMS</small><span className="field-value"><select value={travellers} onChange={e=>setTravellers(e.target.value)}>{[1,2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n} guests</option>)}</select><select value={rooms} onChange={e=>setRooms(e.target.value)}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} rooms</option>)}</select></span></label>
