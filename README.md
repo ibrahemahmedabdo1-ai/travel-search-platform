@@ -60,3 +60,17 @@ See `.env.example`. Add real credentials in Vercel Project Settings → Environm
 - Hotelbeds and Nuitée variables remain independent supplier credentials and are not included in Travelpayouts.
 
 The Aviasales GraphQL Data API is based on cached search insights. Real-time Aviasales Flight Search API requires separate approval and is not represented as connected by this implementation. Hotel search remains unavailable until a hotel supplier API is approved, configured and tested.
+
+
+## Expanded travel API provider registry
+
+The integration center now tracks credentials and access requirements for:
+- Travelpayouts partner links and Aviasales cached flight-price data (not live flight availability).
+- intui.travel transfers.
+- Hotelbeds, Nuitée, Booking.com Demand API and Expedia Group Rapid for lodging and supported travel products.
+- Viator Affiliate API and Airalo Partner API.
+- Omio partner search for rail, bus and flight discovery (partner approval required).
+
+The registry exposes each provider's official setup and documentation links at `GET /api/integrations`. It deliberately distinguishes credentials-present from API-verified. No provider is marked verified until an authenticated live health/search test has been implemented and passed. Luggage storage and travel insurance remain affiliate/referral destinations unless a separately approved supplier API is obtained; existing affiliate URLs are preserved.
+
+Add provider secrets to Vercel Project Settings → Environment Variables for the intended environments. Never commit secrets. See `.env.example` for variable names.
