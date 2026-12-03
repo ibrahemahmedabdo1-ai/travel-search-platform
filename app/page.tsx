@@ -34,7 +34,7 @@ export default function Home(){
  const [destination,setDestination]=useState(""),[origin,setOrigin]=useState("CAI");
  const [departure,setDeparture]=useState(""),[returnDate,setReturnDate]=useState("");
  const [travellers,setTravellers]=useState("2"),[rooms,setRooms]=useState("1");
- const [currency,setCurrency]=useState("USD"),[language,setLanguage]=useState<"en"|"ar">("en");
+ const [currency,setCurrency]=useState("USD"),[language,setLanguage]=useState<"en"|"ar">("ar");
  const [submitted,setSubmitted]=useState(false),[status,setStatus]=useState(""),[sessionId,setSessionId]=useState("");
  const [offers,setOffers]=useState<FlightOffer[]>([]),[flightNote,setFlightNote]=useState("");
  const [preferences,setPreferences]=useState<string[]>([]),[budget,setBudget]=useState(""),[sort,setSort]=useState("recommended");
