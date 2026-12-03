@@ -167,3 +167,58 @@ body{background:#fff;color:var(--loma-ink);font-family:'Plus Jakarta Sans','Cair
 
 .footer-note{font-size:11px;line-height:1.9;color:#aeb9c9;margin:0;max-width:260px}
 @media(max-width:760px){.footer-note{font-size:10px}}
+
+/* Header containment and language-control repair */
+.voy-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);width:100%;min-height:82px;height:auto;padding:12px clamp(18px,4.5vw,76px);background:#fff;border-bottom:1px solid #e9edf3;box-shadow:0 5px 24px #0b112008}
+.loma-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:max-content;text-decoration:none;white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:.8px;color:#14213a}
+.loma-brand img{width:43px;height:43px;object-fit:contain;flex:0 0 auto}
+.loma-brand b{color:#b48b43}
+.voy-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,28px);min-width:0;flex:1}
+.voy-nav a{white-space:nowrap;text-decoration:none;color:#45536a;font-size:clamp(11px,.9vw,13px);font-weight:700}
+.voy-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;min-width:0}
+.voy-actions .currency-control,.voy-actions .language-control,.voy-actions .wishlist-control,.voy-actions .trips-control{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;max-width:100%;height:42px;padding:0 11px;border:1px solid #e2e7ef;border-radius:11px;background:#fff;color:#26344d;text-decoration:none;white-space:nowrap;line-height:1;overflow:visible}
+.voy-actions .currency-control select{min-width:48px;width:auto;border:0;background:transparent;color:inherit;font-size:12px;font-weight:800;outline:0;cursor:pointer}
+.voy-actions .language-control{font-size:12px;font-weight:800;cursor:pointer;direction:ltr}
+.voy-actions .language-control span{display:inline-block;white-space:nowrap;line-height:1.3}
+.voy-actions .control-icon,.voy-actions .control-icon-svg{width:18px;height:18px;flex:0 0 18px}
+.voy-actions .wishlist-control{width:42px;padding:0;position:relative}
+.voy-actions .wishlist-control i{font-style:normal;font-size:10px}
+.voy-actions .trips-control{font-size:12px;font-weight:800}
+.voy-header *{min-width:0}
+.voy-header .loma-brand,.voy-header .currency-control,.voy-header .language-control,.voy-header .trips-control{flex-shrink:0}
+@media(max-width:1180px){.voy-header{padding-inline:22px;gap:12px}.voy-nav{gap:11px}.voy-nav a{font-size:11px}.voy-actions{gap:5px}.voy-actions .currency-control,.voy-actions .language-control,.voy-actions .trips-control{padding-inline:8px;height:39px}.loma-brand{font-size:14px}.loma-brand img{width:37px;height:37px}}
+@media(max-width:900px){.voy-header{flex-wrap:wrap;justify-content:space-between;padding:10px 18px}.voy-nav{order:3;flex:1 0 100%;justify-content:center;padding:5px 0 2px}.voy-actions{margin-inline-start:auto}}
+@media(max-width:600px){.voy-header{min-height:64px;flex-wrap:nowrap;padding:8px 12px;gap:7px}.loma-brand{font-size:12px;gap:5px}.loma-brand img{width:31px;height:31px}.voy-nav{display:none}.voy-actions{gap:4px}.voy-actions .currency-control,.voy-actions .language-control{height:36px;padding:0 7px;border-radius:9px}.voy-actions .currency-control select{font-size:10px;min-width:39px}.voy-actions .language-control{font-size:10px;gap:4px}.voy-actions .language-control .control-icon-svg{width:15px;height:15px;flex-basis:15px}.voy-actions .wishlist-control,.voy-actions .trips-control{height:36px;width:34px;padding:0;border-radius:9px}.voy-actions .trips-control span{display:none}.voy-actions .wishlist-control i{font-size:9px}}
+@media(max-width:370px){.loma-brand span{display:none}.voy-actions .currency-control{gap:3px}.voy-actions .language-control{padding-inline:5px}}
+/* New editorial discovery, promotion and value sections */
+.ideas-section{background:#f2f5fa}
+.idea-grid{max-width:1380px;margin:auto;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:15px}
+.idea-card{height:330px;position:relative;overflow:hidden;border:0;border-radius:18px;padding:0;text-align:start;color:#fff;background:#101a2d;isolation:isolate}
+.idea-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#071020e8 0%,#0710201c 70%)}
+.idea-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.idea-card:hover img{transform:scale(1.06)}
+.idea-card span,.idea-card strong,.idea-card i{position:absolute;left:22px;right:22px}
+.idea-card span{bottom:104px;color:#f4d28d;font-size:10px;letter-spacing:1.3px;font-weight:800}
+.idea-card strong{bottom:52px;font-size:clamp(17px,2vw,25px);line-height:1.25}
+.idea-card i{bottom:22px;font-style:normal;font-size:12px;font-weight:700}
+.is-rtl .idea-card{text-align:right}
+.is-rtl .idea-card span,.is-rtl .idea-card strong,.is-rtl .idea-card i{left:22px;right:22px}
+.promo-band{max-width:1380px;margin:0 auto;padding:0 6% 65px;display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center;background:#f2f5fa}
+.promo-copy small{font-size:10px;letter-spacing:1.6px;color:#a27b39;font-weight:900}
+.promo-copy h2{font-size:clamp(28px,3.3vw,42px);line-height:1.2;color:#13203a;margin:12px 0}
+.promo-copy p{font-size:13px;line-height:1.9;color:#758197;max-width:500px}
+.promo-copy>a{display:inline-flex;margin-top:10px;padding:13px 18px;border-radius:10px;background:#14213a;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.promo-visual{height:280px;position:relative;overflow:hidden;border-radius:20px;background:#14213a}
+.promo-visual>img{width:100%;height:100%;object-fit:cover}
+.promo-visual>div{position:absolute;inset:auto 0 0;padding:24px;background:linear-gradient(0deg,#081326e8,transparent);display:flex;flex-direction:column;gap:7px;color:#fff}
+.promo-visual b{font-size:11px;letter-spacing:1.2px;color:#f3d18a}
+.promo-visual span{font-size:13px}
+.perks-section{background:#fff}
+.perks-grid{max-width:1380px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.perks-grid article{padding:27px;border:1px solid #e6ebf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f7f9fc)}
+.perks-grid article>b{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#eef2fc;color:#1d4ed8;font-size:23px}
+.perks-grid h3{font-size:17px;color:#17243c;margin:17px 0 8px}
+.perks-grid p{font-size:12px;line-height:1.9;color:#7c899e;margin:0}
+.is-rtl .promo-copy{text-align:right}
+.is-rtl .promo-visual>div{text-align:right}
+@media(max-width:760px){.idea-grid{grid-template-columns:1fr;gap:10px}.idea-card{height:240px}.idea-card span{bottom:87px;font-size:9px}.idea-card strong{bottom:43px;font-size:20px}.idea-card i{bottom:17px;font-size:11px}.promo-band{grid-template-columns:1fr;padding:0 5% 48px;gap:20px}.promo-copy h2{font-size:30px}.promo-copy p{font-size:12px}.promo-visual{height:220px}.perks-grid{grid-template-columns:1fr;gap:10px}.perks-grid article{padding:20px}.perks-grid h3{font-size:15px}}
