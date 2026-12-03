@@ -79,7 +79,7 @@ fun FavoritesScreen(vm: MainViewModel, onDestination: (String) -> Unit, onPartne
                         val slug = id.removePrefix("partner:")
                         val p = (partnersState as? PartnersState.Ready)?.partners?.firstOrNull { it.slug == slug }
                         val name = p?.name ?: slug
-                        RowCard(name, p?.categories?.joinToString(" \u00B7 ") { stringResource(apiCategoryLabel(it)) }, { onPartner(slug) }, leading = { Monogram(name, 56) },
+                        RowCard(name, p?.categories?.joinToString(" \u00B7 ") { context.getString(apiCategoryLabel(it)) }, { onPartner(slug) }, leading = { Monogram(name, 56) },
                             trailing = { FavoriteButton(true, { vm.toggleFavorite(id) }) })
                     }
                 }
