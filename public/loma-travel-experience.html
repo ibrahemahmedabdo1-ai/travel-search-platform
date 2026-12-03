@@ -744,11 +744,11 @@
                 fGuarantee3: 'تأكد من الشروط لدى مزود الخدمة',
                 confirmedTab: 'حجوزاتي',
                 wishlistTab: 'المفضلة',
-                guestFavBadge: 'مفضل الضيوف',
-                freeCancelBadge: 'إلغاء مجاني',
-                bestDirectLabel: 'أقل سعر مباشر',
+                guestFavBadge: 'اختيار تجريبي',
+                freeCancelBadge: 'سياسة إلغاء تجريبية',
+                bestDirectLabel: 'سعر تجريبي',
                 compareOtaTitle: 'مقارنة الأسعار عبر المنصات:',
-                bookNowCta: 'احجز الآن'
+                bookNowCta: 'تفاصيل تجريبية'
             },
             en: {
                 brandSub: 'GLOBAL STAYS & AVIATION',
@@ -807,11 +807,11 @@
                 fGuarantee3: 'Check terms with the booking provider',
                 confirmedTab: 'My trips',
                 wishlistTab: 'Saved Wishlist',
-                guestFavBadge: 'Guest Favorite',
-                freeCancelBadge: 'Free Cancellation',
-                bestDirectLabel: 'Best Direct Rate',
+                guestFavBadge: 'Sample pick',
+                freeCancelBadge: 'Sample cancellation policy',
+                bestDirectLabel: 'Sample price',
                 compareOtaTitle: 'Sample provider comparison:',
-                bookNowCta: 'Select & Book'
+                bookNowCta: 'Sample details'
             }
         };
 
@@ -1063,14 +1063,14 @@
             const nav = document.getElementById('mainNavbar');
             if (window.scrollY > 40) {
                 nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md text-slateDeep border-b border-slate-200/80 shadow-xs';
-                document.getElementById('brandLogoBox').className = 'w-10 h-10 rounded-xl bg-midnight text-white flex items-center justify-center transition-all group-hover:bg-sapphire';
+                document.getElementById('brandLogoBox').className = 'hidden';
                 document.getElementById('navCenterLinks').className = 'hidden lg:flex items-center gap-1 bg-slate-100 border border-slate-200/80 rounded-full p-1';
                 document.getElementById('currencyWrapper').className = 'flex items-center bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 text-xs font-bold text-slateDeep transition-colors';
                 document.getElementById('langBtn').className = 'px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slateDeep transition-all cursor-pointer flex items-center gap-1.5';
                 document.getElementById('wishlistNavBtn').className = 'relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slateDeep flex items-center justify-center transition-all cursor-pointer';
             } else {
                 nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-gradient-to-b from-midnight/80 via-midnight/40 to-transparent text-white';
-                document.getElementById('brandLogoBox').className = 'w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all group-hover:bg-sapphire group-hover:border-sapphire';
+                document.getElementById('brandLogoBox').className = 'hidden';
                 document.getElementById('navCenterLinks').className = 'hidden lg:flex items-center gap-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1';
                 document.getElementById('currencyWrapper').className = 'flex items-center bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-xs font-bold transition-colors';
                 document.getElementById('langBtn').className = 'px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5';
