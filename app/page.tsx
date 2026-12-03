@@ -66,10 +66,10 @@ export default function Home(){
    <a className="loma-brand" href="/" aria-label="Loma Travel"><img src="/loma-travel-logo.svg" alt="Loma Travel"/><span>LOMA <b>TRAVEL</b></span></a>
    <nav className="voy-nav"><a href="#search">{ar?"اكتشف":"Discover"}</a><a href="#services">{ar?"خدمات السفر":"Travel services"}</a><a href="/partners">{ar?"شركاؤنا":"Our partners"}</a><a href="#destinations">{ar?"الوجهات":"Destinations"}</a></nav>
    <div className="voy-actions">
-    <label className="currency-control"><span>◎</span><select value={currency} onChange={e=>setCurrency(e.target.value)} aria-label="Currency"><option>USD</option><option>EGP</option><option>SAR</option><option>AED</option><option>EUR</option></select></label>
-    <button className="language-control" onClick={()=>setLanguage(ar?"en":"ar")}>◎ <span>{ar?"English":"العربية"}</span></button>
-    <button className="wishlist-control" onClick={()=>document.getElementById("destinations")?.scrollIntoView({behavior:"smooth"})} aria-label="Saved destinations">♡<i>{wishlist.length}</i></button>
-    <a className="trips-control" href="#results">▣ <span>{ar?"رحلاتي":"My trips"}</span></a>
+    <label className="currency-control"><span className="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7"/></svg></span><select value={currency} onChange={e=>setCurrency(e.target.value)} aria-label="Currency"><option>USD</option><option>EGP</option><option>SAR</option><option>AED</option><option>EUR</option></select></label>
+    <button className="language-control" onClick={()=>setLanguage(ar?"en":"ar")}><svg className="control-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>{ar?"English":"العربية"}</span></button>
+    <button className="wishlist-control" onClick={()=>document.getElementById("destinations")?.scrollIntoView({behavior:"smooth"})} aria-label="Saved destinations"><svg className="control-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.4Z"/></svg><i>{wishlist.length}</i></button>
+    <a className="trips-control" href="#results"><svg className="control-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 5V3h8v2M8 11h8M8 15h5"/></svg><span>{ar?"رحلاتي":"My trips"}</span></a>
    </div>
   </header>
   <section className="voy-hero" style={{backgroundImage:`linear-gradient(90deg,rgba(5,13,29,.83),rgba(5,13,29,.38)),linear-gradient(0deg,rgba(5,13,29,.72),transparent 60%),url("${heroImage}")`}}>
@@ -80,9 +80,9 @@ export default function Home(){
     </div>
     <div className="voy-search-card" id="search">
      <div className="search-tabs">
-      <button className={mode==="stays"?"active":""} onClick={()=>chooseMode("stays")}>▣ <span>{ar?"الفنادق والإقامات":"Stays & hotels"}</span></button>
-      <button className={mode==="flights"?"active":""} onClick={()=>chooseMode("flights")}>✈ <span>{ar?"رحلات الطيران":"Flights"}</span></button>
-      <button className={mode==="bundles"?"active":""} onClick={()=>chooseMode("bundles")}>✧ <span>{ar?"طيران + فندق":"Flight + hotel"}</span><b>BUNDLE</b></button>
+      <button className={mode==="stays"?"active":""} onClick={()=>chooseMode("stays")}><svg className="tab-icon" viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M3 11h18M7 20v-5h10v5"/></svg><span>{ar?"الفنادق والإقامات":"Stays & hotels"}</span></button>
+      <button className={mode==="flights"?"active":""} onClick={()=>chooseMode("flights")}><svg className="tab-icon" viewBox="0 0 24 24"><path d="m2 16 20-8-8 14-3-7-9 1Zm9-1L8 3l3-1 6 11"/></svg><span>{ar?"رحلات الطيران":"Flights"}</span></button>
+      <button className={mode==="bundles"?"active":""} onClick={()=>chooseMode("bundles")}><svg className="tab-icon" viewBox="0 0 24 24"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></svg><span>{ar?"طيران + فندق":"Flight + hotel"}</span><b>BUNDLE</b></button>
       <span className="search-assurance">♧ {ar?"خيارات واضحة وحجز لدى مزود الخدمة":"Clear choices · Book with the provider"}</span>
      </div>
      <form onSubmit={search}>
@@ -112,6 +112,6 @@ export default function Home(){
    </div>
   </section>
   <section className="voy-editorial"><div><small>THE LOMA TRAVEL PROMISE</small><h2>{ar?<>سافر أبعد،<em> واختر بذكاء.</em></>:<>Travel further.<em> Choose better.</em></>}</h2></div><p>{ar?"نساعدك على اكتشاف خيارات السفر ومقارنة مزودي الخدمة بوضوح. نركز على تجربة المسافر وشفافية الشروط، لا على العمولة.":"We make travel choices easier to understand. Explore providers, compare the details that matter, and book directly with the provider. Our goal is to put the traveller first."}</p></section>
-  <footer className="voy-footer"><div className="footer-brand"><img src="/loma-travel-logo.svg" alt="Loma Travel"/><span>Travel further. Choose better.</span></div><nav><a href="/partners">Our partners</a><a href="/integrations">Integrations</a><a href="#services">Travel services</a><a href="#about">About Loma Travel</a></nav><small>© 2026 Loma Travel · Affiliate disclosure · Privacy · Terms</small></footer>
+  <footer className="voy-footer"><div className="footer-main"><div className="footer-brand"><img src="/loma-travel-logo.svg" alt="Loma Travel"/><strong>{ar?"رحلتك تبدأ باختيار أذكى.":"Your journey starts with a smarter choice."}</strong><p>{ar?"اكتشف وقارن خدمات السفر من شركائنا حول العالم، ثم احجز مباشرة لدى مزود الخدمة.":"Discover and compare travel services from partners around the world, then book directly with the provider."}</p><div className="footer-trust"><span><svg viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>{ar?"وضوح وشفافية":"Clear and transparent"}</span><span><svg viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg>{ar?"الحجز لدى المزود":"Book with providers"}</span></div></div><div className="footer-column"><h3>{ar?"استكشف":"Explore"}</h3><a href="#services">{ar?"خدمات السفر":"Travel services"}</a><a href="#destinations">{ar?"الوجهات":"Destinations"}</a><a href="#search">{ar?"ابحث عن رحلة":"Search travel"}</a></div><div className="footer-column"><h3>{ar?"الشركة":"Company"}</h3><a href="/partners">{ar?"شركاؤنا":"Our partners"}</a><a href="/integrations">{ar?"التكاملات":"Integrations"}</a><a href="#about">{ar?"عن Loma Travel":"About Loma Travel"}</a></div><div className="footer-column"><h3>{ar?"معلومات مهمة":"Useful information"}</h3><a href="#disclosure">{ar?"إفصاح العمولة":"Affiliate disclosure"}</a><a href="#privacy">{ar?"الخصوصية":"Privacy"}</a><a href="#terms">{ar?"الشروط والأحكام":"Terms & conditions"}</a></div></div><div className="footer-bottom"><span>© 2026 Loma Travel. {ar?"جميع الحقوق محفوظة.":"All rights reserved."}</span><span>{ar?"نساعدك على السفر أبعد، والاختيار بذكاء.":"Travel further. Choose better."}</span></div></footer>
  </main>;
 }
