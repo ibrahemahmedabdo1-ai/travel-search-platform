@@ -42,12 +42,12 @@ export default function Home(){
  const ar=language==="ar";
  const partners=useMemo(()=>section==="all"?affiliatePartners:section==="hotels"?[]:affiliatePartners.filter(p=>p.category.some(c=>categoryMap[section].includes(c))),[section]);
  const toggle=(v:string)=>setPreferences(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);
- const chooseMode=(next:Mode)=>{setMode(next);setSection(next==="flights"?"flights":"hotels");setSubmitted(false);};
+ const chooseMode=(next:Mode)=>{setMode(next);setSection(next==="stays"?"hotels":"flights");setSubmitted(false);};
  const search=async(e:React.FormEvent<HTMLFormElement>)=>{
   e.preventDefault();setSubmitted(true);setStatus(ar?"جارٍ حفظ البحث والتحقق من العروض المتاحة...":"Saving your search and checking available partner data...");setSessionId("");setOffers([]);setFlightNote("");
   document.getElementById("results")?.scrollIntoView({behavior:"smooth"});
   try{
-   const category=mode==="flights"?"flights":"stays";
+   const category=mode==="flights"?"flights":mode==="bundles"||section==="hotels"?"stays":section==="all"?"stays":section;
    const response=await fetch("/api/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,origin:mode!=="stays"?origin:undefined,destination,departureDate:departure||undefined,returnDate:returnDate||undefined,travellers:Number(travellers),filters:{preferences,maxBudget:budget||null,rooms:Number(rooms),mode}})});
    const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Search failed");
    setSessionId(payload.search.id);setStatus(payload.message);
