@@ -3,9 +3,9 @@ name: Android build
 on:
   push:
     branches: [ "main", "feature/loma-native-android-app" ]
-    paths: [ "android/**", ".github/workflows/android.yml" ]
+    paths: [ "android/**", ".github/workflows/loma-android.yml" ]
   pull_request:
-    paths: [ "android/**", ".github/workflows/android.yml" ]
+    paths: [ "android/**", ".github/workflows/loma-android.yml" ]
   workflow_dispatch:
 
 jobs:
@@ -27,6 +27,8 @@ jobs:
           java-version: "17"
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -55,7 +57,7 @@ jobs:
 
       - name: Show APK info
         run: |
-          APT=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
+          APT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | tail -1)
           "$APT" dump badging app/build/outputs/apk/debug/app-debug.apk | head -5
           ls -lh app/build/outputs/apk/*/ app/build/outputs/bundle/release/
 
