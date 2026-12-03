@@ -11,14 +11,14 @@ android {
         applicationId = "com.lomatravel.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-preview"
+            // Keep the same package ID as the release app so this preview installs
+            // as the actual Loma Travel app rather than a separate .debug package.
         }
         release {
             isMinifyEnabled = false
