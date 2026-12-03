@@ -42,3 +42,125 @@ body{background:#fff;color:var(--loma-ink);font-family:'Plus Jakarta Sans','Cair
 @media(max-width:1100px){.voy-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.voy-submit{min-height:52px}.voy-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.voy-nav{gap:15px}.hero-heading-row{align-items:flex-start;flex-direction:column}.scene-switcher{align-self:flex-start}.voy-provider-list>article{grid-template-columns:minmax(150px,1.3fr) .6fr .6fr auto}}
 @media(max-width:760px){.voy-header{height:68px;padding:0 4%}.voy-nav{display:none}.loma-brand{font-size:15px}.loma-brand img{width:34px;height:34px}.voy-actions{gap:5px}.currency-control{height:33px;padding:0 8px}.language-control{height:33px;padding:0 9px}.language-control span,.trips-control span{display:none}.wishlist-control,.trips-control{height:33px;width:34px;padding:0}.voy-hero{min-height:900px;padding:110px 4% 32px;background-position:center}.hero-heading-row{margin:17px 0 22px}.hero-heading-row h1{font-size:42px;letter-spacing:-1.5px}.hero-heading-row p{font-size:11px}.hero-orbit{display:none}.scene-switcher button{font-size:8px;padding:8px}.voy-search-card{padding:10px;border-radius:17px}.search-tabs{gap:4px}.search-tabs>button{padding:10px 11px;font-size:9px}.search-assurance{display:none}.voy-fields{grid-template-columns:1fr 1fr;gap:6px}.destination-field{grid-column:1/-1}.voy-field{padding:9px;border-radius:10px}.voy-field small{font-size:7px}.voy-field input,.voy-field select{font-size:10px}.guest-field{grid-column:1/-1}.voy-submit{grid-column:1/-1;min-height:48px}.search-foot{font-size:7px;flex-wrap:wrap}.hero-proof{gap:10px;font-size:8px}.brand-strip{padding:18px 5%;gap:13px}.brand-strip>span{width:100%}.brand-strip>div{font-size:9px}.brand-strip img{width:19px;height:19px}.sample-ad{margin-top:22px;padding:0 12px}.sample-ad-card{height:auto;min-height:100px;border-radius:10px}.sample-ad-card>img{width:26%;align-self:stretch}.sample-ad-card>div{padding:9px}.sample-ad-card h2{font-size:14px}.sample-ad-card p{font-size:7px}.sample-ad-card>span{display:none}.voy-section{padding:54px 5%}.voy-section-head{display:block}.voy-section-head h2{font-size:35px}.voy-section-head>p{margin-top:16px}.voy-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.voy-service{min-height:145px;padding:13px;border-radius:13px}.voy-service>b{width:42px;height:42px;font-size:21px}.voy-service strong{font-size:11px}.voy-service>span{font-size:8px}.voy-destination-grid{grid-template-columns:1fr;gap:11px}.voy-destination{height:260px;border-radius:14px}.results-section .voy-section-head h2{font-size:31px}.all-partners{margin-top:18px}.voy-results-layout{grid-template-columns:1fr}.voy-filters{padding:14px}.voy-provider-list>article{grid-template-columns:1fr auto;gap:8px;padding:11px}.provider-brand{grid-column:1}.provider-reward{display:none}.voy-provider-list>article>a,.pending-provider{grid-column:2;grid-row:1}.provider-brand>span{width:40px;height:40px}.provider-brand img{width:29px;height:29px}.provider-brand b{font-size:11px}.flight-insights article{flex-wrap:wrap}.flight-insights article>a{margin-left:auto}.voy-editorial{padding:52px 7%;display:block}.voy-editorial h2{font-size:37px}.voy-editorial>p{margin-top:22px;font-size:11px}.voy-footer{padding:22px 6%;gap:15px}.voy-footer nav{width:100%;order:3;gap:15px}.voy-footer>small{width:100%}}
 @media(max-width:390px){.hero-heading-row h1{font-size:36px}.search-tabs>button{padding:9px 8px}.voy-service-grid{grid-template-columns:1fr 1fr}.brand-strip>div{gap:5px}.brand-strip img{display:none}}
+
+/* Readability + footer refinement */
+.control-icon,.control-icon-svg{width:19px;height:19px;display:inline-flex;flex:0 0 auto}
+.control-icon svg,.control-icon-svg,.tab-icon{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab-icon{width:21px;height:21px;flex:0 0 21px}
+.voy-actions .currency-control,.voy-actions .language-control,.voy-actions .trips-control{font-size:13px;font-weight:800;min-height:42px}
+.voy-actions .wishlist-control{width:42px;height:42px}
+.voy-actions .wishlist-control .control-icon-svg{width:21px;height:21px}
+.voy-nav a{font-size:13px;font-weight:650}
+.hero-topline{font-size:12px}
+.hero-heading-row p{font-size:15px;line-height:1.95}
+.scene-switcher button{font-size:12px;padding:11px 15px}
+.search-tabs>button{font-size:13px;padding:12px 18px}
+.search-tabs>button b{font-size:10px}
+.search-assurance{font-size:12px}
+.voy-field small{font-size:10px;letter-spacing:.6px}
+.voy-field input,.voy-field select{font-size:13px}
+.voy-field input[type=date]{font-size:12px}
+.voy-submit{font-size:14px}
+.search-foot{font-size:11px}
+.hero-proof{font-size:11px}
+.brand-strip>span{font-size:11px}
+.brand-strip>div{font-size:14px;gap:11px}
+.brand-strip img{width:30px;height:30px}
+.ad-eyebrow,.sample-ad-card small,.inline-sample-ad small{font-size:10px}
+.sample-ad-card p{font-size:11px}
+.sample-ad-card>span{font-size:12px}
+.hide-ad{font-size:10px}
+.voy-section-head>div>small,.voy-editorial small{font-size:11px}
+.voy-section-head>p{font-size:14px;line-height:1.9}
+.voy-service{min-height:185px;padding:22px}
+.voy-service>b{width:58px;height:58px;border-radius:17px;font-size:32px;margin-bottom:17px}
+.voy-service strong{font-size:15px}
+.voy-service>span{font-size:11px;line-height:1.6}
+.voy-service>small{font-size:10px}
+.voy-service>i{font-size:20px}
+.voy-destination>div small{font-size:10px}
+.voy-destination h3{font-size:27px}
+.voy-destination>div button{font-size:13px}
+.save-destination{width:44px;height:44px;font-size:25px}
+.results-section .voy-section-head p{font-size:13px}
+.all-partners{font-size:12px}
+.search-status{font-size:12px}
+.voy-filters>div{font-size:13px}
+.voy-filters>div button{font-size:11px}
+.voy-filters>small{font-size:10px}
+.voy-filters label{font-size:12px}
+.budget-input,.sort-input{font-size:12px}
+.voy-filters>p,.hotel-coming p,.flight-insights>p{font-size:11px}
+.hotel-coming>small,.flight-insights>small{font-size:10px}
+.hotel-coming a{font-size:12px}
+.provider-count{font-size:12px}
+.provider-brand b{font-size:14px}
+.provider-brand small{font-size:10px}
+.provider-reward small{font-size:9px}
+.provider-reward b{font-size:12px}
+.voy-provider-list>article>a,.pending-provider{font-size:11px}
+.flight-insights article{font-size:11px}
+.flight-insights article>b small,.affiliate-disclosure{font-size:9px}
+.inline-sample-ad b{font-size:14px}
+.inline-sample-ad span{font-size:11px}
+.voy-editorial>p{font-size:14px;line-height:2.1}
+.voy-footer{display:block;padding:0;background:#0b1120;color:#fff}
+.footer-main{max-width:1450px;margin:auto;padding:58px 6% 45px;display:grid;grid-template-columns:minmax(280px,1.7fr) repeat(3,minmax(130px,1fr));gap:55px}
+.footer-brand{max-width:420px;gap:12px}
+.footer-brand img{width:205px;height:62px;object-fit:contain;object-position:left;filter:brightness(0) invert(1)}
+.is-rtl .footer-brand img{object-position:right}
+.footer-brand strong{font-size:18px;line-height:1.6;color:#fff}
+.footer-brand p{font-size:13px;line-height:2;color:#b7c1d1;margin:0}
+.footer-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:6px}
+.footer-trust span{display:flex;align-items:center;gap:8px;color:#d8e0eb;font-size:11px}
+.footer-trust svg{width:21px;height:21px;fill:none;stroke:#e4ba69;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:12px}
+.footer-column h3{font-size:14px;color:#f0c978;margin:0 0 5px;font-weight:800}
+.footer-column a{font-size:12px;color:#c0cad8;text-decoration:none;transition:color .2s}
+.footer-column a:hover{color:#f0c978}
+.footer-bottom{border-top:1px solid #ffffff20;max-width:1450px;margin:auto;padding:19px 6%;display:flex;justify-content:space-between;gap:20px;color:#aeb9c9;font-size:10px}
+.is-rtl .footer-main,.is-rtl .footer-bottom{direction:rtl;text-align:right}
+.is-rtl .footer-column{align-items:flex-start}
+@media(max-width:760px){
+ .voy-actions .currency-control,.voy-actions .language-control,.voy-actions .trips-control{min-height:38px;font-size:12px}
+ .voy-actions .wishlist-control{width:38px;height:38px}
+ .control-icon,.control-icon-svg{width:18px;height:18px}
+ .hero-topline{font-size:10px}
+ .hero-heading-row p{font-size:13px}
+ .scene-switcher button{font-size:10px;padding:9px}
+ .search-tabs>button{font-size:11px;padding:10px 11px}
+ .search-tabs>button b{font-size:9px}
+ .tab-icon{width:18px;height:18px;flex-basis:18px}
+ .voy-field small{font-size:9px}
+ .voy-field input,.voy-field select{font-size:12px}
+ .voy-field input[type=date]{font-size:11px}
+ .voy-submit{font-size:13px}
+ .search-foot{font-size:9px}
+ .hero-proof{font-size:9px}
+ .brand-strip>span{font-size:9px}
+ .brand-strip>div{font-size:11px}
+ .brand-strip img{width:24px;height:24px}
+ .sample-ad-card p{font-size:9px}
+ .voy-section-head>p{font-size:12px}
+ .voy-service{min-height:155px;padding:15px}
+ .voy-service>b{width:50px;height:50px;font-size:28px}
+ .voy-service strong{font-size:13px}
+ .voy-service>span{font-size:10px}
+ .voy-destination>div small{font-size:9px}
+ .voy-destination h3{font-size:24px}
+ .voy-destination>div button{font-size:12px}
+ .results-section .voy-section-head p{font-size:11px}
+ .voy-filters label{font-size:11px}
+ .provider-brand b{font-size:12px}
+ .voy-provider-list>article>a,.pending-provider{font-size:10px}
+ .voy-editorial>p{font-size:12px}
+ .footer-main{padding:40px 6% 30px;grid-template-columns:1fr 1fr;gap:30px 22px}
+ .footer-brand{grid-column:1/-1;max-width:100%}
+ .footer-brand img{width:180px;height:55px}
+ .footer-brand strong{font-size:16px}
+ .footer-brand p{font-size:12px}
+ .footer-column{gap:13px}
+ .footer-column h3{font-size:13px}
+ .footer-column a{font-size:11px}
+ .footer-bottom{padding:16px 6%;font-size:9px;flex-direction:column;gap:7px}
+}
