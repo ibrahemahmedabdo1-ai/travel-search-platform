@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOMA TRAVEL — اكتشف وقارن خيارات السفر حول العالم</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri (Arabic) + Plus Jakarta Sans & Instrument Serif (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0B1120',
+                        slateDeep: '#0F172A',
+                        alabaster: '#F8FAFC',
+                        sapphire: '#1D4ED8',
+                        sapphireHover: '#1E40AF',
+                        emeraldSave: '#059669',
+                        warmGold: '#D97706',
+                        borderLight: '#E2E8F0'
+                    },
+                    boxShadow: {
+                        'capsule': '0 25px 60px -15px rgba(11, 17, 32, 0.28)',
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+                        'cardHover': '0 22px 45px -10px rgba(15, 23, 42, 0.14)',
+                        'float': '0 12px 32px rgba(11, 17, 32, 0.18)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        html[dir="ltr"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        html[dir="rtl"] .editorial-serif { font-family: 'Amiri', serif; }
+        html[dir="ltr"] .editorial-serif { font-family: 'Instrument Serif', serif; }
+
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        /* Hide scrollbars for horizontal category strips */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Hero image crossfade */
+        .hero-bg-layer {
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 8s ease-out;
+        }
+
+        /* Heart burst micro-animation */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop { animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body class="bg-white text-slateDeep flex flex-col min-h-screen selection:bg-sapphire selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP STICKY NAVIGATION (TRANSPARENT-TO-FROSTED WHITE TRANSITION)    -->
+    <!-- ===================================================================== -->
+    <header id="mainNavbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-gradient-to-b from-midnight/80 via-midnight/40 to-transparent text-white">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Custom Geometric Brand Logo Mark -->
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                <div id="brandLogoBox" class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all group-hover:bg-sapphire group-hover:border-sapphire">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 3L28 16L16 29L4 16L16 3Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M11 19.5L22 10.5L17.5 21.5L14.5 17L11 19.5Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2 leading-none">
+                        <img src="/loma-travel-logo.svg" alt="Loma Travel" class="h-12 w-auto max-w-[210px] object-contain">
+                    </div>
+                    <span id="brandSub" class="text-[10px] tracking-[0.2em] uppercase opacity-80 mt-0.5" data-i18n="brandSub">GLOBAL STAYS & AVIATION</span>
+                </div>
+            </a>
+
+            <!-- Center Category Navigation Pills -->
+            <nav id="navCenterLinks" class="hidden lg:flex items-center gap-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1">
+                <button onclick="switchSearchMode('stays')" id="nav-stays" class="nav-pill px-4 py-1.5 rounded-full bg-white text-midnight text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-sapphire"></i>
+                    <span data-i18n="navStays">الإقامات والفنادق</span>
+                </button>
+                <button onclick="switchSearchMode('flights')" id="nav-flights" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="navFlights">رحلات الطيران</span>
+                </button>
+                <button onclick="switchSearchMode('bundles')" id="nav-bundles" class="nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span data-i18n="navBundles">طيران + فندق</span>
+                </button>
+                <a href="#trendingSection" class="px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5">
+                    <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span data-i18n="navVip">وجهات النخبة</span>
+                </a>
+            </nav>
+
+            <!-- Right Controls: Currency, AR/EN Language Toggle, Wishlist & Bookings -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Currency Selector -->
+                <div id="currencyWrapper" class="flex items-center bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-xs font-bold transition-colors">
+                    <select id="currencySelect" onchange="changeCurrency(this.value)" aria-label="Currency"
+                        class="bg-transparent focus:outline-none cursor-pointer tabular-nums text-inherit">
+                        <option value="USD" class="text-slateDeep bg-white">USD ($)</option>
+                        <option value="EGP" class="text-slateDeep bg-white">EGP (ج.م)</option>
+                        <option value="SAR" class="text-slateDeep bg-white">SAR (ر.س)</option>
+                        <option value="AED" class="text-slateDeep bg-white">AED (د.إ)</option>
+                        <option value="EUR" class="text-slateDeep bg-white">EUR (€)</option>
+                    </select>
+                </div>
+
+                <!-- Language Switcher (AR / EN) -->
+                <button id="langBtn" onclick="toggleLanguage()"
+                    class="px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span id="langBtnLabel">English</span>
+                </button>
+
+                <!-- Wishlist Counter -->
+                <button id="wishlistNavBtn" onclick="openTripsModal('wishlist')" title="Wishlist"
+                    class="relative w-9 h-9 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span id="wishlistBadge" class="hidden absolute -top-1 -end-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+                </button>
+
+                <!-- My Bookings / E-Tickets -->
+                <button onclick="openTripsModal('bookings')"
+                    class="px-3.5 py-2 rounded-full bg-sapphire hover:bg-sapphireHover text-white text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline" data-i18n="myTripsBtn">حجوزاتي</span>
+                    <span id="bookingsBadge" class="px-1.5 py-0.2 rounded-full bg-white text-sapphire text-[10px] font-extrabold tabular-nums">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. CINEMATIC FULL-BLEED HERO & ELEVATED SEARCH CAPSULE                -->
+    <!-- ===================================================================== -->
+    <section class="relative min-h-[630px] lg:min-h-[670px] flex flex-col justify-end pt-28 pb-12 lg:pb-16 overflow-visible">
+        <!-- Full-Bleed Architectural Background Layer -->
+        <div class="absolute inset-0 overflow-hidden bg-midnight">
+            <img id="heroBackdropImg"
+                 src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85"
+                 alt="Architectural Luxury Sanctuary"
+                 class="hero-bg-layer w-full h-full object-cover object-center scale-105 opacity-95">
+            <!-- Rich Cinematic Gradient Scrims -->
+            <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/50 to-midnight/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-midnight/75 via-transparent to-midnight/40"></div>
+        </div>
+
+        <!-- Hero Content Container -->
+        <div class="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
+            <!-- Top Row: Editorial Headline + Destination Mood Switcher -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-3xl space-y-4 text-white">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span data-i18n="heroBadge">مقارنة فورية لـ +650 شركة طيران ومنصة حجز عالمية بدون عمولة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight">
+                        <span data-i18n="heroTitleMain">أقم في تحف معمارية،</span>
+                        <span class="editorial-serif italic font-normal text-amber-300 block sm:inline" data-i18n="heroTitleAccent">وسافر بأذكى سعر مباشر.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+                        اكتشف الإقامات والرحلات والوجهات في تجربة واحدة. البيانات المعروضة حالياً تجريبية وليست أسعاراً أو توافراً مباشراً.
+                    </p>
+                </div>
+
+                <!-- Interactive Hero Destination Mood Switcher -->
+                <div class="flex items-center gap-2 bg-midnight/60 backdrop-blur-md border border-white/15 p-1.5 rounded-2xl self-start lg:self-end">
+                    <button onclick="setHeroScene(0)" id="scene-btn-0" class="scene-btn px-3 py-1.5 rounded-xl bg-white text-midnight text-xs font-bold transition-all cursor-pointer" data-i18n="sceneDubai">دبي • ون زعبيل</button>
+                    <button onclick="setHeroScene(1)" id="scene-btn-1" class="scene-btn px-3 py-1.5 rounded-xl text-white/80 hover:text-white text-xs font-semibold transition-all cursor-pointer" data-i18n="sceneSantorini">سانتوريني • أويا</button>
+                    <button onclick="setHeroScene(2)" id="scene-btn-2" class="scene-btn px-3 py-1.5 rounded-xl text-white/80 hover:text-white text-xs font-semibold transition-all cursor-pointer" data-i18n="sceneKyoto">كيوتو • أمان</button>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- ELEVATED AIRBNB + SKYSCANNER SEARCH CAPSULE                   -->
+            <!-- ============================================================= -->
+            <div class="bg-white rounded-3xl shadow-capsule border border-white/80 p-3 sm:p-4 text-slateDeep">
+                <!-- Mode Tabs Row -->
+                <div class="flex flex-wrap items-center justify-between gap-3 px-2 pb-3 mb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="switchSearchMode('stays')" id="cap-tab-stays"
+                            class="cap-tab px-4 py-2 rounded-full bg-midnight text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="bed-double" class="w-4 h-4 text-amber-400"></i>
+                            <span data-i18n="tabStays">الفنادق والمنتجعات</span>
+                        </button>
+                        <button type="button" onclick="switchSearchMode('flights')" id="cap-tab-flights"
+                            class="cap-tab px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="plane-takeoff" class="w-4 h-4 text-sapphire"></i>
+                            <span data-i18n="tabFlights">تذاكر الطيران</span>
+                        </button>
+                        <button type="button" onclick="switchSearchMode('bundles')" id="cap-tab-bundles"
+                            class="cap-tab px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="package-check" class="w-4 h-4 text-emeraldSave"></i>
+                            <span data-i18n="tabBundles">باقات طيران + فندق</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emeraldSave text-[10px] font-extrabold">-25%</span>
+                        </button>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-4 text-xs text-slate-500 font-medium">
+                        <span class="flex items-center gap-1.5 text-emeraldSave font-semibold">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span data-i18n="guaranteeText">ضمان مطابقة السعر + استرداد نقدي فوري</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Interactive Search Inputs Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center relative">
+                    <!-- Origin Airport (Shown on Flights & Bundles) -->
+                    <div id="capsuleOriginCol" class="hidden md:col-span-3 relative">
+                        <div class="px-4 py-3 rounded-2xl bg-alabaster hover:bg-slate-100/80 border border-slate-200/80 focus-within:border-sapphire focus-within:bg-white transition-all">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="originLabel">مطار المغادرة</label>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="plane-takeoff" class="w-4 h-4 text-sapphire shrink-0"></i>
+                                <select id="originSelect" class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none cursor-pointer">
+                                    <option value="CAI" data-ar="القاهرة (CAI) — مصر" data-en="Cairo (CAI) — Egypt">القاهرة (CAI) — مصر</option>
+                                    <option value="RUH" data-ar="الرياض (RUH) — السعودية" data-en="Riyadh (RUH) — KSA">الرياض (RUH) — السعودية</option>
+                                    <option value="DXB" data-ar="دبي (DXB) — الإمارات" data-en="Dubai (DXB) — UAE">دبي (DXB) — الإمارات</option>
+                                    <option value="JED" data-ar="جدة (JED) — السعودية" data-en="Jeddah (JED) — KSA">جدة (JED) — السعودية</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Destination Input with Autocomplete Dropdown -->
+                    <div id="capsuleDestCol" class="md:col-span-4 relative">
+                        <div onclick="toggleDestDropdown(true)" class="px-4 py-3 rounded-2xl bg-alabaster hover:bg-slate-100/80 border border-slate-200/80 focus-within:border-sapphire focus-within:bg-white transition-all cursor-pointer">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="destLabel">الوجهة، المدينة، أو الفندق</label>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sapphire shrink-0"></i>
+                                <input type="text" id="destSearchInput" oninput="filterDestDropdown(this.value)" onfocus="toggleDestDropdown(true)"
+                                    placeholder="إلى أين وجهتك القادمة؟"
+                                    class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep placeholder:text-slate-400 focus:outline-none">
+                                <button type="button" onclick="clearDestSearch(event)" id="clearDestBtn" class="hidden text-slate-400 hover:text-slate-700">
+                                    <i data-lucide="x-circle" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Autocomplete Dropdown Popover -->
+                        <div id="destDropdown" class="hidden absolute top-full mt-2 inset-x-0 z-50 bg-white rounded-2xl shadow-float border border-slate-200 p-2 max-h-72 overflow-y-auto">
+                            <div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400" data-i18n="popularCitiesHeader">الوجهات والمطارات الأكثر طلباً</div>
+                            <div id="destDropdownList" class="space-y-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Check-in & Check-out Dates -->
+                    <div id="capsuleDatesCol" class="md:col-span-4 grid grid-cols-2 gap-2">
+                        <div class="px-3.5 py-3 rounded-2xl bg-alabaster hover:bg-slate-100/80 border border-slate-200/80 focus-within:border-sapphire focus-within:bg-white transition-all">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="checkInLabel">تاريخ الوصول</label>
+                            <input type="date" id="checkInInput" value="2026-12-20"
+                                class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none tabular-nums">
+                        </div>
+                        <div class="px-3.5 py-3 rounded-2xl bg-alabaster hover:bg-slate-100/80 border border-slate-200/80 focus-within:border-sapphire focus-within:bg-white transition-all">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="checkOutLabel">تاريخ المغادرة</label>
+                            <input type="date" id="checkOutInput" value="2026-12-25"
+                                class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none tabular-nums">
+                        </div>
+                    </div>
+
+                    <!-- Guests & Cabin Interactive Picker -->
+                    <div id="capsuleGuestsCol" class="md:col-span-2 relative">
+                        <button type="button" onclick="toggleGuestsPopover()"
+                            class="w-full text-start px-3.5 py-3 rounded-2xl bg-alabaster hover:bg-slate-100/80 border border-slate-200/80 transition-all cursor-pointer">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="guestsLabel">الضيوف / الدرجة</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="guestsSummaryText" class="text-xs sm:text-sm font-bold text-slateDeep truncate tabular-nums">2 ضيوف • 1 غرفة</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                            </div>
+                        </button>
+
+                        <!-- Guests & Cabin Popover -->
+                        <div id="guestsPopover" class="hidden absolute top-full mt-2 end-0 w-72 z-50 bg-white rounded-2xl shadow-float border border-slate-200 p-4 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slateDeep block" data-i18n="adultsTitle">البالغون</span>
+                                    <span class="text-[11px] text-slate-400" data-i18n="adultsSub">13 سنة فأكثر</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button" onclick="adjustGuests('adults', -1)" class="w-7 h-7 rounded-full border border-slate-300 font-bold text-sm hover:bg-slate-100 cursor-pointer">-</button>
+                                    <span id="adultsCount" class="text-xs font-bold w-4 text-center tabular-nums">2</span>
+                                    <button type="button" onclick="adjustGuests('adults', 1)" class="w-7 h-7 rounded-full border border-slate-300 font-bold text-sm hover:bg-slate-100 cursor-pointer">+</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slateDeep block" data-i18n="roomsTitle">الغرف / المقاعد</span>
+                                    <span class="text-[11px] text-slate-400" data-i18n="roomsSub">أجنحة أو مقاعد طيران</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button" onclick="adjustGuests('rooms', -1)" class="w-7 h-7 rounded-full border border-slate-300 font-bold text-sm hover:bg-slate-100 cursor-pointer">-</button>
+                                    <span id="roomsCount" class="text-xs font-bold w-4 text-center tabular-nums">1</span>
+                                    <button type="button" onclick="adjustGuests('rooms', 1)" class="w-7 h-7 rounded-full border border-slate-300 font-bold text-sm hover:bg-slate-100 cursor-pointer">+</button>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100">
+                                <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5" data-i18n="cabinLabel">فئة المقصورة / الإقامة</label>
+                                <select id="cabinClassSelect" onchange="updateGuestsSummary()" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-slate-200 text-xs font-bold text-slateDeep">
+                                    <option value="standard" data-ar="سياحية / جناح قياسي" data-en="Economy / Standard Suite">سياحية / جناح قياسي</option>
+                                    <option value="business" data-ar="رجال الأعمال / جناح ملكي" data-en="Business / Royal Suite">رجال الأعمال / جناح ملكي</option>
+                                </select>
+                            </div>
+                            <button type="button" onclick="toggleGuestsPopover()" class="w-full py-2 rounded-xl bg-midnight text-white text-xs font-bold cursor-pointer" data-i18n="doneBtn">تم</button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Royal Sapphire Search Trigger -->
+                    <div class="md:col-span-2">
+                        <button type="button" onclick="executeSearch()"
+                            class="w-full h-[54px] rounded-2xl bg-sapphire hover:bg-sapphireHover text-white font-extrabold text-sm shadow-lg shadow-sapphire/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span data-i18n="searchBtn">بحث الآن</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-3"><div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs sm:text-sm font-bold text-amber-900 flex flex-wrap items-center gap-2" role="note"><i data-lucide="info" class="w-4 h-4 shrink-0"></i><span>بيانات تجريبية للمعاينة فقط — الأسعار والتقييمات والمقارنات ليست عروضاً مباشرة ولا تمثل توافراً مؤكداً.</span><span class="opacity-70">|</span><span>DEMO DATA ONLY — prices, ratings and comparisons are illustrative, not live offers or confirmed availability.</span></div></div>
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE ARCHITECTURAL CATEGORY STRIP & MAP TOGGLE              -->
+    <!-- ===================================================================== -->
+    <section class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-borderLight shadow-2xs">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <!-- Scrollable Category Icons Strip -->
+            <div id="categoryStrip" class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-1 flex-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Right Controls: Quick Sort + Split-Screen Map Toggle -->
+            <div class="flex items-center gap-2 shrink-0">
+                <select id="sortSelect" onchange="renderListings()" aria-label="Sort results"
+                    class="hidden sm:block px-3.5 py-2 rounded-xl bg-alabaster border border-borderLight text-xs font-bold text-slateDeep focus:outline-none cursor-pointer">
+                    <option value="recommended" data-ar="الترتيب: المختار لك" data-en="Sort: Curated Picks">الترتيب: المختار لك</option>
+                    <option value="priceLow" data-ar="السعر: الأقل أولاً" data-en="Price: Low to High">السعر: الأقل أولاً</option>
+                    <option value="ratingHigh" data-ar="التقييم: الأعلى تقييماً" data-en="Rating: Highest First">التقييم: الأعلى تقييماً</option>
+                </select>
+
+                <button type="button" onclick="toggleSplitMap()" id="mapToggleBtn"
+                    class="px-4 py-2 rounded-xl bg-midnight hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-xs">
+                    <i data-lucide="map" class="w-4 h-4 text-amber-400"></i>
+                    <span id="mapToggleLabel" data-i18n="showMapBtn">إظهار الخريطة</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MAIN LISTINGS EXPLORER + OPTIONAL SPLIT-SCREEN CARTOGRAPHIC MAP    -->
+    <!-- ===================================================================== -->
+    <main id="explorerMain" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+        <!-- Results Summary Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+                <h2 id="resultsHeading" class="text-xl sm:text-2xl font-extrabold text-slateDeep" data-i18n="resultsDefaultTitle">
+                    أفضل الإقامات المعمارية والعروض المباشرة
+                </h2>
+                <p id="resultsSubtext" class="text-xs text-slate-500 mt-0.5">
+                    الأسعار والمقارنات المعروضة أمثلة توضيحية وليست بيانات مباشرة
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="activeCountPill" class="px-3 py-1 rounded-full bg-alabaster border border-borderLight text-xs font-bold text-slateDeep tabular-nums">
+                    6 عروض متاحة
+                </span>
+                <button onclick="resetAllFilters()" id="resetFiltersBtn" class="hidden px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100 cursor-pointer" data-i18n="clearFilters">
+                    مسح الفلاتر
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Grid Container (Changes between 3-col Full Grid and 2-col + Map Split View) -->
+        <div id="explorerLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <!-- LISTINGS CARDS GRID -->
+            <div id="listingsGrid" class="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+
+            <!-- SPLIT-SCREEN REALISTIC CARTOGRAPHIC MAP PANEL (Hidden by default, toggleable) -->
+            <aside id="splitMapPanel" class="hidden lg:col-span-5 lg:sticky lg:top-36">
+                <div class="bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 shadow-float relative h-[620px] select-none">
+                    <!-- Top Map Controls Bar -->
+                    <div class="absolute top-4 inset-x-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
+                        <div class="px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md shadow-md border border-slate-200/80 flex items-center gap-2 pointer-events-auto">
+                            <span class="w-2 h-2 rounded-full bg-emeraldSave animate-ping"></span>
+                            <span class="text-xs font-extrabold text-slateDeep" data-i18n="liveMapTitle">خريطة الأسعار الحية</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 pointer-events-auto">
+                            <button onclick="zoomMap(0.15)" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slateDeep font-extrabold shadow-md border border-slate-200 flex items-center justify-center cursor-pointer">+</button>
+                            <button onclick="zoomMap(-0.15)" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slateDeep font-extrabold shadow-md border border-slate-200 flex items-center justify-center cursor-pointer">-</button>
+                            <button onclick="toggleSplitMap()" class="w-9 h-9 rounded-xl bg-midnight text-white shadow-md flex items-center justify-center cursor-pointer">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Realistic CartoDB Dark-Luxury Vector Map Canvas -->
+                    <div id="mapViewport" class="w-full h-full relative transition-transform duration-300 origin-center" style="transform: scale(1);">
+                        <svg class="w-full h-full" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <pattern id="urbanGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.8"/>
+                                </pattern>
+                                <radialGradient id="oceanGlow" cx="50%" cy="50%" r="70%">
+                                    <stop offset="0%" stop-color="#0F172A"/>
+                                    <stop offset="100%" stop-color="#060B16"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- Deep Ocean Base -->
+                            <rect width="800" height="800" fill="url(#oceanGlow)"/>
+                            <!-- Landmasses with Realistic Coastlines -->
+                            <path d="M-20 180 Q140 150 260 220 T510 210 T820 160 L820 820 L-20 820 Z" fill="#131C31"/>
+                            <path d="M-20 180 Q140 150 260 220 T510 210 T820 160 L820 820 L-20 820 Z" fill="url(#urbanGrid)" opacity="0.65"/>
+                            <!-- Inland Sea & Waterways (Mediterranean / Red Sea / Arabian Gulf) -->
+                            <path d="M210 210 Q310 270 340 430 Q270 450 220 330 Z" fill="#091326" stroke="#1E3A8A" stroke-width="1.5"/>
+                            <path d="M440 310 Q540 335 565 400 Q485 415 440 310 Z" fill="#091326" stroke="#1E3A8A" stroke-width="1.5"/>
+                            <!-- Arterial Highways & Flight Corridors -->
+                            <path d="M80 650 Q260 480 490 360 T750 220" fill="none" stroke="#334155" stroke-width="2"/>
+                            <path d="M140 260 Q360 320 680 540" fill="none" stroke="#334155" stroke-width="1.5"/>
+                            <!-- Animated Flight Arcs -->
+                            <path d="M275 340 Q380 230 505 365" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6 6"/>
+                            <path d="M275 340 Q210 230 185 190" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 6"/>
+                            <!-- District Labels -->
+                            <text x="150" y="175" fill="#475569" font-size="11" font-weight="700" letter-spacing="3">MEDITERRANEAN</text>
+                            <text x="460" y="445" fill="#475569" font-size="11" font-weight="700" letter-spacing="3">ARABIAN PENINSULA</text>
+                            <text x="640" y="250" fill="#475569" font-size="11" font-weight="700" letter-spacing="3">EAST ASIA</text>
+                        </svg>
+
+                        <!-- Floating Interactive Price Pins Layer -->
+                        <div id="mapPinsContainer" class="absolute inset-0">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Floating Bottom Map Card Popover -->
+                    <div id="mapPopoverCard" class="absolute bottom-4 inset-x-4 z-20 bg-white rounded-2xl p-3.5 shadow-2xl border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img id="mapPopImg" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=300&q=80" alt="Selected"
+                                 class="w-16 h-16 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="mapPopCity" class="text-[10px] font-extrabold uppercase tracking-wider text-sapphire">دبي • DUBAI</span>
+                                    <span id="mapPopRating" class="text-[10px] font-bold text-amber-600">★ 9.7</span>
+                                </div>
+                                <h4 id="mapPopTitle" class="text-xs sm:text-sm font-extrabold text-slateDeep truncate">ون آند أونلي ون زعبيل</h4>
+                                <div class="flex items-baseline gap-1.5 mt-0.5">
+                                    <span id="mapPopPrice" class="text-sm font-extrabold text-emeraldSave tabular-nums">$460</span>
+                                    <span class="text-[10px] text-slate-400" data-i18n="directTagSmall">سعر مباشر</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="mapPopActionBtn" onclick="openDetailModal('STAY-01')"
+                            class="px-4 py-2.5 rounded-xl bg-sapphire hover:bg-sapphireHover text-white text-xs font-bold shrink-0 transition-colors cursor-pointer" data-i18n="viewDealBtn">
+                            التفاصيل
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 5. TRENDING DESTINATIONS BENTO-GRID SHOWCASE                      -->
+        <!-- ================================================================= -->
+        <section id="trendingSection" class="mt-16 pt-12 border-t border-borderLight space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-sapphire" data-i18n="trendingEyebrow">وجهات مختارة بعناية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDeep mt-1" data-i18n="trendingTitle">الوجهات الأكثر إلهاماً هذا الموسم</h2>
+                </div>
+                <p class="text-xs text-slate-500" data-i18n="trendingSub">اضغط على أي وجهة لتصفية الفنادق والرحلات المباشرة فوراً</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <!-- Large Feature Card: Dubai (6 Cols) -->
+                <div onclick="quickFilterDestination('DXB')" class="md:col-span-6 group relative h-72 sm:h-80 rounded-3xl overflow-hidden cursor-pointer shadow-card">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85"
+                         alt="Dubai Skyline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/25 to-transparent"></div>
+                    <div class="absolute top-4 start-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-slateDeep text-[11px] font-extrabold">
+                        142 <span data-i18n="staysCountLabel">فندق ومنتجع</span>
+                    </div>
+                    <div class="absolute bottom-5 inset-x-5 flex items-end justify-between text-white">
+                        <div>
+                            <h3 class="text-2xl font-extrabold" data-i18n="cityDubai">دبي، الإمارات العربية المتحدة</h3>
+                            <p class="text-xs text-slate-200 mt-0.5" data-i18n="cityDubaiSub">ناطحات سحاب أيقونية ومنتجعات شاطئية فاخرة</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="text-[10px] text-amber-300 font-bold block" data-i18n="startsFrom">يبدأ من</span>
+                            <span class="text-lg font-extrabold tabular-nums bento-price" data-usd="290">$290</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium Card: Santorini (3 Cols) -->
+                <div onclick="quickFilterDestination('JTR')" class="md:col-span-3 group relative h-72 sm:h-80 rounded-3xl overflow-hidden cursor-pointer shadow-card">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=85"
+                         alt="Santorini Caldera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent"></div>
+                    <div class="absolute bottom-5 inset-x-5 text-white">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300" data-i18n="greeceTag">اليونان</span>
+                        <h3 class="text-xl font-extrabold" data-i18n="citySantorini">سانتوريني</h3>
+                        <span class="text-xs font-bold text-emerald-300 tabular-nums bento-price" data-usd="410">$410 / ليلة</span>
+                    </div>
+                </div>
+
+                <!-- Medium Card: El Gouna / Red Sea (3 Cols) -->
+                <div onclick="quickFilterDestination('CAI')" class="md:col-span-3 group relative h-72 sm:h-80 rounded-3xl overflow-hidden cursor-pointer shadow-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=85"
+                         alt="El Gouna Red Sea" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent"></div>
+                    <div class="absolute bottom-5 inset-x-5 text-white">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300" data-i18n="egyptTag">مصر • البحر الأحمر</span>
+                        <h3 class="text-xl font-extrabold" data-i18n="cityGouna">الجونة والقاهرة</h3>
+                        <span class="text-xs font-bold text-emerald-300 tabular-nums bento-price" data-usd="220">$220 / ليلة</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 6. GLOBAL TRUST & FOOTER                                              -->
+    <!-- ===================================================================== -->
+    <footer class="bg-midnight text-slate-300 border-t border-slate-800 mt-16">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2 space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <img src="/loma-travel-logo.svg" alt="Loma Travel" class="h-12 w-auto max-w-[210px] object-contain">
+                </div>
+                <p class="text-xs text-slate-400 max-w-md leading-relaxed" data-i18n="footerDesc">
+                    محرك البحث والحجز العالمي الأول الذي يجمع بين الفنادق المعمارية المختارة وأسعار الطيران المباشرة مع مقارنة شفافة ضد كبرى المنصات العالمية.
+                </p>
+            </div>
+            <div class="space-y-2 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider" data-i18n="footerPartners">شركاء المقارنة المباشرة</h4>
+                <ul class="space-y-1.5 text-slate-400">
+                    <li>Travel providers • Affiliate partners</li>
+                    <li>Hotels • Resorts • Unique stays</li>
+                    <li>Airlines • Flights • Travel services</li>
+                </ul>
+            </div>
+            <div class="space-y-2 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider" data-i18n="footerGuarantee">ضمانات الحجز</h4>
+                <ul class="space-y-1.5 text-slate-400">
+                    <li data-i18n="fGuarantee1">تأكيد فوري ورقم حجز رسمي معتمد</li>
+                    <li data-i18n="fGuarantee2">صفر رسوم خفية أو عمولات إضافية</li>
+                    <li data-i18n="fGuarantee3">دعم كونسيرج على مدار 24 ساعة</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SAMPLE PROPERTY / FLIGHT DETAILS MODAL             -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-midnight/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative">
+            <!-- Modal Sticky Header -->
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <span id="modalSubtitleTag" class="text-[11px] font-extrabold uppercase tracking-wider text-sapphire block">DUBAI, UAE</span>
+                    <h3 id="modalMainTitle" class="text-lg sm:text-xl font-extrabold text-slateDeep truncate">Property Title</h3>
+                </div>
+                <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slateDeep cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div id="detailModalBody" class="p-6 space-y-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. WISHLIST & TRIP NOTES MODAL                -->
+    <!-- ===================================================================== -->
+    <div id="tripsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTripsTab('bookings')" id="trips-tab-bookings" class="px-4 py-1.5 rounded-full bg-midnight text-white text-xs font-bold cursor-pointer" data-i18n="confirmedTab">حجوزاتي المؤكدة</button>
+                    <button onclick="switchTripsTab('wishlist')" id="trips-tab-wishlist" class="px-4 py-1.5 rounded-full bg-slate-100 text-slateDeep text-xs font-bold cursor-pointer" data-i18n="wishlistTab">المفضلة</button>
+                </div>
+                <button onclick="closeTripsModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slateDeep cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="tripsModalContent" class="space-y-3 max-h-96 overflow-y-auto">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. GLOBAL STATE, CURRENCY & BILINGUAL DICTIONARY
+        // =========================================================================
+        let lang = 'ar';
+        let currency = 'USD';
+        let searchMode = 'stays'; // 'stays' | 'flights' | 'bundles'
+        let selectedCategory = 'all';
+        let selectedDestinationCode = 'ALL';
+        let splitMapVisible = false;
+        let mapZoomLevel = 1;
+        let guestsState = { adults: 2, rooms: 1, cabin: 'standard' };
+        let wishlistIds = new Set();
+
+        let confirmedReservations = []; // Only verified provider confirmations may appear here.
+
+        const fxRates = {
+            USD: { rate: 1, sym: '$', prefix: true },
+            EGP: { rate: 49.5, sym: 'ج.م', prefix: false },
+            SAR: { rate: 3.75, sym: 'ر.س', prefix: false },
+            AED: { rate: 3.67, sym: 'د.إ', prefix: false },
+            EUR: { rate: 0.92, sym: '€', prefix: true }
+        };
+
+        const heroScenes = [
+            {
+                img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85',
+                dest: 'DXB'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2000&q=85',
+                dest: 'JTR'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=2000&q=85',
+                dest: 'TYO'
+            }
+        ];
+
+        const destinationsList = [
+            { code: 'DXB', ar: 'دبي، الإمارات (DXB)', en: 'Dubai, UAE (DXB)', countAr: '142 فندق ورحلة', countEn: '142 stays & flights' },
+            { code: 'JTR', ar: 'سانتوريني، اليونان (JTR)', en: 'Santorini, Greece (JTR)', countAr: '64 فيلا وجناح', countEn: '64 cliff villas' },
+            { code: 'CAI', ar: 'القاهرة والجونة، مصر (CAI)', en: 'Cairo & El Gouna, Egypt (CAI)', countAr: '118 منتجع وفندق', countEn: '118 resorts & stays' },
+            { code: 'IST', ar: 'إسطنبول، تركيا (IST)', en: 'Istanbul, Turkey (IST)', countAr: '210 فندق بوتيكي', countEn: '210 boutique hotels' },
+            { code: 'TYO', ar: 'طوكيو وكيوتو، اليابان (HND)', en: 'Tokyo & Kyoto, Japan (HND)', countAr: '95 ملاذ معماري', countEn: '95 sanctuaries' },
+            { code: 'LHR', ar: 'لندن، المملكة المتحدة (LHR)', en: 'London, UK (LHR)', countAr: '185 فندق ورحلة', countEn: '185 stays & flights' }
+        ];
+
+        const categoriesData = [
+            { id: 'all', icon: 'layout-grid', ar: 'جميع المختارات', en: 'All Curated' },
+            { id: 'beachfront', icon: 'waves', ar: 'فلل شاطئية', en: 'Beachfront Villas' },
+            { id: 'skyscrapers', icon: 'building-2', ar: 'ناطحات سحاب', en: 'City Skyscrapers' },
+            { id: 'desert', icon: 'sun', ar: 'ملاذات صحراوية', en: 'Desert Sanctuaries' },
+            { id: 'direct', icon: 'plane', ar: 'طيران مباشر', en: 'Direct Flights' },
+            { id: 'business', icon: 'crown', ar: 'درجة الأعمال', en: 'Business Class' },
+            { id: 'boutique', icon: 'sparkles', ar: 'فنادق بوتيكية', en: 'Boutique Design' }
+        ];
+
+        const dictionary = {
+            ar: {
+                brandSub: 'إقامات معمارية وطيران عالمي',
+                navStays: 'الإقامات والفنادق',
+                navFlights: 'رحلات الطيران',
+                navBundles: 'طيران + فندق',
+                navVip: 'وجهات النخبة',
+                myTripsBtn: 'حجوزاتي',
+                heroBadge: 'معاينة تفاعلية ببيانات تجريبية — الأسعار والتوافر غير مباشرين',
+                heroTitleMain: 'أقم في تحف معمارية،',
+                heroTitleAccent: 'واختر الأنسب لرحلتك.',
+                heroSubtitle: 'اكتشف الإقامات والرحلات والوجهات في تجربة واحدة. البيانات المعروضة حالياً تجريبية وليست أسعاراً أو توافراً مباشراً.',
+                sceneDubai: 'دبي • ون زعبيل',
+                sceneSantorini: 'سانتوريني • أويا',
+                sceneKyoto: 'طوكيو • أمان',
+                tabStays: 'الفنادق والمنتجعات',
+                tabFlights: 'تذاكر الطيران',
+                tabBundles: 'باقات طيران + فندق',
+                guaranteeText: 'راجع السعر والتوافر النهائي لدى مزود الخدمة',
+                originLabel: 'مطار المغادرة',
+                destLabel: 'الوجهة، المدينة، أو الفندق',
+                popularCitiesHeader: 'الوجهات والمطارات الأكثر طلباً',
+                checkInLabel: 'تاريخ الوصول',
+                checkOutLabel: 'تاريخ المغادرة',
+                guestsLabel: 'الضيوف / الدرجة',
+                adultsTitle: 'البالغون',
+                adultsSub: '13 سنة فأكثر',
+                roomsTitle: 'الغرف / المقاعد',
+                roomsSub: 'أجنحة أو مقاعد طيران',
+                cabinLabel: 'فئة المقصورة / الإقامة',
+                doneBtn: 'تم',
+                searchBtn: 'بحث الآن',
+                showMapBtn: 'إظهار الخريطة',
+                hideMapBtn: 'إخفاء الخريطة',
+                resultsDefaultTitle: 'مختارات تجريبية من الإقامات والرحلات',
+                clearFilters: 'مسح الفلاتر',
+                liveMapTitle: 'خريطة توضيحية للوجهات',
+                directTagSmall: 'سعر تجريبي',
+                viewDealBtn: 'التفاصيل',
+                trendingEyebrow: 'وجهات مختارة بعناية',
+                trendingTitle: 'الوجهات الأكثر إلهاماً هذا الموسم',
+                trendingSub: 'اضغط على أي وجهة لتصفية بيانات العرض التجريبية.',
+                staysCountLabel: 'فندق ومنتجع',
+                cityDubai: 'دبي، الإمارات العربية المتحدة',
+                cityDubaiSub: 'ناطحات سحاب أيقونية ومنتجعات شاطئية فاخرة',
+                startsFrom: 'يبدأ من',
+                greeceTag: 'اليونان',
+                citySantorini: 'سانتوريني',
+                egyptTag: 'مصر • البحر الأحمر',
+                cityGouna: 'الجونة والقاهرة',
+                footerDesc: 'منصة لاكتشاف خيارات السفر ومقارنة الخدمات من الشركاء. الأسعار والتوافر والحجوزات النهائية يتم تأكيدها لدى مزود الخدمة.',
+                footerPartners: 'شركاء السفر',
+                footerGuarantee: 'معلومات مهمة',
+                fGuarantee1: 'لا يتم إصدار حجوزات من Loma Travel حالياً',
+                fGuarantee2: 'الأسعار المعروضة لأغراض العرض فقط',
+                fGuarantee3: 'تأكد من الشروط لدى مزود الخدمة',
+                confirmedTab: 'حجوزاتي',
+                wishlistTab: 'المفضلة',
+                guestFavBadge: 'مفضل الضيوف',
+                freeCancelBadge: 'إلغاء مجاني',
+                bestDirectLabel: 'أقل سعر مباشر',
+                compareOtaTitle: 'مقارنة الأسعار عبر المنصات:',
+                bookNowCta: 'احجز الآن'
+            },
+            en: {
+                brandSub: 'GLOBAL STAYS & AVIATION',
+                navStays: 'Stays & Hotels',
+                navFlights: 'Flights',
+                navBundles: 'Flight + Hotel',
+                navVip: 'Trending',
+                myTripsBtn: 'My Trips',
+                heroBadge: 'INTERACTIVE PREVIEW · SAMPLE DATA · NOT LIVE AVAILABILITY',
+                heroTitleMain: 'Stay in architectural icons,',
+                heroTitleAccent: 'choose what fits your journey.',
+                heroSubtitle: 'Explore stays, flights and destinations in one experience. Displayed prices and availability are sample data; final details must be checked with the booking provider.',
+                sceneDubai: 'Dubai • One Za’abeel',
+                sceneSantorini: 'Santorini • Oia',
+                sceneKyoto: 'Tokyo • Aman',
+                tabStays: 'Hotels & Resorts',
+                tabFlights: 'Flights',
+                tabBundles: 'Flight + Hotel Packages',
+                guaranteeText: 'Check final prices and availability with the provider',
+                originLabel: 'Departure Airport',
+                destLabel: 'Destination, City, or Hotel',
+                popularCitiesHeader: 'Popular Destinations & Airports',
+                checkInLabel: 'Check-In / Depart',
+                checkOutLabel: 'Check-Out / Return',
+                guestsLabel: 'Guests / Cabin',
+                adultsTitle: 'Adults',
+                adultsSub: 'Ages 13 or above',
+                roomsTitle: 'Rooms / Seats',
+                roomsSub: 'Suites or flight seats',
+                cabinLabel: 'Cabin / Stay Tier',
+                doneBtn: 'Done',
+                searchBtn: 'Search',
+                showMapBtn: 'Show Map',
+                hideMapBtn: 'Hide Map',
+                resultsDefaultTitle: 'Sample stays & flight inspiration',
+                clearFilters: 'Clear Filters',
+                liveMapTitle: 'Illustrative destination map',
+                directTagSmall: 'Sample Price',
+                viewDealBtn: 'Inspect',
+                trendingEyebrow: 'CURATED COLLECTIONS',
+                trendingTitle: 'Most Inspiring Destinations This Season',
+                trendingSub: 'Choose a destination to filter the sample listings.',
+                staysCountLabel: 'stays & resorts',
+                cityDubai: 'Dubai, United Arab Emirates',
+                cityDubaiSub: 'Iconic cantilevered skyscrapers & private beach sanctuaries',
+                startsFrom: 'Starts from',
+                greeceTag: 'GREECE',
+                citySantorini: 'Santorini',
+                egyptTag: 'EGYPT • RED SEA',
+                cityGouna: 'El Gouna & Cairo',
+                footerDesc: 'Discover travel options and compare partner services. Final prices, availability and bookings are confirmed by the provider.',
+                footerPartners: 'Travel partners',
+                footerGuarantee: 'Important information',
+                fGuarantee1: 'Loma Travel does not issue bookings at this stage',
+                fGuarantee2: 'Displayed prices are sample data only',
+                fGuarantee3: 'Check terms with the booking provider',
+                confirmedTab: 'My trips',
+                wishlistTab: 'Saved Wishlist',
+                guestFavBadge: 'Guest Favorite',
+                freeCancelBadge: 'Free Cancellation',
+                bestDirectLabel: 'Best Direct Rate',
+                compareOtaTitle: 'Sample provider comparison:',
+                bookNowCta: 'Select & Book'
+            }
+        };
+
+        // =========================================================================
+        // 2. RICH INVENTORY CATALOG (MULTI-PHOTO STAYS, FLIGHTS & BUNDLES)
+        // =========================================================================
+        const inventory = [
+            {
+                id: 'STAY-01',
+                mode: 'stays',
+                dest: 'DXB',
+                categories: ['skyscrapers', 'boutique'],
+                cityAr: 'دبي • مركز دبي المالي',
+                cityEn: 'Dubai • DIFC / Za’abeel',
+                titleAr: 'ون آند أونلي ون زعبيل',
+                titleEn: 'One&Only One Za’abeel',
+                distanceAr: 'يبعد 1.8 كم عن برج خليفة • 12 دقيقة من مطار دبي',
+                distanceEn: '1.8 km from Burj Khalifa • 12 min from DXB Airport',
+                rating: '9.7',
+                ratingLabelAr: 'استثنائي',
+                ratingLabelEn: 'Exceptional',
+                reviews: 1240,
+                directUSD: 460,
+                mapCoords: { left: '61%', top: '48%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85'
+                ],
+                amenitiesAr: ['مسبح معلق لا متناهي', 'إفطار فاخر مشمول', 'نقل خاص من المطار'],
+                amenitiesEn: ['Cantilevered Infinity Pool', 'Gourmet Breakfast Incl.', 'Private Airport Transfer'],
+                otaMatrix: [
+                    { name: 'Sample provider', priceUSD: 460, tagAr: 'أوفر بـ $45 + إفطار', tagEn: 'Save $45 + Breakfast', direct: true },
+                    { name: 'Booking.com', priceUSD: 505, tagAr: 'إلغاء مجاني', tagEn: 'Free Cancel', direct: false },
+                    { name: 'Expedia', priceUSD: 518, tagAr: 'شامل الضرائب', tagEn: 'Taxes Incl.', direct: false },
+                    { name: 'Agoda', priceUSD: 498, tagAr: 'غرفة كينج', tagEn: 'King Room', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.9, location: 9.7, service: 9.8, value: 9.4 },
+                tiers: [
+                    { nameAr: 'جناح زعبيل بانوراما كينج (75 م²)', nameEn: 'Za’abeel Panoramic King Suite (75 m²)', addUSD: 0 },
+                    { nameAr: 'جناح ذا لينك سكاي مع إطلالة برج خليفة', nameEn: 'The Link Sky Sanctuary Burj View', addUSD: 240 }
+                ]
+            },
+            {
+                id: 'STAY-02',
+                mode: 'stays',
+                dest: 'JTR',
+                categories: ['beachfront', 'boutique'],
+                cityAr: 'سانتوريني • منحدرات أويا',
+                cityEn: 'Santorini • Oia Caldera',
+                titleAr: 'أجنحة كانافيس أويا إيبيتومي',
+                titleEn: 'Canaves Oia Epitome Villas',
+                distanceAr: 'إطلالة مباشرة على بحر إيجة والغروب • مسبح خاص دافئ',
+                distanceEn: 'Direct Aegean Sunset Caldera • Heated Private Plunge Pool',
+                rating: '9.8',
+                ratingLabelAr: 'تحفة معمارية',
+                ratingLabelEn: 'Masterpiece',
+                reviews: 890,
+                directUSD: 540,
+                mapCoords: { left: '29%', top: '31%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=85'
+                ],
+                amenitiesAr: ['مسبح خاص لكل فيلا', 'إطلالة غروب بانورامية', 'كونسيرج يخت خاص'],
+                amenitiesEn: ['Private Infinity Pool', 'Caldera Sunset Terrace', 'Private Yacht Concierge'],
+                otaMatrix: [
+                    { name: 'Voyager Direct', priceUSD: 540, tagAr: 'ترقية مجانية للجناح', tagEn: 'Free Suite Upgrade', direct: true },
+                    { name: 'Booking.com', priceUSD: 590, tagAr: 'إلغاء مجاني', tagEn: 'Free Cancel', direct: false },
+                    { name: 'Expedia', priceUSD: 605, tagAr: 'غير مسترد', tagEn: 'Non-Refundable', direct: false },
+                    { name: 'Agoda', priceUSD: 579, tagAr: 'شامل الإفطار', tagEn: 'Breakfast Incl.', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.9, location: 9.9, service: 9.8, value: 9.5 },
+                tiers: [
+                    { nameAr: 'فيلا هوني مون بمسبح لا متناهي', nameEn: 'Honeymoon Infinity Pool Villa', addUSD: 0 },
+                    { nameAr: 'جناح أكوا ريتريت بغرفتي نوم', nameEn: 'Two-Bedroom Aqua Retreat Villa', addUSD: 350 }
+                ]
+            },
+            {
+                id: 'STAY-03',
+                mode: 'stays',
+                dest: 'CAI',
+                categories: ['beachfront', 'desert', 'boutique'],
+                cityAr: 'الجونة • البحر الأحمر، مصر',
+                cityEn: 'El Gouna • Red Sea, Egypt',
+                titleAr: 'كازا كوك الجونة — ملاذ البحيرة',
+                titleEn: 'Casa Cook El Gouna — Lagoon Sanctuary',
+                distanceAr: 'شاطئ خاص على البحر الأحمر • 35 دقيقة من مطار الغردقة',
+                distanceEn: 'Private Red Sea Beachfront • 35 min from HRG Airport',
+                rating: '9.5',
+                ratingLabelAr: 'ممتاز جداً',
+                ratingLabelEn: 'Superb',
+                reviews: 1120,
+                directUSD: 245,
+                mapCoords: { left: '38%', top: '46%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85'
+                ],
+                amenitiesAr: ['شاطئ ولاجون خاص', 'نادي كايت سيرف وسبا', 'إفطار عضوي طازج'],
+                amenitiesEn: ['Private Beach & Lagoon', 'Kitesurf Club & Spa', 'Organic Breakfast'],
+                otaMatrix: [
+                    { name: 'Voyager Direct', priceUSD: 245, tagAr: 'توفير 17% مباشر', tagEn: 'Save 17% Direct', direct: true },
+                    { name: 'Booking.com', priceUSD: 295, tagAr: 'إلغاء مجاني', tagEn: 'Free Cancel', direct: false },
+                    { name: 'Expedia', priceUSD: 302, tagAr: 'شامل الضرائب', tagEn: 'Taxes Incl.', direct: false },
+                    { name: 'Agoda', priceUSD: 288, tagAr: 'إفطار مشمول', tagEn: 'Breakfast Incl.', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.6, location: 9.7, service: 9.4, value: 9.6 },
+                tiers: [
+                    { nameAr: 'جناح جونيور مع تراس البحيرة', nameEn: 'Junior Suite with Lagoon Terrace', addUSD: 0 },
+                    { nameAr: 'فيلا شاطئية بمسبح خاص مباشر', nameEn: 'Beachfront Private Pool Villa', addUSD: 165 }
+                ]
+            },
+
+            // FLIGHTS INVENTORY (WITH AIRLINE LOGOS & TIMELINE ARCS)
+            {
+                id: 'FLT-01',
+                mode: 'flights',
+                dest: 'DXB',
+                origin: 'CAI',
+                categories: ['direct', 'business'],
+                airlineName: 'Emirates • طيران الإمارات',
+                airlineCode: 'EK 928',
+                airlineColor: '#D71921',
+                cityAr: 'القاهرة (CAI) ← دبي (DXB)',
+                cityEn: 'Cairo (CAI) → Dubai (DXB)',
+                titleAr: 'طيران الإمارات • رحلة مباشرة A380',
+                titleEn: 'Emirates • Non-Stop Airbus A380',
+                departTime: '08:30',
+                arriveTime: '13:05',
+                durationAr: '3س 35د • بدون توقف',
+                durationEn: '3h 35m • Non-Stop',
+                baggageAr: 'حقيبتان 30 كجم + مقصورة 7 كجم',
+                baggageEn: '2x 30kg Checked + 7kg Cabin',
+                rating: '9.6',
+                ratingLabelAr: 'الأعلى تقييماً',
+                ratingLabelEn: 'Top Rated',
+                reviews: 2410,
+                directUSD: 315,
+                mapCoords: { left: '53%', top: '47%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=900&q=85'
+                ],
+                otaMatrix: [
+                    { name: 'Emirates Direct', priceUSD: 315, tagAr: 'اختيار مقعد مجاني', tagEn: 'Free Seat Selection', direct: true },
+                    { name: 'Skyscanner / OTA', priceUSD: 342, tagAr: 'رسوم إصدار', tagEn: 'Booking Fee', direct: false },
+                    { name: 'Expedia', priceUSD: 348, tagAr: 'تذكرة قياسية', tagEn: 'Standard Fare', direct: false },
+                    { name: 'Booking Flights', priceUSD: 351, tagAr: 'شامل الضرائب', tagEn: 'Taxes Incl.', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.8, location: 9.6, service: 9.7, value: 9.4 },
+                tiers: [
+                    { nameAr: 'الدرجة السياحية المرنة (Economy Flex)', nameEn: 'Economy Flex (2x30kg + Seat)', addUSD: 0 },
+                    { nameAr: 'درجة رجال الأعمال A380 مع الصالون الجوي', nameEn: 'A380 Business Class Lie-Flat', addUSD: 490 }
+                ]
+            },
+            {
+                id: 'FLT-02',
+                mode: 'flights',
+                dest: 'LHR',
+                origin: 'RUH',
+                categories: ['direct', 'business'],
+                airlineName: 'Saudia • الخطوط السعودية',
+                airlineCode: 'SV 119',
+                airlineColor: '#006C35',
+                cityAr: 'الرياض (RUH) ← لندن هيثرو (LHR)',
+                cityEn: 'Riyadh (RUH) → London Heathrow (LHR)',
+                titleAr: 'الخطوط السعودية • دريملاينر B787-10',
+                titleEn: 'Saudia • Boeing 787-10 Dreamliner',
+                departTime: '01:45',
+                arriveTime: '06:30',
+                durationAr: '6س 45د • بدون توقف',
+                durationEn: '6h 45m • Non-Stop',
+                baggageAr: 'حقيبتان 23 كجم + واي فاي مجاني',
+                baggageEn: '2x 23kg Checked + Free Wi-Fi',
+                rating: '9.4',
+                ratingLabelAr: 'مباشر',
+                ratingLabelEn: 'Direct',
+                reviews: 1650,
+                directUSD: 520,
+                mapCoords: { left: '19%', top: '22%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=85'
+                ],
+                otaMatrix: [
+                    { name: 'Saudia Direct', priceUSD: 520, tagAr: 'أرخص بـ $44 مباشر', tagEn: 'Save $44 Direct', direct: true },
+                    { name: 'Expedia', priceUSD: 564, tagAr: 'تذكرة مرنة', tagEn: 'Flex Fare', direct: false },
+                    { name: 'Booking Flights', priceUSD: 571, tagAr: 'شامل الضرائب', tagEn: 'Taxes Incl.', direct: false },
+                    { name: 'Agoda Flights', priceUSD: 559, tagAr: 'تأكيد فوري', tagEn: 'Instant Ticket', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.5, location: 9.5, service: 9.6, value: 9.3 },
+                tiers: [
+                    { nameAr: 'الضيافة الأساسية (Guest Class)', nameEn: 'Guest Economy Class', addUSD: 0 },
+                    { nameAr: 'درجة الأعمال (Business Suite)', nameEn: 'Business Class Flat Bed', addUSD: 690 }
+                ]
+            },
+
+            // BUNDLES (FLIGHT + HOTEL)
+            {
+                id: 'BND-01',
+                mode: 'bundles',
+                dest: 'IST',
+                origin: 'CAI',
+                categories: ['boutique', 'direct'],
+                cityAr: 'إسطنبول والبوسفور، تركيا',
+                cityEn: 'Istanbul & Bosphorus, Turkey',
+                titleAr: 'باقة البوسفور: طيران مباشر + 4 ليالٍ سوهو هاوس',
+                titleEn: 'Bosphorus Bundle: Direct Flight + 4 Nights Soho House',
+                distanceAr: 'طيران التركية ذهاب وعودة + إقامة 5 نجوم مع الإفطار ونقل VIP',
+                distanceEn: 'Turkish Airlines Round-Trip + 5★ Boutique Stay + Breakfast & VIP Transfer',
+                rating: '9.7',
+                ratingLabelAr: 'توفير 26%',
+                ratingLabelEn: 'Save 26%',
+                reviews: 940,
+                directUSD: 685,
+                mapCoords: { left: '36%', top: '26%' },
+                photos: [
+                    'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=85',
+                    'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85'
+                ],
+                amenitiesAr: ['طيران مباشر ذهاب وعودة', '4 ليالٍ شاملة الإفطار', 'سيارة خاصة من المطار'],
+                amenitiesEn: ['Round-Trip Direct Flight', '4 Nights + Breakfast', 'Private Airport Sedan'],
+                otaMatrix: [
+                    { name: 'Sample bundle', priceUSD: 685, tagAr: 'توفير $115 عن الحجز المنفصل', tagEn: 'Save $115 vs Separate', direct: true },
+                    { name: 'Expedia Package', priceUSD: 775, tagAr: 'طيران + فندق', tagEn: 'Flight + Hotel', direct: false },
+                    { name: 'Booking.com', priceUSD: 800, tagAr: 'حجز منفصل', tagEn: 'Separate Rates', direct: false },
+                    { name: 'Agoda', priceUSD: 768, tagAr: 'شامل الضرائب', tagEn: 'Taxes Incl.', direct: false }
+                ],
+                reviewBars: { cleanliness: 9.7, location: 9.8, service: 9.7, value: 9.8 },
+                tiers: [
+                    { nameAr: 'باقة الغرفة البوتيكية + طيران سياحي', nameEn: 'Boutique Room + Economy Direct', addUSD: 0 },
+                    { nameAr: 'باقة الجناح البانورامي + درجة رجال الأعمال', nameEn: 'Panoramic Suite + Business Flight', addUSD: 410 }
+                ]
+            }
+        ];
+
+        // Track active photo index per card carousel
+        const cardPhotoIndex = {};
+        inventory.forEach(item => { cardPhotoIndex[item.id] = 0; });
+
+        // =========================================================================
+        // 3. NAVBAR SCROLL TRANSITION, CURRENCY & BILINGUAL POLISH
+        // =========================================================================
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNavbar');
+            if (window.scrollY > 40) {
+                nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md text-slateDeep border-b border-slate-200/80 shadow-xs';
+                document.getElementById('brandLogoBox').className = 'w-10 h-10 rounded-xl bg-midnight text-white flex items-center justify-center transition-all group-hover:bg-sapphire';
+                document.getElementById('navCenterLinks').className = 'hidden lg:flex items-center gap-1 bg-slate-100 border border-slate-200/80 rounded-full p-1';
+                document.getElementById('currencyWrapper').className = 'flex items-center bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 text-xs font-bold text-slateDeep transition-colors';
+                document.getElementById('langBtn').className = 'px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slateDeep transition-all cursor-pointer flex items-center gap-1.5';
+                document.getElementById('wishlistNavBtn').className = 'relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slateDeep flex items-center justify-center transition-all cursor-pointer';
+            } else {
+                nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-gradient-to-b from-midnight/80 via-midnight/40 to-transparent text-white';
+                document.getElementById('brandLogoBox').className = 'w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all group-hover:bg-sapphire group-hover:border-sapphire';
+                document.getElementById('navCenterLinks').className = 'hidden lg:flex items-center gap-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1';
+                document.getElementById('currencyWrapper').className = 'flex items-center bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-3 py-1.5 text-xs font-bold transition-colors';
+                document.getElementById('langBtn').className = 'px-3.5 py-1.5 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5';
+                document.getElementById('wishlistNavBtn').className = 'relative w-9 h-9 rounded-full bg-white/12 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer';
+            }
+            updateNavPillColors();
+        });
+
+        function updateNavPillColors() {
+            const scrolled = window.scrollY > 40;
+            ['stays', 'flights', 'bundles'].forEach(m => {
+                const el = document.getElementById(`nav-${m}`);
+                if (!el) return;
+                if (m === searchMode) {
+                    el.className = scrolled
+                        ? 'nav-pill px-4 py-1.5 rounded-full bg-midnight text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5'
+                        : 'nav-pill px-4 py-1.5 rounded-full bg-white text-midnight text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5';
+                } else {
+                    el.className = scrolled
+                        ? 'nav-pill px-4 py-1.5 rounded-full text-slate-600 hover:text-slateDeep text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5'
+                        : 'nav-pill px-4 py-1.5 rounded-full text-white/90 hover:text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5';
+                }
+            });
+        }
+
+        function formatMoney(usd) {
+            const cfg = fxRates[currency];
+            const val = Math.round(usd * cfg.rate).toLocaleString('en-US');
+            return cfg.prefix ? `${cfg.sym}${val}` : `${val} ${cfg.sym}`;
+        }
+
+        function changeCurrency(newCurr) {
+            currency = newCurr;
+            document.querySelectorAll('.bento-price').forEach(el => {
+                const usd = Number(el.getAttribute('data-usd'));
+                el.textContent = lang === 'ar' ? `${formatMoney(usd)} / ليلة` : `${formatMoney(usd)} / night`;
+            });
+            renderListings();
+        }
+
+        function toggleLanguage() {
+            lang = lang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            document.getElementById('langBtnLabel').textContent = lang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('destSearchInput').placeholder = lang === 'ar' ? 'إلى أين وجهتك القادمة؟' : 'Where are you going next?';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dictionary[lang][key]) {
+                    el.textContent = dictionary[lang][key];
+                }
+            });
+
+            document.querySelectorAll('option[data-ar]').forEach(opt => {
+                opt.textContent = opt.getAttribute(`data-${lang}`);
+            });
+
+            document.getElementById('mapToggleLabel').textContent = splitMapVisible
+                ? dictionary[lang].hideMapBtn
+                : dictionary[lang].showMapBtn;
+
+            updateGuestsSummary();
+            renderCategoryStrip();
+            renderDestDropdown(destinationsList);
+            renderListings();
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 4. HERO MOOD SWITCHER & AIRBNB/SKYSCANNER SEARCH CAPSULE
+        // =========================================================================
+        function setHeroScene(index) {
+            const scene = heroScenes[index];
+            const img = document.getElementById('heroBackdropImg');
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = scene.img;
+                img.style.opacity = '0.95';
+            }, 220);
+
+            document.querySelectorAll('.scene-btn').forEach((btn, i) => {
+                btn.className = i === index
+                    ? 'scene-btn px-3 py-1.5 rounded-xl bg-white text-midnight text-xs font-bold transition-all cursor-pointer'
+                    : 'scene-btn px-3 py-1.5 rounded-xl text-white/80 hover:text-white text-xs font-semibold transition-all cursor-pointer';
+            });
+        }
+
+        function switchSearchMode(mode) {
+            searchMode = mode;
+            ['stays', 'flights', 'bundles'].forEach(m => {
+                const tab = document.getElementById(`cap-tab-${m}`);
+                if (tab) {
+                    tab.className = m === mode
+                        ? 'cap-tab px-4 py-2 rounded-full bg-midnight text-white text-xs font-bold flex items-center gap-2 transition-all cursor-pointer'
+                        : 'cap-tab px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer';
+                }
+            });
+
+            const originCol = document.getElementById('capsuleOriginCol');
+            const destCol = document.getElementById('capsuleDestCol');
+            if (mode === 'stays') {
+                originCol.classList.add('hidden');
+                destCol.className = 'md:col-span-4 relative';
+            } else {
+                originCol.classList.remove('hidden');
+                destCol.className = 'md:col-span-3 relative';
+            }
+
+            updateNavPillColors();
+            renderListings();
+        }
+
+        function renderDestDropdown(items) {
+            const list = document.getElementById('destDropdownList');
+            list.innerHTML = items.map(d => `
+                <button type="button" onclick="selectDestination('${d.code}', '${lang === 'ar' ? d.ar : d.en}')"
+                    class="w-full px-3 py-2.5 rounded-xl hover:bg-alabaster flex items-center justify-between text-start transition-colors cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-sapphire/10 text-sapphire flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slateDeep">${lang === 'ar' ? d.ar : d.en}</span>
+                            <span class="text-[10px] text-slate-400">${lang === 'ar' ? d.countAr : d.countEn}</span>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${d.code}</span>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleDestDropdown(show) {
+            const dd = document.getElementById('destDropdown');
+            if (show) {
+                renderDestDropdown(destinationsList);
+                dd.classList.remove('hidden');
+            } else {
+                dd.classList.add('hidden');
+            }
+        }
+
+        function filterDestDropdown(query) {
+            const q = query.trim().toLowerCase();
+            document.getElementById('clearDestBtn').classList.toggle('hidden', q.length === 0);
+            const filtered = destinationsList.filter(d =>
+                d.ar.toLowerCase().includes(q) || d.en.toLowerCase().includes(q) || d.code.toLowerCase().includes(q)
+            );
+            renderDestDropdown(filtered);
+        }
+
+        function selectDestination(code, label) {
+            selectedDestinationCode = code;
+            document.getElementById('destSearchInput').value = label;
+            document.getElementById('clearDestBtn').classList.remove('hidden');
+            toggleDestDropdown(false);
+            renderListings();
+        }
+
+        function clearDestSearch(e) {
+            e.stopPropagation();
+            selectedDestinationCode = 'ALL';
+            document.getElementById('destSearchInput').value = '';
+            document.getElementById('clearDestBtn').classList.add('hidden');
+            renderListings();
+        }
+
+        function quickFilterDestination(code) {
+            const found = destinationsList.find(d => d.code === code);
+            if (found) {
+                selectDestination(code, lang === 'ar' ? found.ar : found.en);
+            }
+            document.getElementById('explorerMain').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Guests & Cabin Popover
+        function toggleGuestsPopover() {
+            document.getElementById('guestsPopover').classList.toggle('hidden');
+        }
+
+        function adjustGuests(field, delta) {
+            if (field === 'adults') {
+                guestsState.adults = Math.max(1, Math.min(8, guestsState.adults + delta));
+                document.getElementById('adultsCount').textContent = guestsState.adults;
+            } else {
+                guestsState.rooms = Math.max(1, Math.min(5, guestsState.rooms + delta));
+                document.getElementById('roomsCount').textContent = guestsState.rooms;
+            }
+            updateGuestsSummary();
+        }
+
+        function updateGuestsSummary() {
+            const el = document.getElementById('guestsSummaryText');
+            el.textContent = lang === 'ar'
+                ? `${guestsState.adults} ضيوف • ${guestsState.rooms} غرفة`
+                : `${guestsState.adults} Guests • ${guestsState.rooms} Room`;
+        }
+
+        function executeSearch() {
+            toggleDestDropdown(false);
+            document.getElementById('guestsPopover').classList.add('hidden');
+            renderListings();
+            document.getElementById('explorerMain').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close popovers when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('capsuleDestCol').contains(e.target)) {
+                toggleDestDropdown(false);
+            }
+            if (!document.getElementById('capsuleGuestsCol').contains(e.target)) {
+                document.getElementById('guestsPopover').classList.add('hidden');
+            }
+        });
+
+        // =========================================================================
+        // 5. CATEGORY STRIP, SPLIT-SCREEN MAP & WORLD-CLASS LISTING CARDS
+        // =========================================================================
+        function renderCategoryStrip() {
+            const strip = document.getElementById('categoryStrip');
+            strip.innerHTML = categoriesData.map(cat => {
+                const active = selectedCategory === cat.id;
+                return `
+                    <button type="button" onclick="selectCategory('${cat.id}')"
+                        class="px-3.5 py-2 rounded-xl border text-xs font-bold whitespace-nowrap flex items-center gap-2 transition-all cursor-pointer ${
+                            active
+                                ? 'bg-sapphire/10 border-sapphire text-sapphire'
+                                : 'bg-white border-transparent hover:bg-alabaster text-slate-600 hover:text-slateDeep'
+                        }">
+                        <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                        <span>${lang === 'ar' ? cat.ar : cat.en}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectCategory(catId) {
+            selectedCategory = catId;
+            if (catId === 'direct' || catId === 'business') {
+                switchSearchMode('flights');
+            }
+            renderCategoryStrip();
+            renderListings();
+        }
+
+        function toggleSplitMap() {
+            splitMapVisible = !splitMapVisible;
+            const grid = document.getElementById('listingsGrid');
+            const mapPanel = document.getElementById('splitMapPanel');
+            const label = document.getElementById('mapToggleLabel');
+
+            if (splitMapVisible) {
+                grid.className = 'lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6';
+                mapPanel.classList.remove('hidden');
+                label.textContent = dictionary[lang].hideMapBtn;
+            } else {
+                grid.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6';
+                mapPanel.classList.add('hidden');
+                label.textContent = dictionary[lang].showMapBtn;
+            }
+            lucide.createIcons();
+        }
+
+        function zoomMap(delta) {
+            mapZoomLevel = Math.max(0.85, Math.min(1.55, mapZoomLevel + delta));
+            document.getElementById('mapViewport').style.transform = `scale(${mapZoomLevel})`;
+        }
+
+        function resetAllFilters() {
+            selectedCategory = 'all';
+            selectedDestinationCode = 'ALL';
+            document.getElementById('destSearchInput').value = '';
+            document.getElementById('clearDestBtn').classList.add('hidden');
+            switchSearchMode('stays');
+            renderCategoryStrip();
+            renderListings();
+        }
+
+        function cycleCardPhoto(e, itemId, dir) {
+            e.stopPropagation();
+            const item = inventory.find(x => x.id === itemId);
+            if (!item) return;
+            const total = item.photos.length;
+            cardPhotoIndex[itemId] = (cardPhotoIndex[itemId] + dir + total) % total;
+            const imgEl = document.getElementById(`card-img-${itemId}`);
+            if (imgEl) {
+                imgEl.src = item.photos[cardPhotoIndex[itemId]];
+            }
+            // Update dots
+            item.photos.forEach((_, idx) => {
+                const dot = document.getElementById(`dot-${itemId}-${idx}`);
+                if (dot) {
+                    dot.className = idx === cardPhotoIndex[itemId]
+                        ? 'w-2 h-2 rounded-full bg-white transition-all'
+                        : 'w-1.5 h-1.5 rounded-full bg-white/55 transition-all';
+                }
+            });
+        }
+
+        function toggleWishlist(e, itemId) {
+            e.stopPropagation();
+            if (wishlistIds.has(itemId)) {
+                wishlistIds.delete(itemId);
+            } else {
+                wishlistIds.add(itemId);
+            }
+            const badge = document.getElementById('wishlistBadge');
+            badge.textContent = wishlistIds.size;
+            badge.classList.toggle('hidden', wishlistIds.size === 0);
+
+            const heartIcon = document.getElementById(`heart-${itemId}`);
+            if (heartIcon) {
+                heartIcon.classList.add('heart-pop');
+                setTimeout(() => heartIcon.classList.remove('heart-pop'), 350);
+            }
+            renderListings();
+        }
+
+        function renderListings() {
+            const sortBy = document.getElementById('sortSelect').value;
+            let items = inventory.filter(item => {
+                if (item.mode !== searchMode) return false;
+                if (selectedDestinationCode !== 'ALL' && item.dest !== selectedDestinationCode) return false;
+                if (selectedCategory !== 'all' && !item.categories.includes(selectedCategory)) return false;
+                return true;
+            });
+
+            if (sortBy === 'priceLow') items.sort((a, b) => a.directUSD - b.directUSD);
+            if (sortBy === 'ratingHigh') items.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+
+            const isFiltered = selectedDestinationCode !== 'ALL' || selectedCategory !== 'all';
+            document.getElementById('resetFiltersBtn').classList.toggle('hidden', !isFiltered);
+            document.getElementById('activeCountPill').textContent = lang === 'ar'
+                ? `${items.length} عروض متاحة`
+                : `${items.length} available offers`;
+
+            const grid = document.getElementById('listingsGrid');
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-alabaster border border-borderLight rounded-3xl p-12 text-center space-y-4">
+                        <p class="text-lg font-extrabold text-slateDeep">${lang === 'ar' ? 'لا توجد نتائج مطابقة لخيارات البحث الحالية' : 'No listings match your active filters'}</p>
+                        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-sapphire text-white text-xs font-bold cursor-pointer">
+                            ${lang === 'ar' ? 'إعادة عرض جميع العروض' : 'Show All Offers'}
+                        </button>
+                    </div>
+                `;
+                document.getElementById('mapPinsContainer').innerHTML = '';
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const title = lang === 'ar' ? item.titleAr : item.titleEn;
+                const city = lang === 'ar' ? item.cityAr : item.cityEn;
+                const isSaved = wishlistIds.has(item.id);
+                const photoIdx = cardPhotoIndex[item.id] || 0;
+
+                // Multi-OTA Side-by-Side Comparison Pills
+                const otaHTML = item.otaMatrix.map(ota => `
+                    <div class="p-2 rounded-xl border ${ota.direct ? 'bg-emerald-50/70 border-emeraldSave/40' : 'bg-alabaster border-slate-200/70'} flex flex-col">
+                        <span class="text-[10px] font-bold ${ota.direct ? 'text-emeraldSave' : 'text-slate-500'} truncate">${ota.name}</span>
+                        <span class="text-xs font-extrabold text-slateDeep tabular-nums mt-0.5">${formatMoney(ota.priceUSD)}</span>
+                    </div>
+                `).join('');
+
+                // Flight Route Arc Section (Only for Flights Mode)
+                const flightRouteHTML = item.mode === 'flights' ? `
+                    <div class="p-3 rounded-2xl bg-alabaster border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-extrabold text-slateDeep">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:${item.airlineColor}"></span>
+                                ${item.airlineName}
+                            </span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500">${item.airlineCode}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <div class="text-start">
+                                <span class="text-base font-extrabold text-slateDeep tabular-nums block">${item.departTime}</span>
+                                <span class="text-[11px] font-bold text-slate-400">${item.origin}</span>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center px-2">
+                                <span class="text-[10px] font-bold text-emeraldSave mb-1">${lang === 'ar' ? item.durationAr : item.durationEn}</span>
+                                <div class="w-full flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sapphire"></span>
+                                    <div class="flex-1 border-t-2 border-dashed border-sapphire/50"></div>
+                                    <i data-lucide="plane" class="w-3.5 h-3.5 text-sapphire"></i>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="text-base font-extrabold text-slateDeep tabular-nums block">${item.arriveTime}</span>
+                                <span class="text-[11px] font-bold text-slate-400">${item.dest}</span>
+                            </div>
+                        </div>
+                    </div>
+                ` : `
+                    <p class="text-xs text-slate-500 line-clamp-1">${lang === 'ar' ? item.distanceAr : item.distanceEn}</p>
+                `;
+
+                return `
+                    <article onclick="openDetailModal('${item.id}')" onmouseenter="focusMapPin('${item.id}')"
+                        class="group bg-white rounded-3xl border border-borderLight shadow-card hover:shadow-cardHover transition-all duration-300 overflow-hidden flex flex-col cursor-pointer">
+                        <!-- Multi-Photo Carousel Header -->
+                        <div class="relative h-60 overflow-hidden bg-slate-100">
+                            <img id="card-img-${item.id}" src="${item.photos[photoIdx]}" alt="${title}"
+                                 onerror="this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=LOMA TRAVEL'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-midnight/20"></div>
+
+                            <!-- Top Badges & Wishlist Heart -->
+                            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slateDeep text-[11px] font-extrabold shadow-xs">
+                                    ${dictionary[lang].guestFavBadge}
+                                </span>
+                                <button type="button" onclick="toggleWishlist(event, '${item.id}')" aria-label="Save to wishlist"
+                                    class="w-9 h-9 rounded-full bg-midnight/45 hover:bg-midnight/70 backdrop-blur-md flex items-center justify-center text-white transition-all cursor-pointer">
+                                    <i id="heart-${item.id}" data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Carousel Left/Right Controls -->
+                            ${item.photos.length > 1 ? `
+                                <button type="button" onclick="cycleCardPhoto(event, '${item.id}', -1)"
+                                    class="opacity-0 group-hover:opacity-100 transition-opacity absolute start-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slateDeep shadow-md flex items-center justify-center cursor-pointer">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 rtl:inline ltr:hidden"></i>
+                                    <i data-lucide="chevron-left" class="w-4 h-4 ltr:inline rtl:hidden"></i>
+                                </button>
+                                <button type="button" onclick="cycleCardPhoto(event, '${item.id}', 1)"
+                                    class="opacity-0 group-hover:opacity-100 transition-opacity absolute end-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slateDeep shadow-md flex items-center justify-center cursor-pointer">
+                                    <i data-lucide="chevron-left" class="w-4 h-4 rtl:inline ltr:hidden"></i>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 ltr:inline rtl:hidden"></i>
+                                </button>
+                                <div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">
+                                    ${item.photos.map((_, idx) => `
+                                        <span id="dot-${item.id}-${idx}" class="${idx === photoIdx ? 'w-2 h-2 bg-white' : 'w-1.5 h-1.5 bg-white/55'} rounded-full transition-all"></span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-sapphire">${city}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-2 py-0.5 rounded-lg bg-midnight text-white text-xs font-extrabold tabular-nums">${item.rating}</span>
+                                        <span class="text-[11px] font-bold text-slate-600">${lang === 'ar' ? item.ratingLabelAr : item.ratingLabelEn}</span>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-lg font-extrabold text-slateDeep leading-snug group-hover:text-sapphire transition-colors">${title}</h3>
+                                ${flightRouteHTML}
+                            </div>
+
+                            <!-- Sample comparison matrix; not live supplier pricing. -->
+                            <div class="space-y-1.5">
+                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${dictionary[lang].compareOtaTitle}</span>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                    ${otaHTML}
+                                </div>
+                            </div>
+
+                            <!-- Card Footer Price & CTA -->
+                            <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[10px] font-bold text-emeraldSave block">${dictionary[lang].bestDirectLabel}</span>
+                                    <div class="flex items-baseline gap-1">
+                                        <span class="text-2xl font-extrabold text-slateDeep tabular-nums">${formatMoney(item.directUSD)}</span>
+                                        <span class="text-xs text-slate-400">${item.mode === 'stays' ? (lang === 'ar' ? '/ ليلة' : '/ night') : ''}</span>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openDetailModal('${item.id}')"
+                                    class="px-4 py-2.5 rounded-xl bg-sapphire hover:bg-sapphireHover text-white text-xs font-extrabold transition-colors cursor-pointer">
+                                    ${dictionary[lang].bookNowCta}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Render Interactive Map Price Pills
+            const pinsContainer = document.getElementById('mapPinsContainer');
+            pinsContainer.innerHTML = items.map((item, idx) => `
+                <button type="button" id="map-pin-${item.id}" onclick="focusMapPin('${item.id}', true)"
+                    style="left: ${item.mapCoords.left}; top: ${item.mapCoords.top};"
+                    class="map-price-pin -translate-x-1/2 -translate-y-1/2 absolute px-3 py-1.5 rounded-full ${idx === 0 ? 'bg-sapphire text-white scale-110 z-20 ring-4 ring-sapphire/30' : 'bg-white text-slateDeep hover:bg-sapphire hover:text-white z-10'} text-xs font-extrabold shadow-lg transition-all cursor-pointer tabular-nums">
+                    ${formatMoney(item.directUSD)}
+                </button>
+            `).join('');
+
+            if (items[0]) focusMapPin(items[0].id, false);
+            lucide.createIcons();
+        }
+
+        function focusMapPin(itemId, openModal = false) {
+            const item = inventory.find(x => x.id === itemId);
+            if (!item) return;
+
+            document.querySelectorAll('.map-price-pin').forEach(p => {
+                p.classList.remove('bg-sapphire', 'text-white', 'scale-110', 'z-20', 'ring-4', 'ring-sapphire/30');
+                p.classList.add('bg-white', 'text-slateDeep', 'z-10');
+            });
+
+            const activePin = document.getElementById(`map-pin-${itemId}`);
+            if (activePin) {
+                activePin.classList.remove('bg-white', 'text-slateDeep', 'z-10');
+                activePin.classList.add('bg-sapphire', 'text-white', 'scale-110', 'z-20', 'ring-4', 'ring-sapphire/30');
+            }
+
+            document.getElementById('mapPopImg').src = item.photos[0];
+            document.getElementById('mapPopCity').textContent = lang === 'ar' ? item.cityAr : item.cityEn;
+            document.getElementById('mapPopRating').textContent = `★ ${item.rating}`;
+            document.getElementById('mapPopTitle').textContent = lang === 'ar' ? item.titleAr : item.titleEn;
+            document.getElementById('mapPopPrice').textContent = formatMoney(item.directUSD);
+            document.getElementById('mapPopActionBtn').setAttribute('onclick', `openDetailModal('${item.id}')`);
+
+            if (openModal) openDetailModal(item.id);
+        }
+
+        // =========================================================================
+        // 6. FULL DETAIL & INSTANT CHECKOUT MODAL (E-TICKET / VOUCHER GENERATOR)
+        // =========================================================================
+        let activeModalItem = null;
+        let selectedTierExtraUSD = 0;
+        let selectedAddonUSD = 0;
+        let selectedOtaProvider = '';
+
+        function openDetailModal(itemId) {
+            const item = inventory.find(x => x.id === itemId);
+            if (!item) return;
+            activeModalItem = item;
+            selectedTierExtraUSD = 0;
+            selectedAddonUSD = 0;
+            selectedOtaProvider = item.otaMatrix[0].name;
+
+            document.getElementById('modalSubtitleTag').textContent = lang === 'ar' ? item.cityAr : item.cityEn;
+            document.getElementById('modalMainTitle').textContent = lang === 'ar' ? item.titleAr : item.titleEn;
+
+            // Photo Gallery Mosaic
+            const galleryHTML = `
+                <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-900">${lang === 'ar' ? 'بيانات تجريبية — لا تمثل عرضاً أو حجزاً مؤكداً.' : 'Sample data only — not a live offer or confirmed booking.'}</div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 h-64 sm:h-72 rounded-2xl overflow-hidden">
+                    <div class="md:col-span-7 h-full">
+                        <img src="${item.photos[0]}" alt="Main" class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden md:grid md:col-span-5 grid-rows-2 gap-3 h-full">
+                        <img src="${item.photos[1] || item.photos[0]}" alt="Gallery 2" class="w-full h-full object-cover">
+                        <img src="${item.photos[2] || item.photos[0]}" alt="Gallery 3" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            `;
+
+            // Illustrative sample rating indicators; not verified guest reviews.
+            const rb = item.reviewBars;
+            const reviewLabels = lang === 'ar'
+                ? { cleanliness: 'النظافة', location: 'الموقع', service: 'الخدمة والضيافة', value: 'القيمة مقابل السعر' }
+                : { cleanliness: 'Cleanliness', location: 'Location', service: 'Service', value: 'Value for Money' };
+
+            const reviewsHTML = `
+                <div class="bg-alabaster rounded-2xl p-4 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    ${Object.keys(rb).map(k => `
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slateDeep mb-1">
+                                <span>${reviewLabels[k]}</span>
+                                <span class="tabular-nums text-sapphire">${rb[k]}</span>
+                            </div>
+                            <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                                <div class="h-full bg-sapphire rounded-full" style="width: ${rb[k] * 10}%"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Room / Cabin Tier Selector
+            const tiersHTML = item.tiers.map((t, i) => `
+                <label onclick="selectModalTier(${t.addUSD})"
+                    class="flex items-center justify-between p-3.5 rounded-2xl border ${i === 0 ? 'border-sapphire bg-sapphire/5' : 'border-slate-200 bg-white'} cursor-pointer hover:border-sapphire transition-all">
+                    <div class="flex items-center gap-3">
+                        <input type="radio" name="modalTierRadio" ${i === 0 ? 'checked' : ''} class="accent-sapphire w-4 h-4">
+                        <span class="text-xs sm:text-sm font-bold text-slateDeep">${lang === 'ar' ? t.nameAr : t.nameEn}</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-sapphire tabular-nums">
+                        ${t.addUSD === 0 ? (lang === 'ar' ? 'مشمول' : 'Included') : `+${formatMoney(t.addUSD)}`}
+                    </span>
+                </label>
+            `).join('');
+
+            // Add-ons Selector
+            const addons = [
+                { id: 'addon-transfer', usd: 45, ar: 'نقل VIP بسيارة فاخرة من وإلى المطار', en: 'VIP Private Airport Sedan Transfer' },
+                { id: 'addon-flex', usd: 25, ar: 'ضمان الاسترداد النقدي الكامل حتى موعد الوصول', en: '100% Flexible Cash Refund Protection' }
+            ];
+            const addonsHTML = addons.map(a => `
+                <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-alabaster">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" onchange="toggleModalAddon(this.checked, ${a.usd})" class="accent-sapphire w-4 h-4 rounded">
+                        <span class="text-xs font-bold text-slateDeep">${lang === 'ar' ? a.ar : a.en}</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-emeraldSave tabular-nums">+${formatMoney(a.usd)}</span>
+                </label>
+            `).join('');
+
+            document.getElementById('detailModalBody').innerHTML = `
+                ${galleryHTML}
+                ${reviewsHTML}
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Options (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                                ${lang === 'ar' ? '1. اختر فئة الجناح أو مقصورة الطيران' : '1. Select Suite or Cabin Tier'}
+                            </h4>
+                            <div class="space-y-2">${tiersHTML}</div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                                ${lang === 'ar' ? '2. خدمات إضافية اختيارية' : '2. Optional Concierge Add-Ons'}
+                            </h4>
+                            <div class="space-y-2">${addonsHTML}</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Checkout Card (5 Cols) -->
+                    <div class="lg:col-span-5 bg-alabaster rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-500">${lang === 'ar' ? 'المزود المختار' : 'Selected Provider'}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldSave text-[11px] font-extrabold">${selectedOtaProvider}</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-600">
+                                <span>${lang === 'ar' ? 'التواريخ' : 'Dates'}</span>
+                                <span class="font-bold text-slateDeep tabular-nums">${document.getElementById('checkInInput').value} → ${document.getElementById('checkOutInput').value}</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-600">
+                                <span>${lang === 'ar' ? 'الضيوف' : 'Guests'}</span>
+                                <span class="font-bold text-slateDeep tabular-nums">${guestsState.adults}</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-600">
+                                <span>${lang === 'ar' ? 'الضرائب والرسوم' : 'Taxes & Service Fees'}</span>
+                                <span class="font-bold text-emeraldSave">${lang === 'ar' ? 'مشمولة 100%' : '100% Included'}</span>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between">
+                                <span class="text-sm font-extrabold text-slateDeep">${lang === 'ar' ? 'السعر التجريبي فقط' : 'Sample price only'}</span>
+                                <span id="modalTotalPrice" class="text-2xl font-extrabold text-sapphire tabular-nums">${formatMoney(item.directUSD)}</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="completeInstantBooking()"
+                            class="w-full py-3.5 rounded-2xl bg-sapphire hover:bg-sapphireHover text-white font-extrabold text-sm shadow-lg shadow-sapphire/25 transition-all cursor-pointer">
+                            ${lang === 'ar' ? 'متابعة إلى معلومات الشركاء' : 'View partner information'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectModalTier(extraUSD) {
+            selectedTierExtraUSD = extraUSD;
+            recalcModalTotal();
+        }
+
+        function toggleModalAddon(checked, usd) {
+            selectedAddonUSD += checked ? usd : -usd;
+            recalcModalTotal();
+        }
+
+        function recalcModalTotal() {
+            if (!activeModalItem) return;
+            const total = activeModalItem.directUSD + selectedTierExtraUSD + selectedAddonUSD;
+            document.getElementById('modalTotalPrice').textContent = formatMoney(total);
+        }
+
+        function completeInstantBooking() {
+            if (!activeModalItem) return;
+            document.getElementById('detailModalBody').innerHTML = `
+                <div class="py-10 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 mx-auto flex items-center justify-center"><i data-lucide="info" class="w-9 h-9"></i></div>
+                    <h4 class="text-2xl font-extrabold text-slateDeep">${lang === 'ar' ? 'هذه معاينة تجريبية وليست حجزاً فعلياً' : 'This is a demo preview, not a real booking'}</h4>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">${lang === 'ar' ? 'الأسعار والتقييمات وبيانات المقارنة المعروضة أمثلة توضيحية. لن يتم خصم أي مبلغ أو إصدار تذكرة من Loma Travel. عند اعتماد روابط الشركاء ستتمكن من متابعة الحجز مباشرة لدى المزود.' : 'Displayed prices, ratings and comparisons are illustrative. Loma Travel will not charge you or issue a ticket. Once partner links are approved, you can continue directly with the provider.'}</p>
+                    <div class="pt-2 flex justify-center gap-3">
+                        <a href="/partners" target="_top" class="px-6 py-3 rounded-xl bg-sapphire text-white text-xs font-extrabold">${lang === 'ar' ? 'عرض شركاء السفر' : 'Explore travel partners'} ↗</a>
+                        <button onclick="closeDetailModal()" class="px-6 py-3 rounded-xl bg-slate-100 text-slateDeep text-xs font-extrabold">${lang === 'ar' ? 'إغلاق' : 'Close'}</button>
+                    </div>
+                </div>`;
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 7. MY TRIPS & WISHLIST MODAL
+        // =========================================================================
+        function openTripsModal(tab) {
+            document.getElementById('tripsModal').classList.remove('hidden');
+            switchTripsTab(tab);
+        }
+
+        function closeTripsModal() {
+            document.getElementById('tripsModal').classList.add('hidden');
+        }
+
+        function switchTripsTab(tab) {
+            const bTab = document.getElementById('trips-tab-bookings');
+            const wTab = document.getElementById('trips-tab-wishlist');
+            const content = document.getElementById('tripsModalContent');
+
+            if (tab === 'bookings') {
+                bTab.className = 'px-4 py-1.5 rounded-full bg-midnight text-white text-xs font-bold cursor-pointer';
+                wTab.className = 'px-4 py-1.5 rounded-full bg-slate-100 text-slateDeep text-xs font-bold cursor-pointer';
+                content.innerHTML = confirmedReservations.length ? confirmedReservations.map(r => `
+                    <div class="p-4 rounded-2xl bg-alabaster border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold text-sapphire tabular-nums">${r.voucherCode} • ${r.provider}</span>
+                            <h4 class="text-xs sm:text-sm font-extrabold text-slateDeep mt-0.5">${lang === 'ar' ? r.titleAr : r.titleEn}</h4>
+                            <span class="text-[11px] text-slate-500 tabular-nums">${r.dates}</span>
+                        </div>
+                        <span class="text-sm font-extrabold text-emeraldSave tabular-nums">${formatMoney(r.totalUSD)}</span>
+                    </div>
+                `).join('') : `<p class="text-xs text-slate-400 text-center py-8">${lang === 'ar' ? 'لا توجد حجوزات مؤكدة بعد. أي حجز مستقبلي سيتم تأكيده لدى مزود الخدمة.' : 'No confirmed bookings yet. Any future booking will be confirmed by the provider.'}</p>`;
+            } else {
+                wTab.className = 'px-4 py-1.5 rounded-full bg-midnight text-white text-xs font-bold cursor-pointer';
+                bTab.className = 'px-4 py-1.5 rounded-full bg-slate-100 text-slateDeep text-xs font-bold cursor-pointer';
+                const savedItems = inventory.filter(x => wishlistIds.has(x.id));
+                content.innerHTML = savedItems.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-8">${lang === 'ar' ? 'لا توجد عناصر محفوظة في المفضلة بعد' : 'No saved items in your wishlist yet'}</p>`
+                    : savedItems.map(item => `
+                        <div onclick="closeTripsModal(); openDetailModal('${item.id}');" class="p-3 rounded-2xl bg-alabaster border border-slate-200 flex items-center justify-between gap-3 cursor-pointer hover:border-sapphire">
+                            <div class="flex items-center gap-3">
+                                <img src="${item.photos[0]}" alt="Saved" class="w-12 h-12 rounded-xl object-cover">
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-slateDeep">${lang === 'ar' ? item.titleAr : item.titleEn}</h4>
+                                    <span class="text-[11px] text-slate-500">${lang === 'ar' ? item.cityAr : item.cityEn}</span>
+                                </div>
+                            </div>
+                            <span class="text-sm font-extrabold text-sapphire tabular-nums">${formatMoney(item.directUSD)}</span>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        // Initialize Platform
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDestDropdown(destinationsList);
+            renderCategoryStrip();
+            renderListings();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
