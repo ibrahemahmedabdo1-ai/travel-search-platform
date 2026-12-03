@@ -82,7 +82,7 @@ export default function Home(){
      <div className="search-tabs">
       <button className={mode==="stays"?"active":""} onClick={()=>chooseMode("stays")}>▣ <span>{ar?"الفنادق والإقامات":"Stays & hotels"}</span></button>
       <button className={mode==="flights"?"active":""} onClick={()=>chooseMode("flights")}>✈ <span>{ar?"رحلات الطيران":"Flights"}</span></button>
-      <button className={mode==="bundles"?"active":""} onClick={()=>chooseMode("bundles")}>✧ <span>{ar?"طيران + فندق":"Flight + hotel"}</span><b>-25%</b></button>
+      <button className={mode==="bundles"?"active":""} onClick={()=>chooseMode("bundles")}>✧ <span>{ar?"طيران + فندق":"Flight + hotel"}</span><b>BUNDLE</b></button>
       <span className="search-assurance">♧ {ar?"خيارات واضحة وحجز لدى مزود الخدمة":"Clear choices · Book with the provider"}</span>
      </div>
      <form onSubmit={search}>
