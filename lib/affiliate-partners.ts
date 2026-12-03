@@ -1,4 +1,5 @@
 export type TravelCategory =
+  | "stays"
   | "flights"
   | "activities"
   | "transfers"
@@ -19,6 +20,7 @@ export type AffiliatePartner = {
 };
 
 export const affiliatePartners: AffiliatePartner[] = [
+  { name: "Booking.com", category: ["stays"], reward: "Application pending", mobile: "web-only", shortUrl: "", affiliateUrl: "" },
   { name: "Aviasales", category: ["flights"], reward: "40%", mobile: "web-and-app", shortUrl: "https://aviasales.tpo.lv/9P50J2Iu", affiliateUrl: "https://tp.media/r?campaign_id=100&marker=815873&p=4114&trs=610549&u=https%3A%2F%2Faviasales.com" },
   { name: "Klook", category: ["activities", "tours"], reward: "2–5%", mobile: "web-and-app", shortUrl: "https://klook.tpo.lv/gB39vx1Q", affiliateUrl: "https://tp.media/r?campaign_id=137&marker=815873&p=4110&trs=610549&u=https%3A%2F%2Fklook.com" },
   { name: "Tiqets", category: ["activities"], reward: "3.5–8%", mobile: "web-and-app", shortUrl: "https://tiqets.tpo.lv/3uDjr24B", affiliateUrl: "https://tp.media/r?campaign_id=89&marker=815873&p=2074&trs=610549&u=https%3A%2F%2Ftiqets.com" },

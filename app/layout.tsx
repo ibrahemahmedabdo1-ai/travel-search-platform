@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wayfare — Find your way to somewhere wonderful",
-  description: "Compare stays, flights and travel experiences in one beautifully simple search.",
+  title: "Loma Travel — Discover more. Travel better.",
+  description: "Discover and compare stays, flights, activities, transfers and more with Loma Travel.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://travel.otpprovider.com"),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <script
           id="travelpayouts-drive"

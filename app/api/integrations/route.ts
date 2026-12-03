@@ -4,25 +4,39 @@ import { getProviderStatuses } from "@/lib/providers/status";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const env = (key: string) => Boolean(process.env[key]?.trim());
   const providers = getProviderStatuses();
-  const travelpayouts = env("TRAVELPAYOUTS_API_TOKEN");
+  const configuredCount = providers.filter((provider) => provider.configured).length;
+
   return NextResponse.json({
     generatedAt: new Date().toISOString(),
-    integrations: [
-      { id: "travelpayouts-links", name: "Travelpayouts Partner Links API", category: "Affiliate tracking", configured: travelpayouts, mode: "affiliate_link_generation", note: "Converts approved partner URLs into tracked affiliate links." },
-      { id: "aviasales-data", name: "Aviasales Flight Data API", category: "Flights", configured: travelpayouts, mode: "cached_data", note: "Cached price insights only; not real-time flight inventory." },
-      { id: "intui", name: "intui.travel Transfers API", category: "Transfers", configured: env("INTUI_API_TOKEN"), mode: "live_api", note: "Requires the API credentials supplied for the intui.travel partner integration." },
-      { id: "hotelbeds", name: "Hotelbeds", category: "Stays", configured: env("HOTELBEDS_API_KEY") && env("HOTELBEDS_API_SECRET"), mode: "live_api", note: "Independent hotel supplier; credentials and production approval required." },
-      { id: "nuitee", name: "Nuitée Connect", category: "Stays", configured: env("NUITEE_API_KEY"), mode: "live_api", note: "Independent hotel supplier; credentials and production approval required." },
-    ],
+    integrations: providers.map((provider) => ({
+      id: provider.id,
+      name: provider.name,
+      category: provider.categories.join(", "),
+      configured: provider.configured,
+      verified: provider.verified,
+      verification: provider.verification,
+      mode: provider.mode,
+      access: provider.access,
+      missingCredentials: provider.missingCredentials,
+      setupUrl: provider.setupUrl,
+      docsUrl: provider.docsUrl,
+      note: provider.configured
+        ? "Credentials are present. The live API has not yet passed a connection test."
+        : "Partner access and real credentials are required. Add credentials in the server environment; never paste secrets into the website.",
+    })),
     partnerFeeds: [
-      { name: "Tiqets", mode: "data_feed", configured: env("TIQETS_FEED_URL") },
-      { name: "WeGoTrip", mode: "partner_api", configured: env("WEGOTRIP_API_TOKEN") },
-      { name: "Viator", mode: "data_feed", configured: env("VIATOR_FEED_URL") },
-      { name: "Airalo", mode: "data_feed", configured: env("AIRALO_FEED_URL") },
-      { name: "Omio", mode: "destination_data_files", configured: env("OMIO_DATA_URL") },
+      { name: "Tiqets", mode: "data_feed", configured: Boolean(process.env.TIQETS_FEED_URL?.trim()), note: "Partner feed access; not a direct booking API." },
+      { name: "WeGoTrip", mode: "partner_api", configured: Boolean(process.env.WEGOTRIP_API_TOKEN?.trim()), note: "Partner API access is subject to program terms." },
+      { name: "Viator feed", mode: "data_feed", configured: Boolean(process.env.VIATOR_FEED_URL?.trim()), note: "Use the Viator API key integration for API access." },
+      { name: "Airalo feed", mode: "data_feed", configured: Boolean(process.env.AIRALO_FEED_URL?.trim()), note: "Use Airalo Partner API for live eSIM orders and management." },
+      { name: "Omio data", mode: "destination_data_files", configured: Boolean(process.env.OMIO_DATA_URL?.trim()), note: "Affiliate data feed; Search API access requires partner approval." },
     ],
-    note: "Readiness only. A configured credential does not mean a supplier has approved production traffic; each integration must be tested and approved.",
+    summary: {
+      total: providers.length,
+      credentialsConfigured: configuredCount,
+      apiVerified: 0,
+    },
+    note: "Configured means required environment variables exist only. No provider is labelled verified until a real authenticated API health/search request succeeds. Affiliate links and static partner feeds are not live inventory.",
   });
 }
