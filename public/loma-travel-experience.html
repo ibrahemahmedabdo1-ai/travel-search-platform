@@ -87,12 +87,6 @@
         <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <!-- Custom Geometric Brand Logo Mark -->
             <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
-                <div id="brandLogoBox" class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center transition-all group-hover:bg-sapphire group-hover:border-sapphire">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
-                        <path d="M16 3L28 16L16 29L4 16L16 3Z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M11 19.5L22 10.5L17.5 21.5L14.5 17L11 19.5Z" fill="currentColor"/>
-                    </svg>
-                </div>
                 <div class="flex flex-col">
                     <div class="flex items-center gap-2 leading-none">
                         <img src="/loma-travel-logo.svg" alt="Loma Travel" class="h-12 w-auto max-w-[210px] object-contain">
@@ -704,7 +698,7 @@
                 tabStays: 'الفنادق والمنتجعات',
                 tabFlights: 'تذاكر الطيران',
                 tabBundles: 'باقات طيران + فندق',
-                guaranteeText: 'راجع السعر والتوافر النهائي لدى مزود الخدمة',
+                guaranteeText: 'الأسعار والتوافر تجريبيان — تحقق منهما لدى المزود',
                 originLabel: 'مطار المغادرة',
                 destLabel: 'الوجهة، المدينة، أو الفندق',
                 popularCitiesHeader: 'الوجهات والمطارات الأكثر طلباً',
@@ -747,7 +741,7 @@
                 guestFavBadge: 'اختيار تجريبي',
                 freeCancelBadge: 'سياسة إلغاء تجريبية',
                 bestDirectLabel: 'سعر تجريبي',
-                compareOtaTitle: 'مقارنة الأسعار عبر المنصات:',
+                compareOtaTitle: 'مقارنة توضيحية ببيانات تجريبية:',
                 bookNowCta: 'تفاصيل تجريبية'
             },
             en: {
@@ -767,7 +761,7 @@
                 tabStays: 'Hotels & Resorts',
                 tabFlights: 'Flights',
                 tabBundles: 'Flight + Hotel Packages',
-                guaranteeText: 'Check final prices and availability with the provider',
+                guaranteeText: 'Sample prices & availability — verify with the provider',
                 originLabel: 'Departure Airport',
                 destLabel: 'Destination, City, or Hotel',
                 popularCitiesHeader: 'Popular Destinations & Airports',
@@ -810,7 +804,7 @@
                 guestFavBadge: 'Sample pick',
                 freeCancelBadge: 'Sample cancellation policy',
                 bestDirectLabel: 'Sample price',
-                compareOtaTitle: 'Sample provider comparison:',
+                compareOtaTitle: 'Illustrative sample comparison:',
                 bookNowCta: 'Sample details'
             }
         };
@@ -1063,7 +1057,6 @@
             const nav = document.getElementById('mainNavbar');
             if (window.scrollY > 40) {
                 nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md text-slateDeep border-b border-slate-200/80 shadow-xs';
-                document.getElementById('brandLogoBox').className = 'hidden';
                 document.getElementById('navCenterLinks').className = 'hidden lg:flex items-center gap-1 bg-slate-100 border border-slate-200/80 rounded-full p-1';
                 document.getElementById('currencyWrapper').className = 'flex items-center bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 text-xs font-bold text-slateDeep transition-colors';
                 document.getElementById('langBtn').className = 'px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slateDeep transition-all cursor-pointer flex items-center gap-1.5';
@@ -1665,8 +1658,8 @@
 
             // Add-ons Selector
             const addons = [
-                { id: 'addon-transfer', usd: 45, ar: 'نقل VIP بسيارة فاخرة من وإلى المطار', en: 'VIP Private Airport Sedan Transfer' },
-                { id: 'addon-flex', usd: 25, ar: 'ضمان الاسترداد النقدي الكامل حتى موعد الوصول', en: '100% Flexible Cash Refund Protection' }
+                { id: 'addon-transfer', usd: 45, ar: 'خيار نقل تجريبي — غير متاح للحجز حالياً', en: 'Sample transfer option — not bookable yet' },
+                { id: 'addon-flex', usd: 25, ar: 'خيار مرونة تجريبي — غير متاح للحجز حالياً', en: 'Sample flexibility option — not bookable yet' }
             ];
             const addonsHTML = addons.map(a => `
                 <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-alabaster">
@@ -1716,8 +1709,8 @@
                                 <span class="font-bold text-slateDeep tabular-nums">${guestsState.adults}</span>
                             </div>
                             <div class="flex justify-between text-xs text-slate-600">
-                                <span>${lang === 'ar' ? 'الضرائب والرسوم' : 'Taxes & Service Fees'}</span>
-                                <span class="font-bold text-emeraldSave">${lang === 'ar' ? 'مشمولة 100%' : '100% Included'}</span>
+                                <span>${lang === 'ar' ? 'الضرائب والرسوم (تجريبي)' : 'Taxes & fees (sample)'}</span>
+                                <span class="font-bold text-emeraldSave">${lang === 'ar' ? 'غير مؤكدة — تحقق لدى المزود' : 'Not verified — check with provider'}</span>
                             </div>
                             <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between">
                                 <span class="text-sm font-extrabold text-slateDeep">${lang === 'ar' ? 'السعر التجريبي فقط' : 'Sample price only'}</span>
