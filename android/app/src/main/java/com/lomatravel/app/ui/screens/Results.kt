@@ -162,6 +162,7 @@ private fun OfferCard(o: Offer, preferred: String, onOpen: () -> Unit) {
 
 @Composable
 fun PartnerResultCard(p: Partner, fav: Boolean, onDetails: () -> Unit, onFav: () -> Unit, onOpen: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     Surface(onClick = onDetails, shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
