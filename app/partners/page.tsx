@@ -4,13 +4,14 @@ import Link from "next/link";
 import { affiliatePartners } from "@/lib/affiliate-partners";
 
 const domains: Record<string,string> = {
+  "Booking.com":"booking.com",
   Aviasales:"aviasales.com",Klook:"klook.com",Tiqets:"tiqets.com",KKday:"kkday.com",WeGoTrip:"wegotrip.com",
   "Go City":"gocity.com","Welcome Pickups":"welcomepickups.com",GetTransfer:"gettransfer.com",Kiwitaxi:"kiwitaxi.com",
   "intui.travel":"intui.travel",Localrent:"localrent.com",GetRentacar:"getrentacar.com",EconomyBookings:"economybookings.com",
   QEEQ:"qeeq.com","Auto Europe":"autoeurope.eu",BikesBooking:"bikesbooking.com",Yesim:"yesim.tech",GigSky:"gigsky.com",
   Airalo:"airalo.com",Drimsim:"drimsim.com",Saily:"saily.com","Radical Storage":"radicalstorage.com",Compensair:"compensair.com"
 };
-const categoryNames: Record<string,string> = {flights:"Flights",activities:"Things to do",transfers:"Transfers",cars:"Car rental",esim:"eSIM",storage:"Luggage storage",insurance:"Travel extras",tours:"Tours",bikes:"Bike rental"};
+const categoryNames: Record<string,string> = {stays:"Hotels & stays",flights:"Flights",activities:"Things to do",transfers:"Transfers",cars:"Car rental",esim:"eSIM",storage:"Luggage storage",insurance:"Travel extras",tours:"Tours",bikes:"Bike rental"};
 
 export default function PartnersPage(){
   return <main className="partners-page">
