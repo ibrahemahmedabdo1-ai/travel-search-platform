@@ -10,6 +10,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -63,6 +64,7 @@ private fun ResultsList(vm: MainViewModel, state: SearchState.Success, onEdit: (
     val favs by vm.favorites.collectAsStateWithLifecycle()
     val currency by vm.currency.collectAsStateWithLifecycle()
     val uri = LocalUriHandler.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     var sort by rememberSaveable { mutableStateOf(0) }
     var linkOnly by rememberSaveable { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
