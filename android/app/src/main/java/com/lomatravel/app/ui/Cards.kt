@@ -41,7 +41,7 @@ fun DestinationCard(
         modifier.width(width).height(height).clip(RoundedCornerShape(28.dp)).clickable(onClick = onClick),
     ) {
         DestinationArt(Color(d.c1), Color(d.c2), d.id.length)
-        if (d.imageUrl != null) AsyncImage(d.imageUrl, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        d.imageUrl?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         Box(Modifier.fillMaxSize().background(Scrim))
         FavoriteButton(isFavorite, onFavorite, Modifier.align(Alignment.TopEnd).padding(8.dp), onDark = true)
         Column(Modifier.align(Alignment.BottomStart).padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -93,6 +93,7 @@ fun CategoryTile(c: Category, onClick: () -> Unit, modifier: Modifier = Modifier
 fun GuideCard(g: Guide, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.width(240.dp).height(150.dp).clip(RoundedCornerShape(24.dp)).clickable(onClick = onClick)) {
         DestinationArt(Color(g.c1), Color(g.c2), g.id.length + 1)
+        g.imageUrl?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         Box(Modifier.fillMaxSize().background(Scrim))
         Text(
             stringResource(g.title), color = Color.White, style = MaterialTheme.typography.titleLarge,
