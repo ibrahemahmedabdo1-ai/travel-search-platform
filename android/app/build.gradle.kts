@@ -15,7 +15,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        val api = (project.findProperty("API_BASE_URL") as String?) ?: "https://travel-search-platform.vercel.app"
+        val api = (project.findProperty("API_BASE_URL") as String?) ?: "https://travel.otpprovider.com"
         buildConfigField("String", "API_BASE_URL", "\"$api\"")
     }
 
