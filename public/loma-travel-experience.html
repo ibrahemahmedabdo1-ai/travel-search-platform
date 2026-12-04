@@ -1253,7 +1253,7 @@
             }
         }
 
-        let airportLookupController = null;
+        let airportLookupControllers = { origin: null, destination: null };
         async function renderAirportOptions(container, places, target) {
             container.innerHTML = '';
             places.forEach(place => {
@@ -1276,11 +1276,11 @@
         async function lookupAirportPlaces(query, target) {
             const term = query.trim();
             if (term.length < 2) return [];
-            if (airportLookupController) airportLookupController.abort();
-            airportLookupController = new AbortController();
+            if (airportLookupControllers[target]) airportLookupControllers[target].abort();
+            airportLookupControllers[target] = new AbortController();
             try {
                 const response = await fetch('/api/airports?term=' + encodeURIComponent(term) + '&locale=' + encodeURIComponent(lang), {
-                    signal: airportLookupController.signal
+                    signal: airportLookupControllers[target].signal
                 });
                 if (!response.ok) return [];
                 const data = await response.json();
@@ -1304,6 +1304,7 @@
         async function filterDestDropdown(query) {
             const q = query.trim().toLowerCase();
             document.getElementById('clearDestBtn').classList.toggle('hidden', q.length === 0);
+            if (searchMode === 'flights') document.getElementById('destSearchInput').dataset.iata = '';
             if (searchMode === 'flights' && q.length >= 2) {
                 selectedDestinationCode = 'ALL';
                 const places = await lookupAirportPlaces(query, 'destination');
@@ -1347,6 +1348,7 @@
             e.stopPropagation();
             selectedDestinationCode = 'ALL';
             document.getElementById('destSearchInput').value = '';
+            document.getElementById('destSearchInput').dataset.iata = '';
             document.getElementById('clearDestBtn').classList.add('hidden');
             renderListings();
         }
