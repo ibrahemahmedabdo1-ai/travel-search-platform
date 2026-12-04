@@ -8,6 +8,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
@@ -105,6 +106,7 @@ fun LomaApp(vm: MainViewModel) {
         Box(
             Modifier.fillMaxSize()
                 .padding(bottom = if (showBar) inner.calculateBottomPadding() else 0.dp)
+                .statusBarsPadding()
                 .then(if (showBar) Modifier else Modifier.navigationBarsPadding()),
         ) {
             NavHost(
