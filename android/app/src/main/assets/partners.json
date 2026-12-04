@@ -1,0 +1,203 @@
+{
+ "partners": [
+  {
+   "name": "Booking.com",
+   "categories": [
+    "stays"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": false
+  },
+  {
+   "name": "Aviasales",
+   "categories": [
+    "flights"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Klook",
+   "categories": [
+    "activities",
+    "tours"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Tiqets",
+   "categories": [
+    "activities"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "KKday",
+   "categories": [
+    "activities",
+    "tours"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "WeGoTrip",
+   "categories": [
+    "activities",
+    "tours"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Go City",
+   "categories": [
+    "activities",
+    "tours"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Welcome Pickups",
+   "categories": [
+    "transfers",
+    "activities"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "GetTransfer",
+   "categories": [
+    "transfers"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Kiwitaxi",
+   "categories": [
+    "transfers"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "intui.travel",
+   "categories": [
+    "transfers"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Localrent",
+   "categories": [
+    "cars"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "GetRentacar",
+   "categories": [
+    "cars"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "EconomyBookings",
+   "categories": [
+    "cars"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "QEEQ",
+   "categories": [
+    "cars"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Auto Europe",
+   "categories": [
+    "cars"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "BikesBooking",
+   "categories": [
+    "bikes",
+    "cars"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Yesim",
+   "categories": [
+    "esim"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "GigSky",
+   "categories": [
+    "esim"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": false
+  },
+  {
+   "name": "Airalo",
+   "categories": [
+    "esim"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Drimsim",
+   "categories": [
+    "esim"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Saily",
+   "categories": [
+    "esim"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Radical Storage",
+   "categories": [
+    "storage"
+   ],
+   "mobile": "web-and-app",
+   "hasAffiliateLink": true
+  },
+  {
+   "name": "Compensair",
+   "categories": [
+    "insurance",
+    "flights"
+   ],
+   "mobile": "web-only",
+   "hasAffiliateLink": true
+  }
+ ]
+}
