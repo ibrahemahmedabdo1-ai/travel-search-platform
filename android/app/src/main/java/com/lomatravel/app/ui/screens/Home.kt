@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,6 +70,7 @@ fun HomeScreen(
         item {
             Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(400.dp).clip(RoundedCornerShape(32.dp))) {
                 DestinationArt(Color(0xFF1D4ED8), Color(0xFFF97316), 1)
+                AsyncImage("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=90", null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x660B1120), Color.Transparent, Color(0x990B1120)))))
                 Column(Modifier.align(Alignment.TopStart).padding(24.dp)) {
                     Text(stringResource(R.string.greeting), color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.titleMedium)
@@ -123,7 +126,7 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp,
                         ) {
                             Column {
-                                Box(Modifier.fillMaxWidth().height(120.dp)) { DestinationArt(Color(d.c1), Color(d.c2), e.id.length) }
+                                Box(Modifier.fillMaxWidth().height(120.dp)) { DestinationArt(Color(d.c1), Color(d.c2), e.id.length); d.imageUrl?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(stringResource(e.title), style = MaterialTheme.typography.titleMedium)
                                     Text(stringResource(e.desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, minLines = 2, maxLines = 2)
@@ -144,6 +147,7 @@ fun HomeScreen(
                     items(Content.destinations, key = { it.id }) { d ->
                         Box(Modifier.width(200.dp).height(120.dp).clip(RoundedCornerShape(20.dp)).clickable { onSearch(Category.STAYS, d.query) }) {
                             DestinationArt(Color(d.c1), Color(d.c2), d.id.length + 2)
+                            d.imageUrl?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xAA0B1120)))))
                             Text(
                                 stringResource(R.string.find_in, stringResource(d.name)), color = Color.White,
