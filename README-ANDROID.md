@@ -5,12 +5,12 @@ Native Kotlin + Jetpack Compose app in `android/`. It uses the **existing** Next
 attribution in **Neon**. No backend change is required, and the website is untouched.
 
 ## Add to the repo
-1. Copy `android/`, `.github/workflows/android.yml`, `.vercelignore` and this file into the repo root.
+1. Copy `android/`, `.github/workflows/loma-android.yml`, `.vercelignore` and this file into the repo root.
 2. Branch `feature/loma-native-android-app`, commit, push, open a PR against `main` (do not auto-merge).
 3. GitHub -> Actions -> "Android build" -> download the **loma-travel-debug-apk** artifact and install it.
 
 ## Vercel / Neon
-- The app calls `https://travel-search-platform.vercel.app` (change with `API_BASE_URL` in `android/gradle.properties`).
+- The app calls `https://travel.otpprovider.com` (change with `API_BASE_URL` in `android/gradle.properties`).
 - Neon is reached only through your Vercel API. The app holds no database URL and no secrets.
 - `.vercelignore` stops Vercel from uploading the `android/` folder.
 
@@ -27,4 +27,4 @@ GitHub repo -> Settings -> Secrets -> Actions: `ANDROID_KEYSTORE_BASE64`, `ANDRO
 - Hotels (Booking.com) and rail/bus have no active partner link yet in `lib/affiliate-partners.ts`.
 - Destination artwork is generated; drop licensed photos in via `Destination.imageUrl` (Coil is wired).
 - Terms/Privacy text is a starting draft: have it reviewed before publishing to Google Play.
-- The project was written without being compiled in this chat: the first GitHub Actions run is the real build test.
+- Native Android CI has passed unit tests and generated Debug APK, Release APK and AAB artifacts. Confirm the release signing certificate before Play Store submission.
