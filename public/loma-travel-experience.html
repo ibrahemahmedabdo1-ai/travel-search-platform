@@ -187,7 +187,7 @@
                 <div class="max-w-3xl space-y-4 text-white">
                     <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span data-i18n="heroBadge">مقارنة فورية لـ +650 شركة طيران ومنصة حجز عالمية بدون عمولة</span>
+                        <span data-i18n="heroBadge">معاينة تفاعلية ببيانات تجريبية — الأسعار والتوافر غير مباشرين</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight">
@@ -229,14 +229,14 @@
                             class="cap-tab px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="package-check" class="w-4 h-4 text-emeraldSave"></i>
                             <span data-i18n="tabBundles">باقات طيران + فندق</span>
-                            <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emeraldSave text-[10px] font-extrabold">-25%</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">DEMO</span>
                         </button>
                     </div>
 
                     <div class="hidden md:flex items-center gap-4 text-xs text-slate-500 font-medium">
                         <span class="flex items-center gap-1.5 text-emeraldSave font-semibold">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            <span data-i18n="guaranteeText">ضمان مطابقة السعر + استرداد نقدي فوري</span>
+                            <span data-i18n="guaranteeText">الأسعار والتوافر تجريبيان — تحقق منهما لدى المزود</span>
                         </span>
                     </div>
                 </div>
@@ -251,7 +251,7 @@
                                 <i data-lucide="plane-takeoff" class="w-4 h-4 text-sapphire shrink-0"></i>
                                 <div class="relative w-full">
                                     <input id="originSearchInput" type="text" value="Cairo (CAI) — Egypt" data-iata="CAI"
-                                        oninput="filterOriginAirports(this.value)" onfocus="filterOriginAirports(this.value)"
+                                        oninput="filterOriginAirports(this.value)" onfocus="if (!this.dataset.iata) filterOriginAirports(this.value)"
                                         autocomplete="off" aria-label="Departure airport"
                                         class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none">
                                     <div id="originAirportDropdown" class="hidden absolute top-full mt-2 inset-x-0 z-[60] bg-white rounded-xl shadow-float border border-slate-200 p-2 max-h-60 overflow-y-auto"></div>
