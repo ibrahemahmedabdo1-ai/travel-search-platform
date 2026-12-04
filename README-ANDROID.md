@@ -1,6 +1,6 @@
 # Loma Travel — Native Android app
 
-Native Kotlin + Jetpack Compose app in `android/`. It uses the **existing** Next.js backend on Vercel
+Native Kotlin + Jetpack Compose app in `android/`, targeting Android 16 (API 36) for current Google Play submission requirements. It uses the **existing** Next.js backend on Vercel
 (`/api/search`, `/api/partners`, `/api/partners/{slug}/go`) which already stores searches and click
 attribution in **Neon**. No backend change is required, and the website is untouched.
 
