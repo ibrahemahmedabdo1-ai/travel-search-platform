@@ -187,7 +187,7 @@
                 <div class="max-w-3xl space-y-4 text-white">
                     <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span data-i18n="heroBadge">مقارنة فورية لـ +650 شركة طيران ومنصة حجز عالمية بدون عمولة</span>
+                        <span data-i18n="heroBadge">معاينة تفاعلية ببيانات تجريبية — الأسعار والتوافر غير مباشرين</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight">
@@ -229,14 +229,14 @@
                             class="cap-tab px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer">
                             <i data-lucide="package-check" class="w-4 h-4 text-emeraldSave"></i>
                             <span data-i18n="tabBundles">باقات طيران + فندق</span>
-                            <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emeraldSave text-[10px] font-extrabold">-25%</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">DEMO</span>
                         </button>
                     </div>
 
                     <div class="hidden md:flex items-center gap-4 text-xs text-slate-500 font-medium">
                         <span class="flex items-center gap-1.5 text-emeraldSave font-semibold">
                             <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            <span data-i18n="guaranteeText">ضمان مطابقة السعر + استرداد نقدي فوري</span>
+                            <span data-i18n="guaranteeText">الأسعار والتوافر تجريبيان — تحقق منهما لدى المزود</span>
                         </span>
                     </div>
                 </div>
@@ -249,12 +249,13 @@
                             <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="originLabel">مطار المغادرة</label>
                             <div class="flex items-center gap-2">
                                 <i data-lucide="plane-takeoff" class="w-4 h-4 text-sapphire shrink-0"></i>
-                                <select id="originSelect" class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none cursor-pointer">
-                                    <option value="CAI" data-ar="القاهرة (CAI) — مصر" data-en="Cairo (CAI) — Egypt">القاهرة (CAI) — مصر</option>
-                                    <option value="RUH" data-ar="الرياض (RUH) — السعودية" data-en="Riyadh (RUH) — KSA">الرياض (RUH) — السعودية</option>
-                                    <option value="DXB" data-ar="دبي (DXB) — الإمارات" data-en="Dubai (DXB) — UAE">دبي (DXB) — الإمارات</option>
-                                    <option value="JED" data-ar="جدة (JED) — السعودية" data-en="Jeddah (JED) — KSA">جدة (JED) — السعودية</option>
-                                </select>
+                                <div class="relative w-full">
+                                    <input id="originSearchInput" type="text" value="Cairo (CAI) — Egypt" data-iata="CAI"
+                                        oninput="filterOriginAirports(this.value)" onfocus="if (!this.dataset.iata) filterOriginAirports(this.value)"
+                                        autocomplete="off" aria-label="Departure airport"
+                                        class="w-full bg-transparent text-xs sm:text-sm font-bold text-slateDeep focus:outline-none">
+                                    <div id="originAirportDropdown" class="hidden absolute top-full mt-2 inset-x-0 z-[60] bg-white rounded-xl shadow-float border border-slate-200 p-2 max-h-60 overflow-y-auto"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1252,18 +1253,92 @@
             }
         }
 
-        function filterDestDropdown(query) {
+        let airportLookupControllers = { origin: null, destination: null };
+        async function renderAirportOptions(container, places, target) {
+            container.innerHTML = '';
+            places.forEach(place => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'w-full px-3 py-2.5 rounded-lg hover:bg-slate-100 text-start flex items-center justify-between gap-3 text-slateDeep';
+                const label = [place.name, place.city_name && place.city_name !== place.name ? place.city_name : '', place.country_name || ''].filter(Boolean).join(' · ');
+                const name = document.createElement('span');
+                name.className = 'min-w-0 truncate text-xs font-semibold';
+                name.textContent = label;
+                const code = document.createElement('strong');
+                code.className = 'shrink-0 text-xs font-extrabold text-sapphire';
+                code.textContent = place.code;
+                button.append(name, code);
+                button.addEventListener('click', () => selectFlightAirport(target, place.code, label));
+                container.appendChild(button);
+            });
+        }
+
+        async function lookupAirportPlaces(query, target) {
+            const term = query.trim();
+            if (term.length < 2) return [];
+            if (airportLookupControllers[target]) airportLookupControllers[target].abort();
+            airportLookupControllers[target] = new AbortController();
+            try {
+                const response = await fetch('/api/airports?term=' + encodeURIComponent(term) + '&locale=' + encodeURIComponent(lang), {
+                    signal: airportLookupControllers[target].signal
+                });
+                if (!response.ok) return [];
+                const data = await response.json();
+                return Array.isArray(data.places) ? data.places : [];
+            } catch (error) {
+                if (error && error.name === 'AbortError') return [];
+                return [];
+            }
+        }
+
+        async function filterOriginAirports(query) {
+            const input = document.getElementById('originSearchInput');
+            const dropdown = document.getElementById('originAirportDropdown');
+            input.dataset.iata = '';
+            const places = await lookupAirportPlaces(query, 'origin');
+            if (!places.length) { dropdown.classList.add('hidden'); return; }
+            await renderAirportOptions(dropdown, places, 'origin');
+            dropdown.classList.remove('hidden');
+        }
+
+        async function filterDestDropdown(query) {
             const q = query.trim().toLowerCase();
             document.getElementById('clearDestBtn').classList.toggle('hidden', q.length === 0);
+            if (searchMode === 'flights') document.getElementById('destSearchInput').dataset.iata = '';
+            if (searchMode === 'flights' && q.length >= 2) {
+                selectedDestinationCode = 'ALL';
+                const places = await lookupAirportPlaces(query, 'destination');
+                const list = document.getElementById('destDropdownList');
+                await renderAirportOptions(list, places, 'destination');
+                document.getElementById('destDropdown').classList.toggle('hidden', places.length === 0);
+                return;
+            }
             const filtered = destinationsList.filter(d =>
                 d.ar.toLowerCase().includes(q) || d.en.toLowerCase().includes(q) || d.code.toLowerCase().includes(q)
             );
             renderDestDropdown(filtered);
         }
 
+        function selectFlightAirport(target, code, label) {
+            if (target === 'origin') {
+                const input = document.getElementById('originSearchInput');
+                input.value = label + ' (' + code + ')';
+                input.dataset.iata = code;
+                document.getElementById('originAirportDropdown').classList.add('hidden');
+            } else {
+                selectedDestinationCode = code;
+                const input = document.getElementById('destSearchInput');
+                input.value = label + ' (' + code + ')';
+                input.dataset.iata = code;
+                document.getElementById('destDropdown').classList.add('hidden');
+            }
+            renderListings();
+        }
+
         function selectDestination(code, label) {
             selectedDestinationCode = code;
             document.getElementById('destSearchInput').value = label;
+            document.getElementById('destSearchInput').dataset.iata = code;
             document.getElementById('clearDestBtn').classList.remove('hidden');
             toggleDestDropdown(false);
             renderListings();
@@ -1273,6 +1348,7 @@
             e.stopPropagation();
             selectedDestinationCode = 'ALL';
             document.getElementById('destSearchInput').value = '';
+            document.getElementById('destSearchInput').dataset.iata = '';
             document.getElementById('clearDestBtn').classList.add('hidden');
             renderListings();
         }
@@ -1308,11 +1384,65 @@
                 : `${guestsState.adults} Guests • ${guestsState.rooms} Room`;
         }
 
-        function executeSearch() {
+        async function executeSearch() {
             toggleDestDropdown(false);
             document.getElementById('guestsPopover').classList.add('hidden');
             renderListings();
-            document.getElementById('explorerMain').scrollIntoView({ behavior: 'smooth' });
+
+            // Persist every real customer search and show only verified cached offers.
+            const explorer = document.getElementById('explorerMain');
+            let status = document.getElementById('lomaVerifiedSearchStatus');
+            if (!status) {
+                status = document.createElement('div');
+                status.id = 'lomaVerifiedSearchStatus';
+                status.className = 'mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-3';
+                explorer.prepend(status);
+            }
+            status.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">Checking verified supplier offers…</div>';
+
+            const destinationInput = document.getElementById('destSearchInput');
+            const originInput = document.getElementById('originSearchInput');
+            const destination = searchMode === 'flights' ? (destinationInput?.dataset.iata || '') : (destinationInput?.value || '').trim();
+            const origin = searchMode === 'stays' ? undefined : (originInput?.dataset.iata || '');
+            const category = searchMode === 'flights' ? 'flights' : 'stays';
+            if (searchMode === 'flights' && (!/^[A-Z]{3}$/.test(origin || '') || !/^[A-Z]{3}$/.test(destination || ''))) {
+                status.innerHTML = '<div class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">Choose both departure and destination airports from the suggestions.</div>';
+                explorer.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const departureDate = document.getElementById('checkInInput')?.value || undefined;
+            const returnDate = document.getElementById('checkOutInput')?.value || undefined;
+
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        category, origin, destination, departureDate, returnDate,
+                        travellers: Math.max(1, Number(guestsState.adults) || 1),
+                        filters: { rooms: Math.max(1, Number(guestsState.rooms) || 1), cabin: guestsState.cabin }
+                    })
+                });
+                const payload = await response.json();
+                if (!response.ok) throw new Error(payload.error || 'Search service is temporarily unavailable.');
+                const count = Array.isArray(payload.offers) ? payload.offers.length : 0;
+                const message = count
+                    ? (lang === 'ar' ? 'تم العثور على ' + count + ' عرض موثق. تحقق من السعر والتوافر لدى المزود قبل الحجز.' : count + ' verified offers found. Reconfirm price and availability with the provider before booking.')
+                    : (lang === 'ar' ? 'لا توجد عروض موثقة متاحة لهذه الوجهة الآن. البطاقات أدناه للمعاينة فقط وليست عروض حجز.' : 'No verified offers are available for this destination yet. Cards below are editorial previews, not bookable offers.');
+                status.innerHTML = '';
+                const notice = document.createElement('div');
+                notice.className = 'rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900';
+                notice.textContent = message;
+                status.appendChild(notice);
+            } catch (error) {
+                status.innerHTML = '';
+                const notice = document.createElement('div');
+                notice.className = 'rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800';
+                notice.textContent = error instanceof Error ? error.message : 'Search service is temporarily unavailable.';
+                status.appendChild(notice);
+            }
+
+            explorer.scrollIntoView({ behavior: 'smooth' });
         }
 
         // Close popovers when clicking outside

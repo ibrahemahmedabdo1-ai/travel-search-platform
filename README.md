@@ -1,4 +1,4 @@
-# Wayfare — Travel Search Platform
+# Loma Travel — Travel Search Platform
 Standalone travel metasearch for **travel.otpprovider.com**.
 ## Stack
 - Next.js App Router + TypeScript
@@ -54,7 +54,7 @@ Do not commit credentials or paste them into source code. Hotelbeds evaluation c
 See `.env.example`. Add real credentials in Vercel Project Settings → Environment Variables, then redeploy:
 
 - `TRAVELPAYOUTS_API_TOKEN` — Profile → API token. This powers the partner-link and Aviasales cached-data endpoints, provided the relevant brand/project access is active.
-- `TRAVELPAYOUTS_TRS_ID` and `TRAVELPAYOUTS_MARKER` — defaults are the existing Wayfare Travelpayouts project and marker; override only if the account project changes.
+- `TRAVELPAYOUTS_TRS_ID` and `TRAVELPAYOUTS_MARKER` — defaults are the existing Loma Travel Travelpayouts project and marker; override only if the account project changes.
 - `INTUI_API_TOKEN` — only after intui.travel supplies the API credential for the connected partner program.
 - `TIQETS_FEED_URL`, `VIATOR_FEED_URL`, `AIRALO_FEED_URL`, `OMIO_DATA_URL`, `WEGOTRIP_API_TOKEN` — optional feed/API locations or credentials, only when actually supplied by each program.
 - Hotelbeds and Nuitée variables remain independent supplier credentials and are not included in Travelpayouts.
