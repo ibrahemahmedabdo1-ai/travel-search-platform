@@ -77,11 +77,11 @@ export async function POST(request: NextRequest) {
       liveProviderSearch: false,
       providers: getProviderStatuses().filter((provider) => category === "stays" ? provider.id === "hotelbeds" || provider.id === "nuitee" : provider.id === "travelpayouts"),
       message: offers.length
-        ? "Showing verified offers currently available in the Wayfare cache."
+        ? "Showing verified offers currently available in the Loma Travel verified-offer cache."
         : "No verified offers are available yet for this search. Provider API/feed connections are required; no sample prices are shown.",
     }, { status: 201 });
   } catch (error) {
-    console.error("Wayfare search failed", error);
+    console.error("Loma Travel search failed", error);
     return NextResponse.json({ error: "Search could not be saved. Please try again." }, { status: 503 });
   }
 }
@@ -113,7 +113,7 @@ export async function GET(request: NextRequest) {
     `;
     return NextResponse.json({ search: session, offers, source: "verified_offer_cache", liveProviderSearch: false, providers: getProviderStatuses().filter((provider) => session.category === "stays" ? provider.id === "hotelbeds" || provider.id === "nuitee" : provider.id === "travelpayouts") });
   } catch (error) {
-    console.error("Wayfare search retrieval failed", error);
+    console.error("Loma Travel search retrieval failed", error);
     return NextResponse.json({ error: "Search results are temporarily unavailable" }, { status: 503 });
   }
 }
