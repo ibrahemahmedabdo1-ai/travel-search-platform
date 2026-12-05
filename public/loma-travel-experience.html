@@ -168,18 +168,16 @@
             box-shadow: 0 8px 22px rgba(9,13,22,.06);
         }
 
-        /* Minimal horizontal travel-brand logo rail */
-        .loma-partner-strip { overflow:hidden; width:100%; padding:10px 0; mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
-        .loma-partner-track { display:flex; align-items:center; justify-content:space-around; gap:clamp(24px,4vw,58px); width:max-content; min-width:100%; animation:lomaPartnerScroll 34s linear infinite; }
-        .loma-partner-strip:hover .loma-partner-track { animation-play-state:paused; }
-        .loma-partner-logo { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(15px,1.55vw,21px); font-weight:800; letter-spacing:-.045em; color:#e8e3d8; opacity:.82; transition:opacity .2s ease,transform .2s ease; }
-        .loma-partner-logo:hover { opacity:1; transform:translateY(-2px); }
-        .loma-partner-logo.booking { color:#8bb8f4; } .loma-partner-logo.expedia { color:#f5c76a; }
-        .loma-partner-logo.kayak { color:#ff795f; letter-spacing:.08em; } .loma-partner-logo.skyscanner { color:#72c8f4; }
-        .loma-partner-logo.trip { color:#5aa9f5; } .loma-partner-logo.agoda { color:#f27d70; }
-        .loma-partner-logo.viator { color:#8fd6b0; letter-spacing:.09em; } .loma-partner-logo.klook { color:#ff9c72; }
-        @keyframes lomaPartnerScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-        @media (prefers-reduced-motion:reduce) { .loma-partner-track { animation:none; flex-wrap:wrap; justify-content:center; width:100%; } }
+        /* Compact footer: partner brand marks only */
+        .loma-partner-strip { width:100%; overflow:hidden; padding:5px 0; }
+        .loma-partner-track { display:flex; align-items:center; justify-content:center; gap:clamp(22px,4vw,48px); width:100%; }
+        .loma-partner-icon { display:block; width:auto; height:22px; max-width:84px; object-fit:contain; opacity:.76; filter:grayscale(1) brightness(0) invert(1); transition:opacity .2s ease, transform .2s ease; }
+        .loma-partner-icon:hover { opacity:1; transform:translateY(-1px); }
+        @media (max-width:640px) {
+            .loma-partner-track { gap:18px; flex-wrap:wrap; }
+            .loma-partner-icon { height:18px; max-width:66px; }
+        }
+        @media (prefers-reduced-motion:reduce) { .loma-partner-icon { transition:none; } }
     </style>
 </head>
 <body class="bg-white text-slateDeep flex flex-col min-h-screen selection:bg-sapphire selection:text-white">
@@ -659,38 +657,19 @@
     <!-- ===================================================================== -->
     <!-- 6. GLOBAL TRUST & FOOTER                                              -->
     <!-- ===================================================================== -->
-    <footer class="bg-midnight text-slate-300 border-t border-slate-800 mt-16">
-        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div class="md:col-span-2 space-y-5">
-                <h4 class="font-extrabold text-white uppercase tracking-wider text-center" data-i18n="footerPartners">شركاء السفر</h4>
-                <div class="loma-partner-strip" aria-label="Travel brands">
-                    <div class="loma-partner-track">
-                        <span class="loma-partner-logo booking">Booking.com</span>
-                        <span class="loma-partner-logo expedia">Expedia</span>
-                        <span class="loma-partner-logo kayak">KAYAK</span>
-                        <span class="loma-partner-logo skyscanner">Skyscanner</span>
-                        <span class="loma-partner-logo trip">Trip.com</span>
-                        <span class="loma-partner-logo agoda">agoda</span>
-                        <span class="loma-partner-logo viator">VIATOR</span>
-                        <span class="loma-partner-logo klook">klook</span>
-                        <span class="loma-partner-logo booking">Booking.com</span>
-                        <span class="loma-partner-logo expedia">Expedia</span>
-                        <span class="loma-partner-logo kayak">KAYAK</span>
-                        <span class="loma-partner-logo skyscanner">Skyscanner</span>
-                        <span class="loma-partner-logo trip">Trip.com</span>
-                        <span class="loma-partner-logo agoda">agoda</span>
-                        <span class="loma-partner-logo viator">VIATOR</span>
-                        <span class="loma-partner-logo klook">klook</span>
-                    </div>
+    <footer class="bg-midnight text-slate-300 border-t border-slate-800 mt-8">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="loma-partner-strip" aria-label="Travel partner brand icons">
+                <div class="loma-partner-track">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/bookingdotcom" alt="Booking.com" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/expedia" alt="Expedia" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/kayak" alt="KAYAK" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/skyscanner" alt="Skyscanner" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/tripdotcom" alt="Trip.com" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/agoda" alt="Agoda" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/viator" alt="Viator" loading="lazy">
+                    <img class="loma-partner-icon" src="https://cdn.simpleicons.org/klook" alt="Klook" loading="lazy">
                 </div>
-            </div>
-            <div class="space-y-2 text-xs">
-                <h4 class="font-extrabold text-white uppercase tracking-wider" data-i18n="footerGuarantee">ضمانات الحجز</h4>
-                <ul class="space-y-1.5 text-slate-400">
-                    <li data-i18n="fGuarantee1">تأكيد فوري ورقم حجز رسمي معتمد</li>
-                    <li data-i18n="fGuarantee2">صفر رسوم خفية أو عمولات إضافية</li>
-                    <li data-i18n="fGuarantee3">دعم كونسيرج على مدار 24 ساعة</li>
-                </ul>
             </div>
         </div>
     </footer>
