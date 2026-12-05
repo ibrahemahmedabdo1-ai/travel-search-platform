@@ -9,7 +9,7 @@
     <!-- Google Fonts: Cairo & Amiri (Arabic) + Plus Jakarta Sans & Instrument Serif (English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -18,13 +18,13 @@
             theme: {
                 extend: {
                     colors: {
-                        midnight: '#0B1120',
+                        midnight: '#090D16',
                         slateDeep: '#0F172A',
                         alabaster: '#F8FAFC',
                         sapphire: '#1D4ED8',
                         sapphireHover: '#1E40AF',
                         emeraldSave: '#059669',
-                        warmGold: '#D97706',
+                        warmGold: '#C89D54',
                         borderLight: '#E2E8F0'
                     },
                     boxShadow: {
@@ -57,7 +57,7 @@
         html[dir="ltr"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
         html[dir="rtl"] .editorial-serif { font-family: 'Amiri', serif; }
-        html[dir="ltr"] .editorial-serif { font-family: 'Instrument Serif', serif; }
+        html[dir="ltr"] .editorial-serif { font-family: 'Cormorant Garamond', serif; }
 
         .tabular-nums { font-variant-numeric: tabular-nums; }
 
@@ -83,6 +83,49 @@
         ::-webkit-scrollbar-track { background: #F8FAFC; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    
+        /* Loma luxury refresh — obsidian, champagne gold and editorial typography */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3DFA8 0%, #C89D54 55%, #A67C37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg-layer { animation: lomaKenBurns 22s ease-in-out infinite; }
+        @keyframes lomaKenBurns {
+            0%,100% { transform: scale(1.03); }
+            50% { transform: scale(1.09); }
+        }
+        #mainNavbar { transition: background .3s ease, box-shadow .3s ease, color .3s ease; }
+        #mainNavbar .nav-pill.bg-white { box-shadow: 0 8px 24px rgba(9,13,22,.18); }
+        #mainNavbar button[onclick*="openTripsModal"] { border: 1px solid rgba(230,199,134,.45); }
+        #heroBackdropImg { filter: saturate(.88) contrast(1.04); }
+        .scene-btn.bg-white { box-shadow: 0 5px 18px rgba(200,157,84,.25); }
+        #listingsGrid article, #listingsGrid > div {
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px -8px rgba(15,23,42,.09);
+            transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+        }
+        #listingsGrid article:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 50px -12px rgba(15,23,42,.16);
+        }
+        #listingsGrid .bg-sapphire { background-color: #090D16 !important; }
+        #listingsGrid .text-sapphire { color: #A67C37 !important; }
+        #listingsGrid button.bg-sapphire:hover { background-color: #1E3A8A !important; }
+        #detailModal .bg-sapphire, #tripsModal .bg-sapphire { background-color: #090D16 !important; }
+        #detailModal .text-sapphire, #tripsModal .text-sapphire { color: #A67C37 !important; }
+        input:focus, select:focus, button:focus-visible, a:focus-visible {
+            outline-color: #C89D54;
+        }
+        @media (max-width: 640px) {
+            #mainNavbar > div { min-height: 68px; height: auto; padding-top: 8px; padding-bottom: 8px; }
+            #mainNavbar img[alt="Loma Travel"] { max-width: 145px; height: 38px; }
+            #mainNavbar #brandSub { font-size: 8px; letter-spacing: .12em; }
+            #mainNavbar .flex.items-center.gap-2.sm\\:gap-2\\.5 { gap: 6px; }
+        }
+
     </style>
 </head>
 <body class="bg-white text-slateDeep flex flex-col min-h-screen selection:bg-sapphire selection:text-white">
@@ -156,10 +199,10 @@
 
                 <!-- My Bookings / E-Tickets -->
                 <button onclick="openTripsModal('bookings')"
-                    class="px-3.5 py-2 rounded-full bg-sapphire hover:bg-sapphireHover text-white text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-2">
+                    class="px-3.5 py-2 rounded-full bg-gradient-to-r from-champagne to-amber-600 hover:brightness-110 text-obsidian text-xs font-extrabold shadow-lg transition-all cursor-pointer flex items-center gap-2">
                     <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline" data-i18n="myTripsBtn">حجوزاتي</span>
-                    <span id="bookingsBadge" class="px-1.5 py-0.2 rounded-full bg-white text-sapphire text-[10px] font-extrabold tabular-nums">0</span>
+                    <span id="bookingsBadge" class="px-1.5 py-0.2 rounded-full bg-white text-champagne text-[10px] font-extrabold tabular-nums">0</span>
                 </button>
             </div>
         </div>
@@ -185,14 +228,14 @@
             <!-- Top Row: Editorial Headline + Destination Mood Switcher -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-3xl space-y-4 text-white">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian/65 backdrop-blur-md border border-champagne/40 text-xs font-bold text-goldLight">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span data-i18n="heroBadge">معاينة تفاعلية ببيانات تجريبية — الأسعار والتوافر غير مباشرين</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight">
                         <span data-i18n="heroTitleMain">أقم في تحف معمارية،</span>
-                        <span class="editorial-serif italic font-normal text-amber-300 block sm:inline" data-i18n="heroTitleAccent">وسافر بأذكى سعر مباشر.</span>
+                        <span class="editorial-serif italic font-normal gold-gradient-text block sm:inline" data-i18n="heroTitleAccent">وسافر بأذكى سعر مباشر.</span>
                     </h1>
 
                     <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
@@ -201,7 +244,7 @@
                 </div>
 
                 <!-- Interactive Hero Destination Mood Switcher -->
-                <div class="flex items-center gap-2 bg-midnight/60 backdrop-blur-md border border-white/15 p-1.5 rounded-2xl self-start lg:self-end">
+                <div class="flex items-center gap-2 bg-obsidian/70 backdrop-blur-xl border border-white/15 p-1.5 rounded-2xl self-start lg:self-end">
                     <button onclick="setHeroScene(0)" id="scene-btn-0" class="scene-btn px-3 py-1.5 rounded-xl bg-white text-midnight text-xs font-bold transition-all cursor-pointer" data-i18n="sceneDubai">دبي • ون زعبيل</button>
                     <button onclick="setHeroScene(1)" id="scene-btn-1" class="scene-btn px-3 py-1.5 rounded-xl text-white/80 hover:text-white text-xs font-semibold transition-all cursor-pointer" data-i18n="sceneSantorini">سانتوريني • أويا</button>
                     <button onclick="setHeroScene(2)" id="scene-btn-2" class="scene-btn px-3 py-1.5 rounded-xl text-white/80 hover:text-white text-xs font-semibold transition-all cursor-pointer" data-i18n="sceneKyoto">كيوتو • أمان</button>
@@ -211,7 +254,7 @@
             <!-- ============================================================= -->
             <!-- ELEVATED AIRBNB + SKYSCANNER SEARCH CAPSULE                   -->
             <!-- ============================================================= -->
-            <div class="bg-white rounded-3xl shadow-capsule border border-white/80 p-3 sm:p-4 text-slateDeep">
+            <div class="bg-white/98 backdrop-blur-xl rounded-[28px] shadow-capsule border border-white p-3.5 sm:p-5 text-slateDeep">
                 <!-- Mode Tabs Row -->
                 <div class="flex flex-wrap items-center justify-between gap-3 px-2 pb-3 mb-3 border-b border-slate-100">
                     <div class="flex items-center gap-1.5">
