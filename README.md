@@ -1,18 +1,28 @@
 # Wayfare — Travel Search Platform
 Standalone travel metasearch for **travel.otpprovider.com**.
+
 ## Stack
 - Next.js App Router + TypeScript
 - Vercel hosting
 - Neon PostgreSQL
 - Affiliate comparison model: compare offers, then complete booking with the travel provider.
+
 ## Local development
 1. Copy `.env.example` to `.env.local`.
 2. Set `DATABASE_URL` to the dedicated Neon `travel_search` database.
 3. Run `npm install` then `npm run dev`.
+
 ## Health check
 `GET /api/health` tests the server-side Neon connection without returning credentials.
-## Live inventory
-Homepage cards are explicitly illustrative sample inspiration, not live prices or availability. Connect approved affiliate APIs/feeds before showing bookable offers. Never fabricate inventory.
+
+## Truthful price policy
+- Never label sample, cached, stale, or reference data as a live/bookable offer.
+- The current Aviasales Data API integration returns cached search insights, not a live fare or guaranteed availability.
+- The Aviasales Flights Search API is a separate, approval-gated live product. Travelpayouts currently documents a verified 50,000 monthly active user requirement. Do not claim live search until access is approved and the live API integration is implemented and tested.
+- When the provider's booking link exposes `expected_price_currency`, the API response preserves that original currency. If the source currency is missing, it stays null; do not infer it from the user's display currency.
+- `GET /api/currency/convert?from=USD&to=EGP&amount=100` retrieves a current reference rate from Frankfurter and returns its publication date. This is a display conversion only, not a booking, card or bank settlement rate. If a pair is unavailable, the endpoint returns an error and callers must retain the supplier's original amount/currency without conversion.
+- Currency display preferences are USD, EGP, SAR, AED and EUR. The original supplier amount and currency must remain available beside any converted display amount.
+
 ## Database
 Initial schema is in `db/schema.sql`. Review and apply it only after confirming the production database target.
 
@@ -24,7 +34,6 @@ Initial schema is in `db/schema.sql`. Review and apply it only after confirming 
 - Apply `db/migrations/002_expand_search_categories.sql` to an existing database. Provider-specific search credentials and approvals are still required before live supplier inventory can be fetched.
 
 ## Provider connections
-
 Provider readiness is exposed at `GET /api/providers` and is checked on the server. Secret values are never returned to the browser.
 
 Configure these Vercel Production + Preview + Development environment variables when credentials are available:
@@ -42,12 +51,11 @@ Do not commit credentials or paste them into source code. Hotelbeds evaluation c
 - Hotelbeds: register at https://developer.hotelbeds.com/register/, then retrieve the Hotel API key and secret from the dashboard. Evaluation requests use https://api.test.hotelbeds.com.
 - Nuitée Connect: create an account at https://connect.nuitee.com/, then open Developer tools → API Keys and copy the sandbox key. A production key requires account/payment setup.
 
-
-## Travelpayouts integrations added
-
+## Travelpayouts integrations
 - `POST /api/travelpayouts/links` — server-side partner-link creation through the official Travelpayouts Links API. The destination URL is restricted to the selected partner's approved domain, and the API token never reaches the browser.
 - `POST /api/travelpayouts/flights` — Aviasales GraphQL Flight Data API for cached one-way price insights by IATA origin, destination and month. Responses are explicitly labelled cached; this is not live inventory.
-- `GET /api/integrations` and `/integrations` — safe readiness dashboard for Travelpayouts, transfer and hotel APIs, plus optional partner feeds. It never displays secret values.
+- `GET /api/integrations` and `/integrations` — safe readiness dashboard for Travelpayouts, transfer and hotel APIs, plus optional partner feeds, without displaying secret values.
+- `GET /api/currency/convert` — fresh reference-rate conversion with source date and an explicit non-transaction disclaimer.
 
 ### Additional environment variables
 
@@ -59,18 +67,14 @@ See `.env.example`. Add real credentials in Vercel Project Settings → Environm
 - `TIQETS_FEED_URL`, `VIATOR_FEED_URL`, `AIRALO_FEED_URL`, `OMIO_DATA_URL`, `WEGOTRIP_API_TOKEN` — optional feed/API locations or credentials, only when actually supplied by each program.
 - Hotelbeds and Nuitée variables remain independent supplier credentials and are not included in Travelpayouts.
 
-The Aviasales GraphQL Data API is based on cached search insights. Real-time Aviasales Flight Search API requires separate approval and is not represented as connected by this implementation. Hotel search remains unavailable until a hotel supplier API is approved, configured and tested.
+The Aviasales GraphQL Data API is based on cached search insights. The real-time Aviasales Flights Search API is separate and approval-gated; current Travelpayouts guidance lists a verified 50,000 MAU requirement. This repository must not mark live flight search as enabled until approval is obtained and the live endpoint has passed authenticated tests. Hotel search remains unavailable until a hotel supplier API is approved, configured and tested.
 
-
-## Expanded travel API provider registry
-
-The integration center now tracks credentials and access requirements for:
+## Expanded provider registry
+The integration center tracks credentials and access requirements for:
 - Travelpayouts partner links and Aviasales cached flight-price data (not live flight availability).
 - intui.travel transfers.
 - Hotelbeds, Nuitée, Booking.com Demand API and Expedia Group Rapid for lodging and supported travel products.
 - Viator Affiliate API and Airalo Partner API.
 - Omio partner search for rail, bus and flight discovery (partner approval required).
 
-The registry exposes each provider's official setup and documentation links at `GET /api/integrations`. It deliberately distinguishes credentials-present from API-verified. No provider is marked verified until an authenticated live health/search test has been implemented and passed. Luggage storage and travel insurance remain affiliate/referral destinations unless a separately approved supplier API is obtained; existing affiliate URLs are preserved.
-
-Add provider secrets to Vercel Project Settings → Environment Variables for the intended environments. Never commit secrets. See `.env.example` for variable names.
+The registry exposes official setup and documentation links at `GET /api/integrations`. It deliberately distinguishes credentials-present from API-verified. No provider is marked verified until an authenticated live health/search test has been implemented and passed. Luggage storage and travel insurance remain affiliate/referral destinations unless a separately approved supplier API is obtained. See `.env.example` for variable names. Never commit secrets.
