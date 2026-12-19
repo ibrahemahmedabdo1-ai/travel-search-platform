@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
   if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination) || origin === destination) {
     return NextResponse.json({ error: "Enter different three-letter IATA airport or city codes for origin and destination." }, { status: 400 });
   }
-  if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
     return NextResponse.json({ error: "month must use YYYY-MM format." }, { status: 400 });
   }
 
