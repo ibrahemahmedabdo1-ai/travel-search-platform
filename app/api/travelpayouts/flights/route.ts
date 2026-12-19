@@ -9,6 +9,16 @@ type FlightPrice = {
   ticket_link?: string;
 };
 
+function getTicketCurrency(ticketLink: string): string | null {
+  try {
+    const url = new URL(ticketLink, "https://www.aviasales.com");
+    const currency = url.searchParams.get("expected_price_currency")?.trim().toUpperCase();
+    return currency && /^[A-Z]{3}$/.test(currency) ? currency : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(request: NextRequest) {
   const token = process.env.TRAVELPAYOUTS_API_TOKEN?.trim();
   if (!token) {
@@ -30,7 +40,7 @@ export async function POST(request: NextRequest) {
   if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination) || origin === destination) {
     return NextResponse.json({ error: "Enter different three-letter IATA airport or city codes for origin and destination." }, { status: 400 });
   }
-  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+  if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
     return NextResponse.json({ error: "month must use YYYY-MM format." }, { status: 400 });
   }
 
@@ -68,6 +78,8 @@ export async function POST(request: NextRequest) {
     const offers = prices.filter((item) => typeof item.value === "number" && typeof item.ticket_link === "string" && item.ticket_link.startsWith("/")).map((item) => ({
       departureAt: item.departure_at || null,
       price: item.value,
+      currency: getTicketCurrency(item.ticket_link!),
+      priceType: "cached_reference" as const,
       tripDuration: item.trip_duration ?? null,
       bookingUrl: "https://www.aviasales.com/search" + item.ticket_link,
     }));
@@ -78,7 +90,8 @@ export async function POST(request: NextRequest) {
       source: "Aviasales / Travelpayouts Flight Data API",
       dataMode: "cached_search_insights",
       liveSearch: false,
-      note: "These are cached flight price insights, not guaranteed live availability or a final fare. Recheck the fare with the airline or booking provider before purchase.",
+      priceDisclosure: "Prices are cached search insights, not live bookable offers. The original currency is read from the provider's booking link; if it is unavailable, currency is null and must not be guessed.",
+      note: "Recheck availability and the final fare with the airline or booking provider before purchase.",
     });
   } catch {
     return NextResponse.json({ error: "Aviasales data service is temporarily unavailable." }, { status: 502 });
