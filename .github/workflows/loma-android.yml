@@ -2,7 +2,7 @@ name: Android build
 
 on:
   push:
-    branches: [ "main", "feature/loma-native-android-app" ]
+    branches: [ "main", "feature/loma-native-android-app", "redesign/travel-editorial-2026" ]
     paths: [ "android/**", ".github/workflows/loma-android.yml" ]
   pull_request:
     paths: [ "android/**", ".github/workflows/loma-android.yml" ]
