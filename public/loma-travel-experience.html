@@ -84,6 +84,18 @@
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     </style>
+    <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" defer></script>
+    <style>
+      #liveFlightExplorer{background:radial-gradient(ellipse at top right,#162b43 0%,#07111f 58%,#050b14 100%);color:#e7edf6}
+      #liveFlightExplorer .flight-panel{background:rgba(13,25,42,.88);border:1px solid rgba(148,163,184,.18);backdrop-filter:blur(18px)}
+      #liveFlightExplorer input,#liveFlightExplorer select{background:#0b1728;color:#f1f5f9;border:1px solid #334155}
+      #liveFlightExplorer input:focus,#liveFlightExplorer select:focus{outline:2px solid #38bdf8;outline-offset:1px}
+      #lomaFlightMap{height:510px;min-height:360px;background:#081321}
+      #flightResults .flight-result{background:linear-gradient(135deg,rgba(17,33,54,.98),rgba(9,19,33,.98));border:1px solid rgba(148,163,184,.18)}
+      #flightResults .flight-result:hover{border-color:rgba(56,189,248,.55)}
+      @media(max-width:640px){#lomaFlightMap{height:390px;min-height:330px}}
+    </style>
 </head>
 <body class="bg-white text-slateDeep flex flex-col min-h-screen selection:bg-sapphire selection:text-white">
 
@@ -556,6 +568,48 @@
                 </div>
             </div>
         </section>
+
+    <!-- LOMA LIVE FLIGHT SEARCH + ROUTE MAP (Preview integration; no ticketing) -->
+    <section id="liveFlightExplorer" class="hidden relative overflow-hidden py-14 sm:py-20">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-5 mb-8">
+          <div>
+            <div class="text-[10px] tracking-[.28em] uppercase text-sky-300 font-extrabold mb-3" data-flight-copy="eyebrow">LIVE FLIGHT DISCOVERY</div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight" data-flight-copy="title">Find your next flight <span class="text-sky-300">across the world.</span></h2>
+            <p class="text-sm text-slate-400 mt-3 max-w-2xl" data-flight-copy="subtitle">Live flight offers without an account or API key. Search only — booking and ticketing are not enabled.</p>
+          </div>
+          <div class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-[10px] font-bold text-emerald-200"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-2"></span><span data-flight-copy="liveBadge">LIVE SEARCH · NO SIGN-UP</span></div>
+        </div>
+
+        <div class="flight-panel rounded-3xl p-4 sm:p-6 mb-6">
+          <form id="lomaFlightForm" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-7 gap-3">
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400 xl:col-span-1"><span data-flight-copy="from">FROM · CITY / AIRPORT</span><input id="flightOrigin" value="CAI" autocomplete="off" maxlength="100" class="rounded-xl px-3 py-3 text-sm font-bold" required></label>
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400 xl:col-span-1"><span data-flight-copy="to">TO · CITY / AIRPORT</span><input id="flightDestination" value="DXB" autocomplete="off" maxlength="100" class="rounded-xl px-3 py-3 text-sm font-bold" required></label>
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400"><span data-flight-copy="depart">DEPARTURE</span><input id="flightDeparture" type="date" class="rounded-xl px-3 py-3 text-sm" required></label>
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400"><span data-flight-copy="return">RETURN · OPTIONAL</span><input id="flightReturn" type="date" class="rounded-xl px-3 py-3 text-sm"></label>
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400"><span data-flight-copy="passengers">ADULTS</span><select id="flightAdults" class="rounded-xl px-3 py-3 text-sm"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+            <label class="flex flex-col gap-2 text-[10px] font-bold text-slate-400"><span data-flight-copy="cabin">CABIN</span><select id="flightCabin" class="rounded-xl px-3 py-3 text-sm"><option value="Y">Economy</option><option value="C">Business</option></select></label>
+            <button id="flightSearchButton" type="submit" class="rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-sm px-5 py-3 self-end min-h-[46px] transition-colors xl:col-span-1"><span data-flight-copy="search">Search flights</span></button>
+          </form>
+          <div id="flightSearchStatus" class="text-xs text-slate-400 mt-4" role="status" aria-live="polite" data-flight-copy="hint">Choose your route and travel date to see live offers.</div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+          <div class="xl:col-span-8 rounded-3xl overflow-hidden border border-slate-700/70 shadow-2xl relative">
+            <div id="lomaFlightMap" aria-label="Interactive map showing great-circle flight routes"></div>
+            <div class="absolute top-4 left-4 z-10 rounded-xl bg-slate-950/85 border border-white/10 px-3 py-2 text-[10px] text-slate-200 backdrop-blur"><span class="text-sky-300">✈</span> <span data-flight-copy="mapLegend">GREAT-CIRCLE FLIGHT ROUTES</span></div>
+            <div id="flightMapEmpty" class="absolute inset-x-4 bottom-4 z-10 mx-auto max-w-sm rounded-xl bg-slate-950/85 border border-white/10 p-3 text-center text-xs text-slate-300 backdrop-blur" data-flight-copy="mapEmpty">Search flights to draw the route on the map.</div>
+          </div>
+          <aside class="xl:col-span-4 flight-panel rounded-3xl p-5 sm:p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-4"><span class="text-xs font-extrabold tracking-wider text-white" data-flight-copy="resultsTitle">FLIGHT OFFERS</span><span id="flightResultCount" class="text-[10px] text-sky-300">0 offers</span></div>
+            <div id="flightResults" class="space-y-3 flex-1">
+              <div class="rounded-2xl border border-dashed border-slate-700 p-6 text-center text-xs text-slate-400" data-flight-copy="resultsEmpty">Your flight options will appear here after search.</div>
+            </div>
+            <p class="text-[10px] leading-relaxed text-slate-500 border-t border-slate-700/70 pt-4 mt-5" data-flight-copy="disclaimer">Live search data is supplied by an external provider and may change. Booking links leave LOMA TRAVEL. No payment or ticket issuance is performed here.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
     </main>
 
     <!-- ===================================================================== -->
@@ -1220,6 +1274,7 @@
 
             updateNavPillColors();
             renderListings();
+            if (window.lomaShowFlightExplorer) window.lomaShowFlightExplorer();
         }
 
         function renderDestDropdown(items) {
@@ -1311,6 +1366,12 @@
         function executeSearch() {
             toggleDestDropdown(false);
             document.getElementById('guestsPopover').classList.add('hidden');
+            if (searchMode === 'flights' || searchMode === 'bundles') {
+                if (window.lomaShowFlightExplorer) window.lomaShowFlightExplorer();
+                if (window.lomaRunFlightSearch) window.lomaRunFlightSearch();
+                document.getElementById('liveFlightExplorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
             renderListings();
             document.getElementById('explorerMain').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1866,6 +1927,140 @@
             renderListings();
             lucide.createIcons();
         });
+    </script>
+
+    <script>
+    (function () {
+      var copy = {
+        ar:{eyebrow:"اكتشف رحلات الطيران مباشرة",title:"اعثر على رحلتك القادمة حول العالم",subtitle:"بحث عن عروض طيران فعلية دون حساب أو مفتاح API. البحث فقط — الحجز وإصدار التذاكر غير مفعّلين.",liveBadge:"بحث مباشر · بدون تسجيل",from:"من · مدينة / مطار",to:"إلى · مدينة / مطار",depart:"تاريخ الذهاب",return:"العودة · اختياري",passengers:"عدد البالغين",cabin:"درجة السفر",search:"ابحث عن رحلات",searching:"جارٍ البحث عن الرحلات…",hint:"اختر مسار الرحلة وتاريخ السفر لعرض العروض المتاحة.",mapLegend:"مسارات الطيران على الكرة الأرضية",mapEmpty:"ابحث عن الرحلات لرسم المسار على الخريطة.",resultsTitle:"عروض الطيران",resultsEmpty:"ستظهر خيارات الطيران هنا بعد البحث.",disclaimer:"البيانات مباشرة من مزود خارجي وقد تتغير. روابط المتابعة تفتح موقع المزود. لا يتم تحصيل مدفوعات أو إصدار تذاكر من هنا.",offers:"عرض",stops:"توقف",direct:"مباشر",duration:"المدة",view:"عرض لدى المزود",noResults:"لم يتم العثور على رحلات. جرّب تاريخًا أو مطارًا آخر.",failed:"تعذر البحث الآن. حاول مرة أخرى بعد قليل.",valid:"صلاحية الأسعار وروابط الحجز محدودة وقد تتغير.",oneStop:"توقف واحد",manyStops:"توقفات",live:"مباشر"},
+        en:{eyebrow:"LIVE FLIGHT DISCOVERY",title:"Find your next flight across the world.",subtitle:"Search live flight offers without an account or API key. Search only — booking and ticketing are not enabled.",liveBadge:"LIVE SEARCH · NO SIGN-UP",from:"FROM · CITY / AIRPORT",to:"TO · CITY / AIRPORT",depart:"DEPARTURE",return:"RETURN · OPTIONAL",passengers:"ADULTS",cabin:"CABIN",search:"Search flights",searching:"Searching live flights…",hint:"Choose your route and travel date to see live offers.",mapLegend:"GREAT-CIRCLE FLIGHT ROUTES",mapEmpty:"Search flights to draw the route on the map.",resultsTitle:"FLIGHT OFFERS",resultsEmpty:"Your flight options will appear here after search.",disclaimer:"Live search data is supplied by an external provider and may change. Booking links leave LOMA TRAVEL. No payment or ticket issuance is performed here.",offers:"offers",stops:"stops",direct:"Direct",duration:"Duration",view:"View provider",noResults:"No flights found. Try another date or airport.",failed:"Flight search is unavailable right now. Please try again.",valid:"Prices and booking links are time-sensitive and may change.",oneStop:"1 stop",manyStops:"stops",live:"LIVE"},
+        ru:{eyebrow:"ПОИСК АВИАБИЛЕТОВ",title:"Найдите следующий рейс по всему миру",subtitle:"Поиск актуальных предложений без регистрации и API-ключа. Только поиск — бронирование отключено.",liveBadge:"ПОИСК · БЕЗ РЕГИСТРАЦИИ",from:"ОТКУДА · ГОРОД / АЭРОПОРТ",to:"КУДА · ГОРОД / АЭРОПОРТ",depart:"ВЫЛЕТ",return:"ВОЗВРАЩЕНИЕ · НЕОБЯЗАТЕЛЬНО",passengers:"ВЗРОСЛЫЕ",cabin:"КЛАСС",search:"Найти рейсы",searching:"Ищем рейсы…",hint:"Выберите маршрут и дату поездки.",mapLegend:"ВОЗДУШНЫЕ МАРШРУТЫ",mapEmpty:"Найдите рейсы, чтобы увидеть маршрут на карте.",resultsTitle:"ПРЕДЛОЖЕНИЯ",resultsEmpty:"Результаты появятся здесь.",disclaimer:"Данные предоставляются внешним сервисом и могут измениться. Бронирование и оплата здесь недоступны.",offers:"рейсов",stops:"пересадки",direct:"Без пересадок",duration:"В пути",view:"Перейти к продавцу",noResults:"Рейсы не найдены. Попробуйте другую дату.",failed:"Поиск временно недоступен.",valid:"Цены и ссылки могут измениться.",oneStop:"1 пересадка",manyStops:"пересадок",live:"LIVE"},
+        es:{eyebrow:"BÚSQUEDA DE VUELOS",title:"Encuentra tu próximo vuelo por el mundo",subtitle:"Busca ofertas de vuelos en tiempo real sin cuenta ni clave API. Solo búsqueda; las reservas están desactivadas.",liveBadge:"BÚSQUEDA EN VIVO · SIN REGISTRO",from:"ORIGEN · CIUDAD / AEROPUERTO",to:"DESTINO · CIUDAD / AEROPUERTO",depart:"SALIDA",return:"REGRESO · OPCIONAL",passengers:"ADULTOS",cabin:"CLASE",search:"Buscar vuelos",searching:"Buscando vuelos…",hint:"Elige la ruta y la fecha.",mapLegend:"RUTAS AÉREAS",mapEmpty:"Busca vuelos para dibujar la ruta.",resultsTitle:"OFERTAS DE VUELOS",resultsEmpty:"Los resultados aparecerán aquí.",disclaimer:"Los datos proceden de un proveedor externo y pueden cambiar. No se realizan pagos ni emisión de billetes.",offers:"ofertas",stops:"escalas",direct:"Directo",duration:"Duración",view:"Ver proveedor",noResults:"No se encontraron vuelos.",failed:"La búsqueda no está disponible ahora.",valid:"Los precios pueden cambiar.",oneStop:"1 escala",manyStops:"escalas",live:"EN VIVO"},
+        de:{eyebrow:"FLUGSUCHE",title:"Finde deinen nächsten Flug weltweit",subtitle:"Live-Flugangebote ohne Konto oder API-Schlüssel suchen. Nur Suche — Buchungen sind deaktiviert.",liveBadge:"LIVE-SUCHE · OHNE ANMELDUNG",from:"VON · STADT / FLUGHAFEN",to:"NACH · STADT / FLUGHAFEN",depart:"ABFLUG",return:"RÜCKFLUG · OPTIONAL",passengers:"ERWACHSENE",cabin:"KLASSE",search:"Flüge suchen",searching:"Flüge werden gesucht…",hint:"Wähle Strecke und Reisedatum.",mapLegend:"FLUGROUTEN",mapEmpty:"Suche Flüge, um die Route anzuzeigen.",resultsTitle:"FLUGANGEBOTE",resultsEmpty:"Deine Ergebnisse erscheinen hier.",disclaimer:"Live-Daten eines externen Anbieters können sich ändern. Keine Zahlung oder Ticketausstellung hier.",offers:"Angebote",stops:"Stopps",direct:"Direkt",duration:"Dauer",view:"Zum Anbieter",noResults:"Keine Flüge gefunden.",failed:"Flugsuche derzeit nicht verfügbar.",valid:"Preise können sich ändern.",oneStop:"1 Stopp",manyStops:"Stopps",live:"LIVE"},
+        zh:{eyebrow:"实时航班搜索",title:"探索全球下一段旅程",subtitle:"无需注册或 API 密钥即可搜索实时航班。仅提供搜索，不支持预订和出票。",liveBadge:"实时搜索 · 无需注册",from:"出发地 · 城市 / 机场",to:"目的地 · 城市 / 机场",depart:"出发日期",return:"返程 · 可选",passengers:"成人",cabin:"舱位",search:"搜索航班",searching:"正在搜索航班…",hint:"选择航线和出行日期。",mapLegend:"全球航线",mapEmpty:"搜索航班后将在地图上显示航线。",resultsTitle:"航班报价",resultsEmpty:"搜索后将在此显示航班。",disclaimer:"实时数据由第三方提供，可能变化。此处不收款、不预订、不出票。",offers:"个报价",stops:"中转",direct:"直飞",duration:"时长",view:"查看供应商",noResults:"未找到航班，请尝试其他日期。",failed:"暂时无法搜索航班。",valid:"价格可能变化。",oneStop:"中转 1 次",manyStops:"次中转",live:"实时"}
+      };
+      var airportCoords = {
+        CAI:[31.4056,30.1219],DXB:[55.3644,25.2532],AUH:[54.6511,24.433],DOH:[51.608,25.273],RUH:[46.6988,24.9576],JED:[39.1565,21.6796],IST:[28.7519,41.2753],SAW:[29.3092,40.8986],LHR:[-0.4543,51.47],LGW:[-0.1821,51.1537],CDG:[2.55,49.0097],ORY:[2.3652,48.7253],FRA:[8.5706,50.0333],MUC:[11.7861,48.3538],AMS:[4.7639,52.3086],MAD:[-3.5676,40.4983],BCN:[2.0785,41.2974],FCO:[12.2389,41.8003],JFK:[-73.7781,40.6413],EWR:[-74.1745,40.6895],LAX:[-118.4085,33.9416],SFO:[-122.379,37.6213],YYZ:[-79.6248,43.6777],DEL:[77.1,28.5562],BOM:[72.8679,19.0896],SIN:[103.9915,1.3644],HKG:[113.9145,22.308],HND:[139.7798,35.5494],NRT:[140.3929,35.772],BKK:[100.7501,13.69],KUL:[101.7099,2.7456],SYD:[151.1772,-33.9399],MEL:[144.843,-37.6733],ATH:[23.9445,37.9364],JTR:[25.4793,36.3992],MEX:[-99.0721,19.4363],GRU:[-46.4731,-23.4356]
+      };
+      var flightMap = null, mapReady = false, pendingGeo = null, lastFlightPayload = null;
+      function currentLang(){return (typeof lang !== "undefined" && copy[lang]) ? lang : "en";}
+      function t(key){return copy[currentLang()][key] || copy.en[key] || key;}
+      function setCopy(){
+        var c=copy[currentLang()];
+        document.querySelectorAll("[data-flight-copy]").forEach(function(el){var k=el.getAttribute("data-flight-copy");if(c[k])el.textContent=c[k];});
+        var section=document.getElementById("liveFlightExplorer");
+        if(section){section.dir=currentLang()==="ar"?"rtl":"ltr";}
+      }
+      function setFlightDateDefaults(){
+        var d=new Date();d.setDate(d.getDate()+14);
+        var iso=d.toISOString().slice(0,10);
+        var dep=document.getElementById("flightDeparture");
+        if(dep && !dep.value) dep.value=iso;
+      }
+      function initFlightMap(){
+        if(flightMap || !window.maplibregl) return;
+        var el=document.getElementById("lomaFlightMap");if(!el)return;
+        flightMap=new maplibregl.Map({container:el,style:"https://tiles.openfreemap.org/styles/dark",center:[35,27],zoom:1.5,attributionControl:true});
+        flightMap.addControl(new maplibregl.NavigationControl({showCompass:true}),"top-right");
+        flightMap.on("load",function(){
+          mapReady=true;
+          flightMap.addSource("loma-flight-routes",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+          flightMap.addLayer({id:"loma-flight-route-glow",type:"line",source:"loma-flight-routes",filter:["==",["geometry-type"],"LineString"],paint:{"line-color":"#38bdf8","line-width":7,"line-opacity":0.16,"line-blur":3}});
+          flightMap.addLayer({id:"loma-flight-routes-line",type:"line",source:"loma-flight-routes",filter:["==",["geometry-type"],"LineString"],paint:{"line-color":"#67e8f9","line-width":2.5,"line-opacity":0.95,"line-dasharray":[2,1]}});
+          flightMap.addLayer({id:"loma-flight-airports",type:"circle",source:"loma-flight-routes",filter:["==",["geometry-type"],"Point"],paint:{"circle-radius":5,"circle-color":"#f8fafc","circle-stroke-color":"#38bdf8","circle-stroke-width":2}});
+          flightMap.addLayer({id:"loma-flight-airport-labels",type:"symbol",source:"loma-flight-routes",filter:["==",["geometry-type"],"Point"],layout:{"text-field":["get","code"],"text-size":11,"text-offset":[0,1.4],"text-font":["Open Sans Bold","Arial Unicode MS Bold"]},paint:{"text-color":"#e0f2fe","text-halo-color":"#07111f","text-halo-width":1.5}});
+          if(pendingGeo) drawFlightGeo(pendingGeo);
+        });
+      }
+      function greatCircle(a,b){
+        var toRad=Math.PI/180,toDeg=180/Math.PI;
+        var lon1=a[0]*toRad,lat1=a[1]*toRad,lon2=b[0]*toRad,lat2=b[1]*toRad;
+        var d=2*Math.asin(Math.sqrt(Math.pow(Math.sin((lat2-lat1)/2),2)+Math.cos(lat1)*Math.cos(lat2)*Math.pow(Math.sin((lon2-lon1)/2),2)));
+        var pts=[];
+        for(var i=0;i<=64;i++){
+          var f=i/64,A=Math.sin((1-f)*d)/Math.sin(d||1),B=Math.sin(f*d)/Math.sin(d||1);
+          var x=A*Math.cos(lat1)*Math.cos(lon1)+B*Math.cos(lat2)*Math.cos(lon2);
+          var y=A*Math.cos(lat1)*Math.sin(lon1)+B*Math.cos(lat2)*Math.sin(lon2);
+          var z=A*Math.sin(lat1)+B*Math.sin(lat2);
+          pts.push([Math.atan2(y,x)*toDeg,Math.atan2(z,Math.sqrt(x*x+y*y))*toDeg]);
+        }
+        return pts;
+      }
+      function routeGeo(payload){
+        var features=[],seen={};
+        (payload.results||[]).forEach(function(result){
+          var legs=(result.outbound&&Array.isArray(result.outbound.legs)&&result.outbound.legs.length)?result.outbound.legs:[{departure:result.outbound&&result.outbound.departure,arrival:result.outbound&&result.outbound.arrival}];
+          legs.forEach(function(leg){
+            var from=String(leg.departure||"").toUpperCase(),to=String(leg.arrival||"").toUpperCase(),a=airportCoords[from],b=airportCoords[to];
+            if(a&&b){
+              features.push({type:"Feature",properties:{kind:"route",from:from,to:to},geometry:{type:"LineString",coordinates:greatCircle(a,b)}});
+              [[from,a],[to,b]].forEach(function(entry){if(!seen[entry[0]]){seen[entry[0]]=1;features.push({type:"Feature",properties:{kind:"airport",code:entry[0]},geometry:{type:"Point",coordinates:entry[1]}});}});
+            }
+          });
+        });
+        return {type:"FeatureCollection",features:features};
+      }
+      function drawFlightGeo(geo){
+        pendingGeo=geo;
+        if(!mapReady||!flightMap)return;
+        var source=flightMap.getSource("loma-flight-routes");if(source)source.setData(geo);
+        var coords=[];geo.features.forEach(function(f){if(f.geometry.type==="Point")coords.push(f.geometry.coordinates);});
+        var empty=document.getElementById("flightMapEmpty");
+        if(coords.length){empty.classList.add("hidden");var bounds=new maplibregl.LngLatBounds(coords[0],coords[0]);coords.forEach(function(c){bounds.extend(c);});flightMap.fitBounds(bounds,{padding:70,maxZoom:5,duration:900});}
+        else{empty.classList.remove("hidden");}
+      }
+      function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+      function money(value,cur){try{return new Intl.NumberFormat(currentLang(),{style:"currency",currency:cur||"USD",maximumFractionDigits:0}).format(Number(value)||0);}catch(e){return (cur||"USD")+" "+value;}}
+      function duration(minutes){var n=Number(minutes)||0;return Math.floor(n/60)+"h "+(n%60)+"m";}
+      function resultCard(item,index){
+        var outbound=item.outbound||{},airline=esc(item.airline||item.gate||"Airline"),code=esc(item.airline_code||""),dep=esc(outbound.departure||""),arr=esc(outbound.arrival||"");
+        var stops=Number(item.stops||0),stopText=stops===0?t("direct"):(stops===1?t("oneStop"):stops+" "+t("manyStops"));
+        var booking=typeof item.booking_url==="string"&&/^https:\/\//i.test(item.booking_url)?item.booking_url:"";
+        var legs=Array.isArray(outbound.legs)?outbound.legs:[];
+        var flightNos=Array.isArray(item.flight_numbers)?item.flight_numbers.join(" · "):"";
+        return '<article class="flight-result rounded-2xl p-4 transition-colors"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><div class="text-sm font-extrabold text-white truncate">'+airline+'</div><div class="text-[10px] text-slate-400 mt-1">'+code+(flightNos?" · "+esc(flightNos):"")+'</div></div><div class="text-right shrink-0"><div class="text-lg font-extrabold text-sky-300">'+money(item.price,item.currency)+'</div><div class="text-[9px] text-slate-500">'+esc(item.gate||"")+'</div></div></div><div class="grid grid-cols-[1fr_auto_1fr] gap-2 items-center mt-4"><div><div class="text-lg font-extrabold text-white">'+dep+'</div><div class="text-[10px] text-slate-400">'+esc(outbound.departure_time||"")+'</div></div><div class="text-center"><div class="text-[9px] text-sky-300 mb-1">'+duration(outbound.duration_minutes||item.total_duration_minutes)+'</div><div class="w-20 border-t border-dashed border-sky-400/70 relative"><span class="absolute left-1/2 -translate-x-1/2 -top-2 bg-slate-900 px-1 text-sky-300">✈</span></div><div class="text-[9px] text-slate-500 mt-2">'+stopText+'</div></div><div class="text-right"><div class="text-lg font-extrabold text-white">'+arr+'</div><div class="text-[10px] text-slate-400">'+esc(outbound.arrival_time||"")+'</div></div></div><div class="flex flex-wrap justify-between gap-2 items-center border-t border-slate-700/70 mt-4 pt-3"><span class="text-[9px] text-slate-400">'+t("duration")+': '+duration(item.total_duration_minutes)+' · '+esc(item.baggage||"")+'</span>'+(booking?'<a href="'+esc(booking)+'" target="_blank" rel="noopener noreferrer nofollow" class="rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-[10px] font-extrabold px-3 py-2">'+t("view")+' ↗</a>':'<span class="text-[10px] text-slate-500">—</span>')+'</div></article>';
+      }
+      async function runFlightSearch(){
+        var form=document.getElementById("lomaFlightForm");if(!form)return;
+        var origin=document.getElementById("flightOrigin").value.trim(),destination=document.getElementById("flightDestination").value.trim();
+        var departureDate=document.getElementById("flightDeparture").value,returnDate=document.getElementById("flightReturn").value;
+        var button=document.getElementById("flightSearchButton"),status=document.getElementById("flightSearchStatus"),results=document.getElementById("flightResults");
+        button.disabled=true;button.classList.add("opacity-60");button.querySelector("span").textContent=t("searching");status.textContent=t("searching");
+        try{
+          var response=await fetch("/api/flights/demo-search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({origin:origin,destination:destination,departureDate:departureDate,returnDate:returnDate,adults:Number(document.getElementById("flightAdults").value),cabin:document.getElementById("flightCabin").value,currency:"USD",locale:currentLang()})});
+          var payload=await response.json();
+          if(!response.ok)throw new Error(payload.error||t("failed"));
+          lastFlightPayload=payload;
+          document.getElementById("flightResultCount").textContent=(payload.total||payload.results.length)+" "+t("offers");
+          results.innerHTML=payload.results.length?payload.results.map(resultCard).join(""):'<div class="rounded-2xl border border-dashed border-slate-700 p-6 text-center text-xs text-slate-400">'+t("noResults")+'</div>';
+          drawFlightGeo(routeGeo(payload));
+          status.textContent=t("valid")+" "+(payload.validity||"");
+        }catch(error){
+          results.innerHTML='<div class="rounded-2xl border border-rose-400/30 bg-rose-400/5 p-5 text-sm text-rose-200">'+esc(error.message||t("failed"))+'</div>';
+          status.textContent=t("failed");
+          drawFlightGeo({type:"FeatureCollection",features:[]});
+        }finally{
+          button.disabled=false;button.classList.remove("opacity-60");button.querySelector("span").textContent=t("search");
+        }
+      }
+      function showFlightExplorer(){
+        var section=document.getElementById("liveFlightExplorer");if(!section)return;
+        var visible=typeof searchMode!=="undefined"&&searchMode!=="stays";
+        section.classList.toggle("hidden",!visible);
+        if(visible){setCopy();initFlightMap();setTimeout(function(){if(flightMap)flightMap.resize();},120);}
+      }
+      document.addEventListener("DOMContentLoaded",function(){
+        setFlightDateDefaults();setCopy();initFlightMap();
+        var form=document.getElementById("lomaFlightForm");if(form)form.addEventListener("submit",function(e){e.preventDefault();runFlightSearch();});
+        var dep=document.getElementById("flightDeparture"),ret=document.getElementById("flightReturn");
+        if(dep)dep.addEventListener("change",function(){if(ret&&ret.value&&ret.value<dep.value)ret.value="";if(ret)ret.min=dep.value;});
+        var langObserver=setInterval(function(){if(typeof lang!=="undefined"){setCopy();}},1500);
+        setTimeout(function(){clearInterval(langObserver);},120000);
+        showFlightExplorer();
+      });
+      window.lomaShowFlightExplorer=showFlightExplorer;
+      window.lomaRunFlightSearch=runFlightSearch;
+    })();
     </script>
 </body>
 </html>
