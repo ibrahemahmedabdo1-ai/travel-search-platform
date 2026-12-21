@@ -68,10 +68,10 @@ fun HomeScreen(
             }
         }
         item {
-            Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(400.dp).clip(RoundedCornerShape(32.dp))) {
-                DestinationArt(Color(0xFF1D4ED8), Color(0xFFF97316), 1)
-                AsyncImage("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=90", null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x660B1120), Color.Transparent, Color(0x990B1120)))))
+            Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(438.dp).clip(RoundedCornerShape(26.dp))) {
+                DestinationArt(Color(0xFF245B59), Color(0xFFB86F50), 1)
+                AsyncImage("https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1600&q=90", null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x88203334), Color.Transparent, Color(0xCC102B2E)))))
                 Column(Modifier.align(Alignment.TopStart).padding(24.dp)) {
                     Text(stringResource(R.string.greeting), color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(6.dp))
@@ -79,7 +79,7 @@ fun HomeScreen(
                 }
                 Surface(
                     Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(14.dp),
-                    shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 6.dp,
+                    shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 10.dp,
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         LomaTextField(query, { query = it }, stringResource(R.string.where_to), Icons.Rounded.Place)
@@ -122,7 +122,7 @@ fun HomeScreen(
                     items(Content.experiences, key = { it.id }) { e ->
                         val d = Content.destination(e.destId)!!
                         Surface(
-                            Modifier.width(280.dp), shape = RoundedCornerShape(24.dp),
+                            Modifier.width(280.dp), shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp,
                         ) {
                             Column {
