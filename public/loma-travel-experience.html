@@ -84,6 +84,59 @@
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     </style>
+
+    <style id="loma-editorial-redesign">
+      :root{--loma-ink:#183638;--loma-deep:#102b2e;--loma-teal:#245b59;--loma-sage:#a8b99b;--loma-sand:#e9dfcf;--loma-paper:#f7f5f0;--loma-line:#e7e2d8;--loma-rust:#b86f50}
+      html,body{background:var(--loma-paper)!important;color:var(--loma-ink)!important}
+      body{font-family:'Plus Jakarta Sans','Cairo',sans-serif!important;letter-spacing:-.01em}
+      html[dir="rtl"] body{font-family:'Cairo','Plus Jakarta Sans',sans-serif!important}
+      html[dir="rtl"] .editorial-serif{font-family:'Amiri',serif!important}
+      html[dir="ltr"] .editorial-serif{font-family:'Instrument Serif',serif!important}
+      #mainNavbar{background:rgba(16,43,46,.78)!important;border-bottom:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(12,35,35,.12)}
+      #mainNavbar>div{max-width:1480px;height:84px}
+      #mainNavbar nav{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.18)!important}
+      #mainNavbar .nav-pill,#mainNavbar nav a{border-radius:999px}
+      #mainNavbar #currencyWrapper,#mainNavbar #langBtn,#mainNavbar #wishlistNavBtn{border-radius:999px}
+      #mainNavbar button[onclick*="openTripsModal('bookings')"]{background:var(--loma-sage)!important;color:var(--loma-deep)!important;border-radius:999px;box-shadow:none!important}
+      #mainNavbar button[onclick*="openTripsModal('bookings')"] span{color:var(--loma-deep)!important}
+      body>section:first-of-type{min-height:720px!important;padding-top:150px!important;padding-bottom:70px!important}
+      body>section:first-of-type>div.absolute{background:var(--loma-deep)!important}
+      #heroBackdropImg{object-position:center 48%;filter:saturate(.82) contrast(1.04)}
+      body>section:first-of-type .relative.z-20{max-width:1480px!important}
+      body>section:first-of-type h1{font-size:clamp(44px,6.1vw,82px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:600!important;max-width:920px;text-wrap:balance}
+      body>section:first-of-type h1 .editorial-serif{color:#e6d8bf!important;font-size:1.08em}
+      body>section:first-of-type .relative.z-20>div:first-child>div:first-child>div:first-child{max-width:850px}
+      body>section:first-of-type .relative.z-20>div:first-child>div:first-child>div:first-child>div:first-child{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.25)!important;border-radius:999px!important}
+      body>section:first-of-type .relative.z-20>div:first-child>div:last-child{border-radius:999px!important;background:rgba(16,43,46,.58)!important}
+      body>section:first-of-type .relative.z-20>div:last-child.bg-white{border-radius:26px!important;padding:20px!important;box-shadow:0 28px 80px rgba(8,30,31,.26)!important;border:1px solid rgba(255,255,255,.72)!important}
+      .cap-tab{border-radius:999px!important;padding:11px 18px!important}
+      .cap-tab.bg-midnight{background:var(--loma-teal)!important}
+      .cap-tab.bg-slate-100{background:#f2f0e9!important;color:var(--loma-ink)!important}
+      #mainNavbar .bg-sapphire,#mainNavbar .hover\\:bg-sapphireHover{background:var(--loma-teal)!important}
+      #explorerMain{max-width:1480px!important;padding-top:52px!important;padding-bottom:48px!important}
+      #resultsHeading{font-family:'Instrument Serif','Amiri',serif!important;font-size:clamp(30px,4vw,46px)!important;font-weight:500!important;letter-spacing:-.025em!important;color:var(--loma-ink)!important}
+      #resultsSubtext{font-size:13px!important;color:#7b8880!important}
+      #activeCountPill{background:#eeeee5!important;border-color:#dfe3d7!important;color:var(--loma-teal)!important;border-radius:999px!important}
+      #listingsGrid{gap:22px!important}
+      #listingsGrid>div{border-radius:22px!important;overflow:hidden!important;border:1px solid var(--loma-line)!important;box-shadow:0 12px 34px rgba(28,55,49,.07)!important;background:#fff!important;transition:transform .25s ease,box-shadow .25s ease}
+      #listingsGrid>div:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(28,55,49,.13)!important}
+      #listingsGrid button,#listingsGrid a{border-radius:999px}
+      #splitMapPanel>div{border-radius:22px!important}
+      body>footer{background:var(--loma-deep)!important;border-color:rgba(255,255,255,.12)!important}
+      body>footer .text-amber-700{color:#d8c5a4!important}
+      body>footer a:hover{color:#e6d8bf!important}
+      ::selection{background:#b9c8ae;color:#102b2e}
+      @media(max-width:767px){
+        #mainNavbar>div{height:72px}
+        body>section:first-of-type{min-height:760px!important;padding-top:118px!important;padding-bottom:35px!important}
+        body>section:first-of-type h1{font-size:clamp(38px,10vw,54px)!important;line-height:1.08!important}
+        body>section:first-of-type .relative.z-20>div:first-child{gap:18px!important}
+        body>section:first-of-type .relative.z-20>div:last-child.bg-white{border-radius:22px!important;padding:12px!important}
+        #explorerMain{padding-top:32px!important}
+        #listingsGrid{gap:14px!important}
+      }
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
 </head>
 <body class="bg-white text-slateDeep flex flex-col min-h-screen selection:bg-sapphire selection:text-white">
 
@@ -172,7 +225,7 @@
         <!-- Full-Bleed Architectural Background Layer -->
         <div class="absolute inset-0 overflow-hidden bg-midnight">
             <img id="heroBackdropImg"
-                 src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=85"
+                 src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88"
                  alt="Architectural Luxury Sanctuary"
                  class="hero-bg-layer w-full h-full object-cover object-center scale-105 opacity-95">
             <!-- Rich Cinematic Gradient Scrims -->
