@@ -72,9 +72,13 @@ fun HomeScreen(
                 DestinationArt(Color(0xFF245B59), Color(0xFFB86F50), 1)
                 AsyncImage("https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1600&q=90", null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x88203334), Color.Transparent, Color(0xCC102B2E)))))
-                Column(Modifier.align(Alignment.TopStart).padding(24.dp)) {
-                    Text(stringResource(R.string.greeting), color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.height(6.dp))
+                Column(Modifier.align(Alignment.TopStart).padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(color = Color.White.copy(alpha = 0.16f), shape = RoundedCornerShape(50)) {
+                        Text("LOMA JOURNAL  ·  CURATED TRAVEL", color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
+                    }
+                    Text(stringResource(R.string.greeting), color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.tagline), color = Color.White, style = MaterialTheme.typography.displaySmall)
                 }
                 Surface(
@@ -82,6 +86,25 @@ fun HomeScreen(
                     shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 10.dp,
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(Category.STAYS, Category.FLIGHTS, Category.TOURS).forEach { category ->
+                                Surface(
+                                    onClick = { onSearch(category, query.trim()) },
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    shape = RoundedCornerShape(50),
+                                ) {
+                                    Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Icon(category.icon(), null, modifier = Modifier.size(15.dp),
+                                            tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(stringResource(category.label()),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                    }
+                                }
+                            }
+                        }
                         LomaTextField(query, { query = it }, stringResource(R.string.where_to), Icons.Rounded.Place)
                         Button(
                             onClick = { onSearch(Category.STAYS, query.trim()) },
